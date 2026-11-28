@@ -7,7 +7,7 @@
     <legend class="condition-legend">{{ legend }}</legend>
     <label class="condition-field">
       <span class="visually-hidden">Score</span>
-      <select :value="condition.target_id" @change="emit('change', { target_id: selectValue($event), target_type: 'score' })">
+      <select data-field="condition" :value="condition.target_id" @change="emit('change', { target_id: selectValue($event), target_type: 'score' })">
         <option v-for="option in scoreOptions" :key="option.id" :value="option.id">{{ option.name }}</option>
       </select>
     </label>

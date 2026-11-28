@@ -408,6 +408,17 @@ a:hover { color: var(--forge-text-bright); }
   color: var(--forge-text-bright);
 }
 
+/* "Learn how, step by step" (M4.33): a skill tutorial, offered where the skill is used */
+.learn-line {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--forge-text-secondary);
+}
+
+.learn {
+  font-size: 0.9375rem;
+}
+
 /* A button that reads as a link, inside a sentence (an editor can make it quieter) */
 .link-button {
   padding: 0;

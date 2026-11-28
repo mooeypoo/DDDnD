@@ -98,7 +98,7 @@
           <div class="actions">
             <button v-if="!viewOnly" type="button" class="action" @click="$emit('createRule', 'class')">+ Class</button>
             <button v-if="!viewOnly" type="button" class="action" @click="$emit('createRule', 'challenge')">+ Challenge</button>
-            <button v-if="!viewOnly" type="button" class="action" :disabled="!canAddCoupling" @click="$emit('createRule', 'coupling')">+ Coupling rule</button>
+            <button v-if="!viewOnly" type="button" class="action" :disabled="!canAddCoupling" data-action="add-coupling" @click="$emit('createRule', 'coupling')">+ Coupling rule</button>
           </div>
           <ul class="items">
             <li v-for="rule in rules ?? []" :key="`${rule.kind}/${rule.id}`">

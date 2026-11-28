@@ -124,6 +124,16 @@
       <main id="main" ref="editorArea" class="editor-area" tabindex="-1">
         <!-- An example is view-only (M4.29): one disabled fieldset turns off every field and button in every editor -->
         <fieldset class="view-frame" :disabled="!!example">
+        <TutorialPanel
+          v-if="tutorialNow"
+          :key="tutorialNow.skill"
+          ref="tutorialPanel"
+          :progress="tutorialNow"
+          :next="nextSkill(draft!, tutorialNow.skill)"
+          @go="tutorialGo"
+          @stop="tutorial = null"
+          @start="startTutorial"
+        />
         <GuidedPanel
           v-if="selection.kind === 'round'"
           :draft="draft"
@@ -266,7 +276,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 
 import { addToCouncil, aftershockUsers, finishRound, goToRoundStep, inRound, nextRoundStep, previousRoundStep, type RoundStep, isOwn as isOwnItem, COUPLING_PER_SCENARIO, couplingInOrder, createOwnChallenge, createOwnClass, createOwnCoupling, createOwnEnding, createOwnScore, endingsInOrder, ENDINGS_PER_SCENARIO, isFallback, usesGameContent, newestRef, SCORES_PER_SCENARIO, toFillIn, COUNCIL_SEATS, createOwnCard, createOwnEvent, createOwnMember, isOwn, isOwnMember, memberOfReaction, PLACEHOLDER_NAMES, putContent, removeChangesTo, resolveNames as resolveRefNames, scenarioRefs, type DeckSection, type DraftPack } from '@/domains/authoring'
 import type { VersionRef } from '@/domains/content/model'
@@ -294,6 +304,9 @@ import KindPill from '@studio/components/kind_pill.vue'
 import GuidedBar from '@studio/guided/guided_bar.vue'
 import GuidedGuide from '@studio/guided/guided_guide.vue'
 import GuidedPanel from '@studio/guided/guided_panel.vue'
+import TutorialPanel from '@studio/workspace/tutorial_panel.vue'
+import { LEARN_SKILL } from '@studio/workspace/skill_tutorial'
+import { beginTutorial, nextSkill, tutorialProgress, type Skill, type SkillTutorial, type TutorialTarget } from '@/domains/authoring'
 import ClassEditor from '@studio/workspace/class_editor.vue'
 import CouplingEditor from '@studio/workspace/coupling_editor.vue'
 
@@ -672,6 +685,60 @@ const example = computed(() => studio.current?.example ?? null)
 /** The pack is being checked again after an edit: what the last check found is out of date. */
 const rechecking = computed(() => studio.check.state === 'checking')
 const canExport = computed(() => studio.check.state === 'done' && studio.check.issues.length === 0)
+
+/**
+ * A skill tutorial (M4.33, D44): kept with the open workspace, never in the
+ * draft, so starting or stopping one is never an edit. Editors start one
+ * where the skill is used (LEARN_SKILL); none in an example or the round.
+ */
+const tutorial = ref<SkillTutorial | null>(null)
+const tutorialNow = computed(() => (tutorial.value && draft.value ? tutorialProgress(draft.value, tutorial.value) : null))
+const tutorialPanel = ref<{ show: () => void } | null>(null)
+watch(() => studio.current?.draft_id, () => { tutorial.value = null })
+
+async function startTutorial(skill: Skill) {
+  if (!draft.value) return
+  tutorial.value = beginTutorial(draft.value, skill)
+  await nextTick()
+  tutorialPanel.value?.show()
+}
+provide(LEARN_SKILL, computed(() => (props.guided || example.value ? null : startTutorial)))
+
+/** A tutorial step's button: one of the Studio's "+ New …", or "Show me" (the page, then the field or the button to press). */
+async function tutorialGo(target: TutorialTarget) {
+  const current = draft.value
+  if (!current) return
+  if (target.kind === 'create') {
+    if (target.what === 'member') await createMember()
+    else if (target.what === 'card') await createNew('cards')
+    else await createScore()
+    return
+  }
+  if (target.kind === 'reaction') return goTo({ kind: 'reaction', id: target.id, field: { field: target.field, index: target.index } })
+  if (target.kind === 'aftershock') {
+    const shock = current.content.delayed_effects[target.id]
+    if (shock) await goTo({ kind: 'aftershock', ref: { id: shock.id, version: shock.version }, field: { field: target.field, index: target.index } })
+    return
+  }
+  if (target.kind === 'coupling') return goTo({ kind: 'coupling', id: target.id, field: { field: target.field } })
+  // The skill's own button, for the author to press
+  let action = 'add-coupling'
+  if (target.kind === 'add_reaction') {
+    const member = current.content.stakeholders[target.memberId]
+    select({ kind: 'member', ref: { id: member.id, version: member.version } })
+    action = 'add-reaction'
+  } else if (target.kind === 'add_aftershock') {
+    const item = current.content[target.section][target.itemId]
+    select({ kind: 'item', section: target.section, ref: { id: item.id, version: item.version } })
+    action = 'add-aftershock'
+  }
+  await nextTick()
+  const button = document.querySelector<HTMLElement>(`[data-action="${action}"]`)
+  if (!button) return
+  button.focus({ preventScroll: true })
+  if (editorArea.value?.contains(button)) centreIn(editorArea.value, button)
+  else button.scrollIntoView?.({ block: 'nearest' })
+}
 
 /** Download a release (M4.7); the release page says how it went. */
 async function exportPack(version: string, format: ExportFormat, done: (ok: boolean) => void) {

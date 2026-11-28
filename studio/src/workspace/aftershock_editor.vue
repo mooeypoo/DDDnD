@@ -70,7 +70,7 @@
     </article>
 
     <div v-if="!full" class="add-row">
-      <button type="button" class="button button-quiet" @click="addNew">+ New aftershock</button>
+      <button type="button" class="button button-quiet" data-action="add-aftershock" @click="addNew">+ New aftershock</button>
       <label class="field add-game">
         <span class="visually-hidden">One of the game's aftershocks</span>
         <select v-model="chosen" :disabled="!gameChoices.length">
@@ -80,6 +80,8 @@
       </label>
       <button type="button" class="button button-quiet" :disabled="!chosen" @click="addGame">Add it</button>
     </div>
+    <!-- A skill tutorial (M4.33), where the skill is used -->
+    <p v-if="learn" class="learn-line"><button v-if="learn" type="button" class="link-button learn" @click="learn('aftershock')">Learn how, step by step</button></p>
     <p v-else class="field-hint">That's the most the game allows on one {{ section === 'cards' ? 'card' : 'event' }}.</p>
   </section>
 </template>
@@ -111,6 +113,9 @@ import { CONTENT_LIMITS } from '@/domains/content/validation/content_limits'
 import { listBaseRefs, loadFirstParty } from '@studio/content/first_party'
 import EffectsEditor from '@studio/workspace/effects_editor.vue'
 import { ownWord } from '@studio/state/studio_state'
+import { useLearnSkill } from '@studio/workspace/skill_tutorial'
+
+const learn = useLearnSkill()
 
 interface Option { id: string; name: string }
 export interface AftershockEntry { ref: VersionRef; own: boolean; entity: DelayedEffect | null }
