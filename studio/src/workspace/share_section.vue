@@ -58,6 +58,10 @@
             <p v-else class="result result-warning">
               <strong>The game loads this, but it can change.</strong> A github.io site changes whenever the site does. A raw link pinned to a release tag can't. If the site has its own domain, the game won't follow it there: use the raw link.
             </p>
+            <p class="result">
+              <strong>Or send players this game link.</strong> It opens <strong>Import a pack</strong> in DDDnD with your link already filled in; players still see who published the pack and confirm.
+              <code class="link-shape">{{ check.game_link }}</code>
+            </p>
           </template>
         </div>
       </section>
@@ -66,6 +70,9 @@
     <div class="why" role="note">
       <p><strong>Why only GitHub?</strong> For now the game loads packs from GitHub and nowhere else: <code>raw.githubusercontent.com</code>, or a <code>github.io</code> site. Every site the game loads from can see players' addresses, so it keeps that list short, and on GitHub players can see whose account a pack comes from. A pack hosted anywhere else can still be shared as a file.</p>
     </div>
+    <p class="field-hint">
+      Running a workshop with it? The <a :href="LINKS.facilitating" target="_blank" rel="noopener noreferrer">facilitator's guide</a> covers before, during and after the session.
+    </p>
     <p class="field-hint">
       Want it beside the game's examples? The <a :href="`${LINKS.examplePacks}#adding-a-pack`" target="_blank" rel="noopener noreferrer">DDDnD-packs repository</a> takes packs by pull request. Being there doesn't mean DDDnD endorses a pack.
     </p>

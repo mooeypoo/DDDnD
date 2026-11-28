@@ -12,6 +12,8 @@ export const LINKS = {
   studioGuide: `${DOCS}/guide/pack-studio`,
   /** The pack format by hand (manifests, folders): for advanced authors. */
   formatGuide: `${DOCS}/guide/content-authoring`,
+  /** Running a workshop with a pack (M4.32): before, during and after. */
+  facilitating: `${DOCS}/guide/facilitating`,
   playerHelp: `${DOCS}/guide/gameplay`,
   examplePacks: 'https://github.com/mooeypoo/DDDnD-packs',
   source: 'https://github.com/mooeypoo/DDDnD',

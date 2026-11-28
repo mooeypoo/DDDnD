@@ -252,7 +252,11 @@ describe('the zip export', () => {
     expect(readme).toContain('Made for:** DDDnD\'s base game 1.0.0 (it works in any 1.x version from 1.0.0 on)')
     expect(readme).toContain('Reconcile Nightly')
     expect(readme).toContain('gilded_ledger-v1.0.0.dddnd-pack.json')
-    expect(readme).toContain('Pin the URL to a tag')
+    // The tag to release it under and the game's import link (M4.32), not a placeholder for either
+    expect(readme).toContain('make a release tagged `gilded_ledger-v1.0.0`')
+    expect(readme).toContain('https://raw.githubusercontent.com/<you>/<repository>/gilded_ledger-v1.0.0/<path to this folder>/manifest.json')
+    expect(readme).toContain('`https://dddnd.app/community?pack=`')
+    expect(readme).toContain('Pin the link to a tag')
 
     const back = draftFromPack(await readPackArchive(archiveOf(exported.files), exported.file_name))
     if (!back.ok) throw new Error(back.problems.join('\n'))

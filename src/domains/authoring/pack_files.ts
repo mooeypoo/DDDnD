@@ -20,8 +20,9 @@ import { buildPackSnapshot, CONTENT_TYPE_BY_SECTION, inventoryPaths, parseManife
 import { CONTENT_LIMITS } from '../content/validation/content_limits'
 import { BASE_PACK_ID, MAX_FILES_PER_PACK } from '../content/validation/pack_policy'
 import { contentPrefix } from './content_ids'
-import { checkDraft, compatibleBaseGames, draftFileName, draftPackId, draftToRawPack, gameTarget, type FirstPartyPack, type PackIssue } from './draft_export'
+import { checkDraft, compatibleBaseGames, draftPackId, draftToRawPack, gameTarget, type FirstPartyPack, type PackIssue } from './draft_export'
 import { DRAFT_LICENSE, DRAFT_SECTIONS, createDraft, draftLicense, type DraftContent, type DraftPack, type DraftSection, type LicenseTexts } from './draft_pack'
+import { GAME_IMPORT_PATH, GAME_URL, shareGuide } from './share_pack'
 
 /** An archive opened for reading. The Studio's zip adapter provides one; this file knows only packs. */
 export interface PackArchive {
@@ -257,6 +258,7 @@ const SECTION_TITLES: Partial<Record<DraftSection, string>> = {
  */
 export function packReadme(draft: DraftPack, manifest: ContentPackManifest, baseVersion: string, withLicenseFile = false): string {
   const { from, series } = compatibleBaseGames({ schema_version: manifest.schema_version, base_version: baseVersion })
+  const share = shareGuide(draft, manifest.version)
   const authors = draft.authors.map((author) => (author.url ? `[${author.name}](${author.url})` : author.name)).join(', ')
   const lines = [
     `# ${draft.name}`,
@@ -282,14 +284,18 @@ export function packReadme(draft: DraftPack, manifest: ContentPackManifest, base
     '',
     '## Playing it',
     '',
-    `- **From a file:** import \`${draftFileName(draft)}\` in the game's Community bazaar.`,
-    '- **From GitHub:** commit this folder to a public repository, tag a release, and load the pack by its manifest\'s URL, pinned to that tag:',
+    `Players import the pack in the game's Community bazaar, under **Import a pack**.`,
+    '',
+    `- **From a file:** send them \`${share.file_name}\`.`,
+    `- **From GitHub:** commit this folder to a public repository and make a release tagged \`${share.tag}\`. The pack's link is its manifest at that tag:`,
     '',
     '  ```text',
-    `  https://raw.githubusercontent.com/<you>/<repository>/<tag>/<path to this folder>/manifest.json`,
+    `  ${share.link_shape.replace(`/${share.folder}/`, '/<path to this folder>/')}`,
     '  ```',
     '',
-    'Pin the URL to a tag, not a branch, so the pack can\'t change under a saved game.',
+    `  To send players straight to the import, with the link filled in, use \`${GAME_URL}${GAME_IMPORT_PATH}?pack=\` followed by that link, URL-encoded. The Pack Studio's export page makes it for you.`,
+    '',
+    'Pin the link to a tag, not a branch, so the pack can\'t change under a saved game.',
     '',
   )
   return lines.join('\n')

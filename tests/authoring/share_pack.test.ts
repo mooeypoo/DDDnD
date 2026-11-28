@@ -6,7 +6,8 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { checkShareLink, createDraft, rawLinkFromGitHubPage, shareGuide } from '@/domains/authoring'
+import { checkShareLink, createDraft, GAME_IMPORT_PATH, GAME_URL, gameImportLink, rawLinkFromGitHubPage, shareGuide } from '@/domains/authoring'
+import { BAZAAR_PATH } from '@/ui/community/community_routes'
 import { checkPackSourceUrl } from '@/domains/content/services/pack_source_policy'
 
 const RAW = 'https://raw.githubusercontent.com/ana/workshop-packs/payments-v1.0.0/payments/manifest.json'
@@ -53,7 +54,7 @@ describe('checking the link players will get', () => {
   })
 
   it('loads a raw link pinned to a release tag, as it is', () => {
-    expect(checkShareLink(RAW)).toEqual({ state: 'loads', url: RAW, pinning: 'release_tag', owner: 'ana', ref: 'payments-v1.0.0', rewritten: false })
+    expect(checkShareLink(RAW)).toEqual({ state: 'loads', url: RAW, pinning: 'release_tag', owner: 'ana', ref: 'payments-v1.0.0', rewritten: false, game_link: gameImportLink(RAW) })
   })
 
   it('turns a GitHub page link into the raw link players need', () => {
@@ -71,5 +72,17 @@ describe('checking the link players will get', () => {
     expect(elsewhere).toEqual({ state: 'refused', reason: 'Packs can only be loaded from GitHub (raw.githubusercontent.com or a github.io site) for now.' })
     expect(checkShareLink('https://github.com/ana/workshop-packs')).toMatchObject({ state: 'refused' })
     expect(checkShareLink('http://raw.githubusercontent.com/ana/p/v1.0.0/manifest.json')).toMatchObject({ state: 'refused' })
+  })
+})
+
+describe('the game link players can click', () => {
+  it('opens the game\'s Import a pack with the link filled in, encoded whole', () => {
+    expect(gameImportLink(RAW)).toBe('https://dddnd.app/community?pack=https%3A%2F%2Fraw.githubusercontent.com%2Fana%2Fworkshop-packs%2Fpayments-v1.0.0%2Fpayments%2Fmanifest.json')
+    expect(new URL(gameImportLink(RAW)).searchParams.get('pack')).toBe(RAW)
+  })
+
+  it('is the game\'s own bazaar path and site, so a moved route breaks this test, not players\' links', () => {
+    expect(GAME_IMPORT_PATH).toBe(BAZAAR_PATH)
+    expect(GAME_URL).toBe('https://dddnd.app')
   })
 })
