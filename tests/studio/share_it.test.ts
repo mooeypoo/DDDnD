@@ -59,3 +59,17 @@ describe('the summary, once exported', () => {
     expect(exported.emitted('select')).toEqual([[{ kind: 'release', part: 'share' }]])
   })
 })
+
+describe('the game link (M4.32)', () => {
+  it('shows once a link checks out, and points at the game the Studio links to', async () => {
+    const { LINKS } = await import('@studio/content/links')
+    const { GAME_URL } = await import('@/domains/authoring')
+    expect(LINKS.game).toBe(GAME_URL)
+    const wrapper = mount(ShareSection, { props: { draft, version: '1.2.0' } })
+    expect(wrapper.text()).not.toContain('Or send players this game link')
+    await wrapper.find('input').setValue('https://raw.githubusercontent.com/ana/packs/payments-v1.2.0/payments/manifest.json')
+    expect(wrapper.find('#share-link-result').text()).toContain('Or send players this game link.')
+    expect(wrapper.findAll('#share-link-result code').map((code) => code.text())).toContain('https://dddnd.app/community?pack=https%3A%2F%2Fraw.githubusercontent.com%2Fana%2Fpacks%2Fpayments-v1.2.0%2Fpayments%2Fmanifest.json')
+    expect(wrapper.find('a[href$="/guide/facilitating"]').exists()).toBe(true)
+  })
+})

@@ -87,6 +87,7 @@
       <a :href="LINKS.game" target="_blank" rel="noopener noreferrer">Play DDDnD</a>
       <a :href="LINKS.playerHelp" target="_blank" rel="noopener noreferrer">Player help</a>
       <a :href="LINKS.studioGuide" target="_blank" rel="noopener noreferrer">Making a pack in the Studio</a>
+      <a :href="LINKS.facilitating" target="_blank" rel="noopener noreferrer">Running a workshop</a>
       <a :href="LINKS.formatGuide" target="_blank" rel="noopener noreferrer">The pack format (advanced)</a>
       <a :href="LINKS.examplePacks" target="_blank" rel="noopener noreferrer">Example packs</a>
       <a :href="LINKS.source" target="_blank" rel="noopener noreferrer">Source</a>

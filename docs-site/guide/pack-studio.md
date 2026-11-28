@@ -91,6 +91,8 @@ One link for anyone, with every version you release kept.
 
 **Check a link before you send it:** paste it on the export page and the Studio says whether the game will load it. A link to the file's page on github.com works too; the Studio gives you its raw link.
 
+**Send players the game link.** Once a link checks out, the Studio also gives you a link to the game itself (`https://dddnd.app/community?pack=…`). It opens **Import a pack** with your link filled in; players still see who published the pack and confirm.
+
 **Pin the link to a tag.** A link to a branch (such as `main`) or a github.io site loads, but whatever you change there reaches players, even in the middle of a saved game. A tag stays put.
 
 ::: tip Why only GitHub?
@@ -98,3 +100,5 @@ For now the game loads packs from GitHub and nowhere else: `raw.githubuserconten
 :::
 
 The [DDDnD-packs repository](https://github.com/mooeypoo/DDDnD-packs#adding-a-pack), where the examples live, also takes packs by pull request. Being there doesn't mean DDDnD endorses a pack.
+
+Running a session with your pack? See [Running a workshop](/guide/facilitating).

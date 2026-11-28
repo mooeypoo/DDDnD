@@ -19,6 +19,20 @@ import { checkPackSourceUrl, type PackPinning } from '../content/services/pack_s
 import type { DraftPack } from './draft_pack'
 import { draftFileName, draftPackId } from './draft_export'
 
+/** The game, where players import a pack (the README and Share it point there). */
+export const GAME_URL = 'https://dddnd.app'
+/** The game's bazaar, which opens "Import a pack" from `?pack=` (the game's BAZAAR_PATH; a test keeps them one). */
+export const GAME_IMPORT_PATH = '/community'
+
+/**
+ * A link that opens the game's "Import a pack" with the manifest's link
+ * filled in (M4.32). It never imports by itself: the player still reads who
+ * published the pack and confirms.
+ */
+export function gameImportLink(manifestUrl: string): string {
+  return `${GAME_URL}${GAME_IMPORT_PATH}?pack=${encodeURIComponent(manifestUrl)}`
+}
+
 /** What sharing this version takes: its file, its zip's folder, and the tag to release it under. */
 export interface ShareGuide {
   /** The file players import. */
@@ -53,7 +67,7 @@ export type ShareLinkCheck =
    * site can. `rewritten` is set when the link given was a GitHub page, and
    * `url` is the raw link to give players instead.
    */
-  | { state: 'loads'; url: string; pinning: PackPinning; owner: string; ref?: string; rewritten: boolean }
+  | { state: 'loads'; url: string; pinning: PackPinning; owner: string; ref?: string; rewritten: boolean; game_link: string }
 
 const PAGE_HOSTS = new Set(['github.com', 'www.github.com'])
 
@@ -87,5 +101,5 @@ export function checkShareLink(input: string): ShareLinkCheck {
   const check = checkPackSourceUrl(raw ?? given)
   if (!check.ok) return { state: 'refused', reason: check.reason }
   const { source } = check
-  return { state: 'loads', url: source.manifest_url, pinning: source.pinning, owner: source.owner, ref: source.ref, rewritten: raw !== null }
+  return { state: 'loads', url: source.manifest_url, pinning: source.pinning, owner: source.owner, ref: source.ref, rewritten: raw !== null, game_link: gameImportLink(source.manifest_url) }
 }
