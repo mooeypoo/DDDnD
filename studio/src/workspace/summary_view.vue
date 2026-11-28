@@ -42,6 +42,10 @@
               <span v-if="!entry.done && STEP_WORDS[entry.step].action" class="step-action">
                 <button type="button" class="button button-quiet" @click="act(entry.step)">{{ STEP_WORDS[entry.step].action }}</button>
               </span>
+              <!-- Exported (M4.31): what's left is getting it to players -->
+              <span v-else-if="entry.done && entry.step === 'export'" class="step-action">
+                <button type="button" class="button button-quiet" @click="$emit('select', { kind: 'release', part: 'share' })">How to share it</button>
+              </span>
             </li>
           </ol>
         </section>

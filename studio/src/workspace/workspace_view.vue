@@ -258,7 +258,7 @@
           @select="afterItemChange"
         />
         <DeckAddView v-else-if="selection.kind === 'add'" :section="selection.section" :draft="draft" @change="updateDraft" />
-        <ReleaseView v-else-if="selection.kind === 'release'" :draft="draft" :checksClean="canExport" :checking="rechecking" @export="exportPack" @change="updateDraft" />
+        <ReleaseView v-else-if="selection.kind === 'release'" :draft="draft" :part="selection.part" :checksClean="canExport" :checking="rechecking" @export="exportPack" @change="updateDraft" />
         </fieldset>
       </main>
     </div>
