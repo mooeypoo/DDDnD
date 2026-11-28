@@ -63,6 +63,7 @@ The Studio lets someone make a pack **without writing JSON, without knowing ids 
 | D41 | **A new subject can start from an example:** a copy of its content under the author's name and a pack id of its own, never the original's (`copyOfPack`), with nothing of the original's release, authors, README or license. Content ids stay. The draft remembers which pack it came from (`from_pack`, never exported), so the summary says "Started from SRE: The Pager Storm". | The audit's decision 2, second half. A new subject has no game scenario to start from; a finished pack is its counterpart. A shared pack id would make one pack replace the other for players who have both. |
 | D42 | **"Share it" says both ways players get a pack, and checks the author's link by the game's own rule.** The file (sent by hand, nothing hosted) or a GitHub link to its `manifest.json`, pinned to a release tag the Studio names (`<pack id>-v<version>`). A link is checked with the content domain's `checkPackSourceUrl` (ADR 0003), after turning a github.com page link into its raw link (`checkShareLink`); the check reads the link's shape and never goes online. It says why only GitHub, in the game's terms. | The owner's request: people should understand their options, and that GitHub is the only host the game allows for now. ADR 0003 decision 8 already said the Studio enforces the same policy as the game; this is where an author meets it. |
 | D43 | **A facilitator's page in the docs, and a game link to hand players.** `docs-site/guide/facilitating.md` covers before, during and after a session, linked from the welcome page, Share it, and the Studio guide. Once a link checks out, Share it also gives the game's own import link (`https://dddnd.app/community?pack=<encoded manifest link>`, `gameImportLink`), which the game already opens as Import a pack, filled in and never loaded by itself. The zip's README names the release tag and the game link instead of placeholders. | The audit's "facilitator's page" (D1: facilitators come first). The game's `?pack=` link existed since M2 but nothing told authors about it; it turns "paste this into a field" into one click, with the game's consent screen unchanged. A test ties the Studio's path to the game's `BAZAAR_PATH`. |
+| D44 | **Skill tutorials: one skill each, done in the author's own pack with the real editors.** "Make a reaction", "Add an aftershock", "Couple two scores" (a new subject's only). Each step ticks from the draft (`tutorialProgress`), only for what's new since the tutorial began (`beginTutorial` records the section's ids), and never for a Studio default ("New reaction", below 40, −3, a 70% cut). For what the skill needs first (a score, a person, a card) the step's button is the Studio's own "+ New …"; for the skill itself, "Show me" focuses the button the author presses. The tutorial lives with the open workspace, not the draft: starting or stopping one is never an edit, an undo step, or saved. | The audit's last suggestion, after Scratch's in-editor tutorials: learn a skill where it's used, then "keep building". The guided round teaches a whole pack; these teach the parts it leaves out. |
 
 ---
 
@@ -331,6 +332,7 @@ The audit (M4.9–M4.14) made the Studio consistent. Every screen still to come 
 - **New-topic authoring:** scores, endings and classes are editors in the frame above, each with a sidebar group. A card's picker gains "+ “…” as a new score" (create from the picker), and an ending shows what reaches it from the other side.
 - **The guided round (§5, D20):** the one place for a step-by-step flow. It's the same editors under the ember "Guided round" header, with its steps as a list like the summary's "Where to go next", and "leave the round: your work is kept" always visible.
 - **Balance hints (D3, D36):** domain arithmetic (`balance_hints.ts`) shown as "worth a look" lines in an editor and in the summary, never blocking. They're worded like the notes, saying what to try. Built in M4.22.
+- **Skill tutorials (D44):** one skill each, started where the skill is used ("Learn how, step by step" beside its add button) or from the summary's "Learn a skill". A sticky teal panel over the real editors shows the next step only; its steps tick from the draft (`skill_tutorials.ts`), never from clicks or the Studio's defaults. "Show me" lands on the field, or on the button the author presses: making the thing is the skill. Never an ember, never an edit. Built in M4.33.
 
 ---
 
@@ -2231,6 +2233,45 @@ The audit's "facilitator's page", and the README fix from M4.31. D43.
 - Headless Chrome, production build with the Studio CSP, at 1440×1000 and 1024×768: a copy of SRE, a github.com link turned into its raw link and game link; the zip's README; the welcome page's "Running a workshop"; zero CSP violations, no console errors.
 - The docs build.
 
+### M4.33: Skill tutorials (2026-11-28)
+
+The audit's last suggestion. D44.
+
+**What an author sees:**
+- **"Learn a skill"** on the summary: three tutorials (two in a retelling), each a line and **Start**.
+  - **Make a reaction:** (a score, for a new subject without one;) a person of your own; add a reaction; say when they speak up; say how they feel; name it.
+  - **Add an aftershock:** a card or event of your own; add an aftershock; say when it lands and what it changes; name it.
+  - **Couple two scores** (new subjects): two scores; add a coupling rule; choose the scores, the line and the cut; name it.
+- **"Learn how, step by step"** where each skill is used: beside "+ Add a reaction" on a member's page, under "+ New aftershock" on a card or event, and on a coupling rule's page.
+- **The tutorial panel** sits at the top of the editor column and stays there as it scrolls (teal, never ember):
+  - "Tutorial · Make a reaction · 3 of 6 · Stop the tutorial";
+  - the intro, until the first step is done;
+  - the next step only, with its tip and one button. "+ New member" (or score, card) does what the skill needs first; "Show me" opens the page and focuses the field, or the button to press. **All the steps** shows the list;
+  - done: "✓ You made a reaction: Pager Fatigue. It happens once a turn while its condition holds, after the card and any event.", then **Keep building** or **Next: Add an aftershock**.
+- Not offered in an example (view-only) or in the guided round.
+
+**Domain (`skill_tutorials.ts`):** `SKILLS`, `skillsFor` (coupling only for a new subject: a retelling keeps the game's, D33), `beginTutorial`, `tutorialProgress` (steps, what's being made, done), `nextSkill`. `TutorialTarget` names where a step is done; the workspace maps it to its own "Go to it" (M4.23).
+
+**Studio:** `tutorial_panel.vue`; `skill_tutorial.ts` (the words, and `LEARN_SKILL`, provided by the workspace, null in an example or the round); `data-action` on the three add buttons; `data-field="condition"` on a condition's score.
+
+**Decisions (D44):**
+- **Ticks come from the draft, never from clicks,** like the round (D35): undo a step and it unticks.
+- **Only what's new counts, and defaults don't.** An existing reaction doesn't tick "Add a reaction"; "New reaction" and "below 40" don't tick a step. The step is the author's choice.
+- **The author presses the skill's button.** "Show me" focuses "+ Add a reaction" rather than adding one: making it is what's being learned. The steps before it (a score, a person, a card) are done for them, with the Studio's usual words.
+- **The tutorial isn't the draft's.** It's minutes long and belongs to this sitting: in the draft it would be an undo step and a save.
+
+**Found in the walk:**
+- **A new subject from scratch has no scores,** so "+ Add a reaction" was disabled and "Show me" had nothing to focus. The reaction tutorial now asks a new subject for a score first ("Have a score."), and "Add a reaction" has no button until there is one. A test holds it.
+- **"Show me" scrolled the tutorial away.** The panel was at the top of the editor, and the field it pointed to was below; the next step went out of view as soon as it was needed. The panel is now sticky and compact: the next step only, the intro only at the start.
+
+**For the talk: progress is a read model.** The tutorial stores two things (the skill, and the ids that existed when it began) and derives everything else from the draft each time. There's no "step 3 done" event to keep in sync with undo, renames (a named reaction gets a new id, still not in `before`) or edits made elsewhere.
+
+**Verification:**
+- Tests: 1485 in total (+12):
+  - `tests/authoring/skill_tutorials.test.ts` (7): which skills a pack has and what comes next; each tutorial from start to done; a score first for a bare subject; existing reactions don't count; defaults don't tick.
+  - `tests/studio/skill_tutorials.test.ts` (5): the panel's next step, its tip and button, "Show me"; the done state and "Next"; the summary's list starts one; nothing offered without a workspace to run it.
+- Headless Chrome, production build with the Studio CSP, at 1440×1000 and 1024×768: a new subject from scratch, all three tutorials in a row by their buttons and the keyboard ("Show me" focused the field or button each time); "Learn how" on a member's page; Stop; zero CSP violations, no console errors.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
@@ -2256,7 +2297,7 @@ What a new session needs to continue without the conversation that built M4.1–
   - any rule about content goes in the domain first, with a test.
 - **Other open PRs:** #23 (Dependabot, vite) and #11 (Copilot) are deferred by the owner, like the Dependabot alerts.
 - **"Play it" is built** (M4.16), trusted in production from the launch (D32).
-- **New-topic authoring has started** (M4.17: the skeleton and scores, D33). Endings (N2) are M4.18 (D34); classes, challenges and coupling rules (N3) are M4.19; importing and editing the SRE pack (N4, first half) is M4.20, and the guided round (N4, second half, D35) is M4.21. Balance hints are M4.22 (D36). "Go to it" landing on the field, and the pack-id warning, are M4.23; undo/redo and find are M4.24, which finishes §6 item 6. The new-topic round is M4.25 (D37); M4.26 shows when anything is being worked out (§9.1). The first-screen audit (the owner's choices, D38, D39) is M4.27 (the welcome page, `#/packs`, one name per kind) and M4.28 (the create screen's two questions, the scenario preview, a retelling from scratch). The example packs, vendored at their tags and opened view-only, are M4.29 (D40); starting a new subject from one is M4.30 (D41). "Share it" on the export page is M4.31 (D42); the facilitator's page and the game link are M4.32 (D43). Next: skill tutorials, the audit's last suggestion. Each follows §9.1.
+- **New-topic authoring has started** (M4.17: the skeleton and scores, D33). Endings (N2) are M4.18 (D34); classes, challenges and coupling rules (N3) are M4.19; importing and editing the SRE pack (N4, first half) is M4.20, and the guided round (N4, second half, D35) is M4.21. Balance hints are M4.22 (D36). "Go to it" landing on the field, and the pack-id warning, are M4.23; undo/redo and find are M4.24, which finishes §6 item 6. The new-topic round is M4.25 (D37); M4.26 shows when anything is being worked out (§9.1). The first-screen audit (the owner's choices, D38, D39) is M4.27 (the welcome page, `#/packs`, one name per kind) and M4.28 (the create screen's two questions, the scenario preview, a retelling from scratch). The example packs, vendored at their tags and opened view-only, are M4.29 (D40); starting a new subject from one is M4.30 (D41). "Share it" on the export page is M4.31 (D42); the facilitator's page and the game link are M4.32 (D43); skill tutorials are M4.33 (D44), which finishes the audit's suggestions. Each follows §9.1.
 - **Left open from the audit:**
   - a map view of cards and their impact (maybe, D28);
   - whether the game's validator should check council member ids in changes (M4.14).

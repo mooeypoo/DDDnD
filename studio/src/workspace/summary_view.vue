@@ -50,6 +50,18 @@
           </ol>
         </section>
 
+        <!-- Skill tutorials (M4.33, D44): one skill each, in this pack, with the real editors -->
+        <section v-if="!example && learn" class="editor-section" aria-labelledby="summary-learn">
+          <h2 id="summary-learn" class="editor-section-title">Learn a skill</h2>
+          <p class="field-hint">A few steps each, done in this pack with the editors you already use. They tick as you go.</p>
+          <ul class="skills">
+            <li v-for="skill in skills" :key="skill" class="skill">
+              <span class="step-text"><strong>{{ TUTORIAL_WORDS[skill].title }}.</strong> {{ TUTORIAL_WORDS[skill].line }}</span>
+              <button type="button" class="button button-quiet" @click="learn(skill)">Start</button>
+            </li>
+          </ul>
+        </section>
+
         <div class="parts">
           <div v-if="draft.kind === 'new_topic'" class="part">
             <span class="part-title">Scores</span>
@@ -120,9 +132,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { KIND_NAMES, packStart, type PackStart, deckBalanceWords, describeBalanceHint, describeIssue, nextSteps, packCounts, releaseState, toFillIn, type BalanceHint, type DeckBalance, type DraftPack, type GameBalance, type NextStep, type PackIssue, type ToFillIn } from '@/domains/authoring'
+import { KIND_NAMES, packStart, skillsFor, type PackStart, deckBalanceWords, describeBalanceHint, describeIssue, nextSteps, packCounts, releaseState, toFillIn, type BalanceHint, type DeckBalance, type DraftPack, type GameBalance, type NextStep, type PackIssue, type ToFillIn } from '@/domains/authoring'
 import type { CheckState } from '@studio/state/studio_state'
 import type { Selection } from '@studio/workspace/selection'
+import { TUTORIAL_WORDS, useLearnSkill } from '@studio/workspace/skill_tutorial'
 
 const props = withDefaults(defineProps<{
   draft: DraftPack
@@ -158,6 +171,8 @@ const STEP_WORDS: Record<NextStep, { title: string; text: string; action?: strin
 }
 
 const steps = computed(() => nextSteps(props.draft))
+const learn = useLearnSkill()
+const skills = computed(() => skillsFor(props.draft))
 const start = computed(() => packStart(props.draft))
 const fillIn = computed(() => toFillIn(props.draft))
 const counts = computed(() => packCounts(props.draft))
@@ -192,6 +207,30 @@ function openFillIn(item: ToFillIn) {
 </script>
 
 <style scoped>
+.skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--forge-ground);
+}
+
+.skill .step-text strong {
+  color: var(--forge-text-bright);
+}
+
 .balance-scenario {
   margin: 0.5rem 0 0;
   font-size: 0.9375rem;

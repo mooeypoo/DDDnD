@@ -110,7 +110,11 @@
           <button type="button" class="effect-remove" @click="dropReaction(rule.id)">Delete this reaction</button>
         </article>
 
-        <button type="button" class="button button-quiet add-reaction" :disabled="scoreOptions.length === 0" @click="newReaction">+ Add a reaction</button>
+        <div class="add-row">
+          <button type="button" class="button button-quiet add-reaction" data-action="add-reaction" :disabled="scoreOptions.length === 0" @click="newReaction">+ Add a reaction</button>
+          <!-- A skill tutorial (M4.33), where the skill is used -->
+          <button v-if="learn" type="button" class="link-button learn" @click="learn('reaction')">Learn how, step by step</button>
+        </div>
       </section>
 
     </template>
@@ -197,6 +201,9 @@ import EffectsEditor from '@studio/workspace/effects_editor.vue'
 import RemoveMember from '@studio/workspace/remove_member.vue'
 import type { Selection } from '@studio/workspace/selection'
 import { ownWord } from '@studio/state/studio_state'
+import { useLearnSkill } from '@studio/workspace/skill_tutorial'
+
+const learn = useLearnSkill()
 
 interface Option { id: string; name: string }
 
@@ -561,7 +568,10 @@ function remove() {
   cursor: pointer;
 }
 
-.add-reaction {
-  align-self: flex-start;
+.add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
 }
 </style>

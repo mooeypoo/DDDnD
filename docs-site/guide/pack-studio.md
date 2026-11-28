@@ -52,6 +52,12 @@ To start a new subject from *SRE: The Pager Storm*, choose **Start a pack from t
 - **Connections are made where you are.** A card's change can name a new council member or score, which you fill in later.
 - **Undo and Redo** take back whole steps. Typing a name is one step.
 
+## Learning a skill
+
+Short tutorials teach one thing each, in your own pack, with the editors you're already using: **Make a reaction**, **Add an aftershock**, and, for a new subject, **Couple two scores**. Start one from **Learn a skill** on the summary, or **Learn how, step by step** where the skill is used.
+
+The tutorial stays at the top of the editor and shows the next step. **Show me** takes you to the field or the button. Steps tick as you make things, so you can also do them your own way. When it's done, keep building or take the next one.
+
 ## Checks, balance, and playing it
 
 - **The checks** are the game's own: the same ones a player's import runs. Each problem has **Go to it**, which opens the field to fix. A pack exports only when they all pass.

@@ -20,6 +20,9 @@
       </div>
     </div>
 
+    <!-- A skill tutorial (M4.33), where the skill is used -->
+    <p v-if="learn" class="learn-line">New to coupling rules? <button v-if="learn" type="button" class="link-button learn" @click="learn('coupling')">Learn how, step by step</button></p>
+
     <p v-if="missing.length" class="to-fill-in" role="note"><span class="to-fill-in-dot" aria-hidden="true"></span>To fill in: {{ missing.join(' and ') }}. Fine while you work; the pack needs them before you export.</p>
 
     <section class="editor-section" aria-labelledby="coupling-words">
@@ -68,6 +71,9 @@ import { describeCoupling, putContent, removeOwnCoupling, toFillIn, type DraftPa
 import type { CouplingRule } from '@/domains/content/model'
 import { CONTENT_LIMITS } from '@/domains/content/validation/content_limits'
 import { ownWord } from '@studio/state/studio_state'
+import { useLearnSkill } from '@studio/workspace/skill_tutorial'
+
+const learn = useLearnSkill()
 
 interface Option { id: string; name: string }
 
