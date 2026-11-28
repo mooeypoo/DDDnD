@@ -44,3 +44,17 @@ export function centreIn(area: HTMLElement, element: HTMLElement): void {
   const field = element.getBoundingClientRect()
   area.scrollTo?.({ top: area.scrollTop + (field.top - box.top) - (box.height - field.height) / 2 })
 }
+
+/**
+ * Scrolls the editor area alone so the element sits at its top, with a little
+ * room above ("How to share it", M4.31). Where the page scrolls as one (a
+ * narrow window), the page does.
+ */
+export function bringToTop(element: HTMLElement, room = 16): void {
+  const area = element.closest<HTMLElement>('.editor-area')
+  if (area && area.scrollHeight > area.clientHeight) {
+    area.scrollTo?.({ top: area.scrollTop + element.getBoundingClientRect().top - area.getBoundingClientRect().top - room })
+  } else {
+    window.scrollTo?.({ top: window.scrollY + element.getBoundingClientRect().top - room })
+  }
+}

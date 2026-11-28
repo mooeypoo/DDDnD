@@ -68,6 +68,33 @@ These come from building the SRE pack, whose first draft never won a run:
 
 ## Sharing it
 
-- **Packs live in your browser** until you export them. Export to keep a copy of your own.
-- **The pack file** (`.dddnd-pack.json`) is what players import in the bazaar. Send it to your workshop, or host it and share the link.
-- **The zip** holds the same pack as a folder, with a README, ready for GitHub. The [example packs](https://github.com/mooeypoo/DDDnD-packs) live in a repository like that.
+Packs live in your browser until you export them. Export to keep a copy of your own. The export page's **Share it** section walks through both ways players can get your pack; both end in the game's [Community bazaar](/guide/community-packs), under **Import a pack**.
+
+### Send the file
+
+The quickest way, for a workshop or a few people. **Download** the pack file (`.dddnd-pack.json`) and send it by email, chat or a shared drive. Players choose **Import a pack**, then **Choose a .dddnd-pack.json file**. Nothing is uploaded anywhere. For a new version, send the new file.
+
+### Put it on GitHub
+
+One link for anyone, with every version you release kept.
+
+1. **Download as a zip for GitHub** and unzip it. The folder inside is your pack, with a README.
+2. Add the folder to a **public** repository on GitHub.
+3. Make a release. The Studio suggests a tag, such as `payments-v1.0.0`.
+4. Give players the link to the pack's `manifest.json` at that tag:
+
+   ```text
+   https://raw.githubusercontent.com/<you>/<repository>/<tag>/<folder>/manifest.json
+   ```
+
+   On GitHub, open `manifest.json` at the tag and choose **Raw**: that page's address is the link. Players paste it under **Pack link** in Import a pack.
+
+**Check a link before you send it:** paste it on the export page and the Studio says whether the game will load it. A link to the file's page on github.com works too; the Studio gives you its raw link.
+
+**Pin the link to a tag.** A link to a branch (such as `main`) or a github.io site loads, but whatever you change there reaches players, even in the middle of a saved game. A tag stays put.
+
+::: tip Why only GitHub?
+For now the game loads packs from GitHub and nowhere else: `raw.githubusercontent.com`, or a `github.io` site. Every site the game loads from can see players' addresses, so it keeps that list short, and on GitHub players can see whose account a pack comes from. A pack hosted anywhere else can still be shared as a file.
+:::
+
+The [DDDnD-packs repository](https://github.com/mooeypoo/DDDnD-packs#adding-a-pack), where the examples live, also takes packs by pull request. Being there doesn't mean DDDnD endorses a pack.

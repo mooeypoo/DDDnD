@@ -88,24 +88,36 @@
       The pack file is what players import in the game's Community bazaar. The zip holds the same pack as a folder, with a README, to publish on GitHub.
       <template v-if="zipReadme(draft) === 'yours'"> The README is the one your pack came with, as you wrote it: check what it says about versions and contents.</template>
     </p>
-    <p v-if="state === 'done'" class="done" role="status">Exported version {{ exportedVersion }}{{ exportedFormat === 'zip' ? ' as a zip' : '' }}. The Studio will compare your next export with it.</p>
+    <p v-if="state === 'done'" class="done" role="status">
+      Exported version {{ exportedVersion }}{{ exportedFormat === 'zip' ? ' as a zip' : '' }}. The Studio will compare your next export with it.
+      <button type="button" class="link-button" @click="share?.show()">Next: share it</button>
+    </p>
     <p v-if="state === 'failed'" class="field-problem" role="alert">The game's checks refused this export: see the "to fix" button at the top.</p>
+
+    <ShareSection ref="share" :draft="draft" :version="problem ? draft.version : version" />
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 import { compatibleBaseGames, fieldWords, zipReadme, gameTarget, planRelease, releaseState, releaseVersionProblem, type DraftPack, type DraftSection } from '@/domains/authoring'
 import { loadFirstParty } from '@studio/content/first_party'
 import PackIdWarning from '@studio/workspace/pack_id_warning.vue'
+import ShareSection from '@studio/workspace/share_section.vue'
 import type { ExportFormat } from '@studio/state/studio_state'
 
 /** `checking`: the pack is being checked after an edit, so whether it's clean isn't known yet. */
-const props = defineProps<{ draft: DraftPack; checksClean: boolean; checking?: boolean }>()
+/** `part`: 'share' opens the page at "Share it" (the summary's "How to share it"). */
+const props = defineProps<{ draft: DraftPack; checksClean: boolean; checking?: boolean; part?: 'share' }>()
 const emit = defineEmits<{ export: [version: string, format: ExportFormat, done: (ok: boolean) => void]; change: [draft: DraftPack] }>()
 
 const plan = computed(() => planRelease(props.draft))
+
+const share = ref<InstanceType<typeof ShareSection> | null>(null)
+onMounted(() => {
+  if (props.part === 'share') void nextTick(() => share.value?.show())
+})
 
 // The game this export is for: the base pack the Studio checks against (D25)
 const worksWith = ref<{ from: string; series: string } | null>(null)

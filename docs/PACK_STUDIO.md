@@ -61,6 +61,7 @@ The Studio lets someone make a pack **without writing JSON, without knowing ids 
 | D39 | **A DDD retelling can start from scratch:** the game's frame (scores, outcome tiers, endings, coupling, from its first scenario, which all share them), every score at 50, ten turns, and no council or deck. The draft remembers it started this way (`from_scratch`, never exported), so the summary says so and adds "Fill the deck". | The owner's call: the three ways in mean the same for both kinds. A copy is the right start for "the Monolith, but ours", but not for a facilitator whose system looks like none of the five. |
 | D40 | **The example packs ship inside the Studio, view-only.** The Gilded Ledger and the SRE pack are vendored from DDDnD-packs at their release tags (`npm run studio:examples`, which reads each tag with `git show`) as single pack files in `studio/examples/`, served from the Studio's own site. `examples.json` records each tag, version, kind and content hash. An example opens at `#/example/<folder>` through the import path, as a draft that's never saved and that no edit reaches. | D14 pins examples to tags; the Studio's CSP reaches only itself, and its Netlify build can't see the packs repository, so the packs travel with it. A test holds each file to its recorded hash, to its tag (where the packs repository is beside this one), and to the game's checks today. The owner chose view-only first (the audit's decision 2); starting a new subject from one comes after. |
 | D41 | **A new subject can start from an example:** a copy of its content under the author's name and a pack id of its own, never the original's (`copyOfPack`), with nothing of the original's release, authors, README or license. Content ids stay. The draft remembers which pack it came from (`from_pack`, never exported), so the summary says "Started from SRE: The Pager Storm". | The audit's decision 2, second half. A new subject has no game scenario to start from; a finished pack is its counterpart. A shared pack id would make one pack replace the other for players who have both. |
+| D42 | **"Share it" says both ways players get a pack, and checks the author's link by the game's own rule.** The file (sent by hand, nothing hosted) or a GitHub link to its `manifest.json`, pinned to a release tag the Studio names (`<pack id>-v<version>`). A link is checked with the content domain's `checkPackSourceUrl` (ADR 0003), after turning a github.com page link into its raw link (`checkShareLink`); the check reads the link's shape and never goes online. It says why only GitHub, in the game's terms. | The owner's request: people should understand their options, and that GitHub is the only host the game allows for now. ADR 0003 decision 8 already said the Studio enforces the same policy as the game; this is where an author meets it. |
 
 ---
 
@@ -2153,6 +2154,52 @@ The audit's decision 2, second half. D41.
   - Your packs lists it with its counts;
   - zero CSP violations, no console errors.
 
+### M4.31: Share it (2026-11-28)
+
+The audit's "Share it" after an export. D42.
+
+**What an author sees:**
+- **The export page has a "Share it" section** under the downloads, in two cards:
+  - **Send the file:** download version X and send `incident-v1.0.0.dddnd-pack.json`; players open the bazaar, **Import a pack**, **Choose a .dddnd-pack.json file**. Nothing is uploaded anywhere.
+  - **Put it on GitHub:** download the zip and unzip it (the folder `incident` is the pack); add the folder to a public repository; make a release tagged `incident-v1.0.0`; give players the raw link to its `manifest.json`, pinned to that tag, shown with the tag and folder filled in. On GitHub, open the manifest at the tag and choose **Raw**.
+- **"Check a link before you send it."** Paste a link and the Studio says what the game would do with it:
+  - a github.com page for the file (or its folder): "That's GitHub's page for the file. Give players its raw link instead:", then the raw link;
+  - a tag or a commit: "The game loads this. It's pinned …, so it can't change under a player's saved game. Players will see it comes from ana on GitHub.";
+  - a branch or a github.io site: "The game loads this, but it can change.", and why;
+  - anywhere else: "The game won't load this.", then the game's own reason.
+- **"Why only GitHub?"** For now the game loads packs from GitHub and nowhere else; every site it loads from can see players' addresses, so the list stays short, and on GitHub players see whose account a pack comes from. A pack hosted elsewhere can still go as a file.
+- **One line on DDDnD-packs:** it takes packs by pull request, and being there isn't an endorsement (ADR 0010).
+- **After an export,** the status line ends "Next: share it", which brings the section up and moves focus to it. On the summary, the done "Export it" step offers **How to share it**, which opens the export page there.
+
+**Domain (`share_pack.ts`):**
+- `shareGuide(draft, version)`: the file name, the zip's folder, the tag (`<pack id>-v<version>`, which the game's policy reads as a release), and the link's shape.
+- `rawLinkFromGitHubPage`: a file's page (`blob`), its Raw button (`raw`) or its folder's page (`tree`) on github.com, to the raw link.
+- `checkShareLink`: that, then the content domain's `checkPackSourceUrl`. Its refusals are the game's own sentences.
+
+**Studio:** `share_section.vue`; the export page takes `part: 'share'`; `bringToTop` scrolls the editor column only.
+
+**Decisions (D42):**
+- **The rule stays the game's.** The Studio doesn't restate which hosts are allowed: it asks the content domain, so widening the list (ADR 0003's "its own ADR") changes both at once.
+- **A shape check, not a fetch.** The Studio's CSP reaches nothing outside itself (§11), and the check says so: it can't see whether the pack is there yet.
+- **Explain the limit, don't apologize for it.** "Why only GitHub?" gives the game's reasons, then the way around it (the file).
+- **No ember of its own.** The export page's one primary action stays its download; sharing is reading and a check.
+
+**Found in the walk:** "Next: share it" first used `scrollIntoView`, which scrolled the whole window and hid the header and toolbar (M4.23 met the same thing). It now scrolls only the editor column. The two cards stretched to one height, leaving the file's mostly empty; they now keep their own.
+
+**For the talk: one rule, two contexts that meet it.** "Which links can a pack come from" is the content domain's policy, written once (ADR 0003). The game meets it as a gate, the Studio as advice before the author sends anything. The Studio adds only what belongs to authoring: turning the link an author copied into the one the rule reads.
+
+**Verification:**
+- Tests: 1470 in total (+12):
+  - `tests/authoring/share_pack.test.ts` (9): the guide; the tag reads as pinned by the game's policy; GitHub page links; empty, pinned, rewritten, unpinned and refused links.
+  - `tests/studio/share_it.test.ts` (3): both ways with the version's file, folder and tag, and no primary button; the link check's words; the summary's "How to share it".
+- Headless Chrome, production build with the Studio CSP, at 1440×1000 and 1024×768:
+  - a copy of the SRE example, exported as `incident-v1.0.0.dddnd-pack.json`;
+  - the export page's one ember is "Download version 1.0.0";
+  - "Next: share it" focuses the section, the window doesn't scroll;
+  - four links: a github.com page (rewritten, pinned), a branch, a github.io site, a Google Drive link (refused);
+  - the summary's "How to share it" opens the page at the section;
+  - zero CSP violations, no console errors.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
@@ -2178,7 +2225,7 @@ What a new session needs to continue without the conversation that built M4.1–
   - any rule about content goes in the domain first, with a test.
 - **Other open PRs:** #23 (Dependabot, vite) and #11 (Copilot) are deferred by the owner, like the Dependabot alerts.
 - **"Play it" is built** (M4.16), trusted in production from the launch (D32).
-- **New-topic authoring has started** (M4.17: the skeleton and scores, D33). Endings (N2) are M4.18 (D34); classes, challenges and coupling rules (N3) are M4.19; importing and editing the SRE pack (N4, first half) is M4.20, and the guided round (N4, second half, D35) is M4.21. Balance hints are M4.22 (D36). "Go to it" landing on the field, and the pack-id warning, are M4.23; undo/redo and find are M4.24, which finishes §6 item 6. The new-topic round is M4.25 (D37); M4.26 shows when anything is being worked out (§9.1). The first-screen audit (the owner's choices, D38, D39) is M4.27 (the welcome page, `#/packs`, one name per kind) and M4.28 (the create screen's two questions, the scenario preview, a retelling from scratch). The example packs, vendored at their tags and opened view-only, are M4.29 (D40); starting a new subject from one is M4.30 (D41). Next: the audit's other suggestions ("Share it" after an export, a facilitator's page, skill tutorials). Each follows §9.1.
+- **New-topic authoring has started** (M4.17: the skeleton and scores, D33). Endings (N2) are M4.18 (D34); classes, challenges and coupling rules (N3) are M4.19; importing and editing the SRE pack (N4, first half) is M4.20, and the guided round (N4, second half, D35) is M4.21. Balance hints are M4.22 (D36). "Go to it" landing on the field, and the pack-id warning, are M4.23; undo/redo and find are M4.24, which finishes §6 item 6. The new-topic round is M4.25 (D37); M4.26 shows when anything is being worked out (§9.1). The first-screen audit (the owner's choices, D38, D39) is M4.27 (the welcome page, `#/packs`, one name per kind) and M4.28 (the create screen's two questions, the scenario preview, a retelling from scratch). The example packs, vendored at their tags and opened view-only, are M4.29 (D40); starting a new subject from one is M4.30 (D41). "Share it" on the export page is M4.31 (D42). Next: the audit's other suggestions (a facilitator's page, skill tutorials). Each follows §9.1.
 - **Left open from the audit:**
   - a map view of cards and their impact (maybe, D28);
   - whether the game's validator should check council member ids in changes (M4.14).

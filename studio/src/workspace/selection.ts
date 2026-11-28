@@ -19,7 +19,8 @@ export type Selection =
   | { kind: 'member'; ref: VersionRef }
   | { kind: 'item'; section: DeckSection; ref: VersionRef }
   | { kind: 'add'; section: DeckSection }
-  | { kind: 'release' }
+  /** `part: 'share'` opens the export page at "Share it" (M4.31). */
+  | { kind: 'release'; part?: 'share' }
   /** The guided round's own panel for a step (§5): a first card or event, the checks, playing. */
   | { kind: 'round'; step: RoundStep }
 
