@@ -89,7 +89,7 @@
         />
         <p class="plain">
           <span class="plain-lead">In plain words:</span> {{ plainWords }}.
-          It nets <strong>{{ signed(net) }}</strong><template v-if="aftershocks.length">, or <strong>{{ signed(netAll) }}</strong> with its aftershocks</template>.
+          It nets <strong>{{ signedDelta(net) }}</strong><template v-if="aftershocks.length">, or <strong>{{ signedDelta(netAll) }}</strong> with its aftershocks</template>.
         </p>
         <!-- Balance hints (D3): the domain's, about this card or event, and its deck beside the game's -->
         <!-- The numbers come from the last check: while it runs again they stay, dimmed, with a turning ring (no lines come and go mid-typing) -->
@@ -173,6 +173,7 @@ import {
   removeFromDeck,
   resolveRef,
   setEventCondition,
+  signedDelta,
   settleNewItemId,
   startingCondition,
   withEffects,
@@ -291,10 +292,6 @@ function setCondition(patch: Partial<NumericCondition>) {
   if (!current) return
   const condition = { ...current, ...patch }
   emit('change', setEventCondition(props.draft, props.itemRef.id, condition, names.value.scores[condition.target_id] ?? condition.target_id))
-}
-
-function signed(value: number): string {
-  return value > 0 ? `+${value}` : String(value)
 }
 
 function text(event: globalThis.Event): string {

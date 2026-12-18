@@ -106,3 +106,14 @@ export function manifestRefs(manifest: ContentPackManifest, section: ContentInve
 export function newestRef(refs: readonly VersionRef[], id: string): VersionRef | null {
   return refs.filter((ref) => ref.id === id).sort((a, b) => b.version - a.version)[0] ?? null
 }
+
+/**
+ * What the game offers an author: the newest version of each id, in the order
+ * the ids first appear. The game keeps older versions so packs made against
+ * them still load (a card's v1 beside its v2), but a picker that listed both
+ * would show one name twice, and the older one may change scores the game
+ * no longer has (M4.34).
+ */
+export function newestOfEach(refs: readonly VersionRef[]): VersionRef[] {
+  return [...new Set(refs.map((ref) => ref.id))].map((id) => newestRef(refs, id)!)
+}

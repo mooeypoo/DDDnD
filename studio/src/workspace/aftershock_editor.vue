@@ -79,9 +79,9 @@
         </select>
       </label>
       <button type="button" class="button button-quiet" :disabled="!chosen" @click="addGame">Add it</button>
+      <!-- A skill tutorial (M4.33), where the skill is used -->
+      <button v-if="learn" type="button" class="link-button learn" @click="learn('aftershock')">Learn how, step by step</button>
     </div>
-    <!-- A skill tutorial (M4.33), where the skill is used -->
-    <p v-if="learn" class="learn-line"><button v-if="learn" type="button" class="link-button learn" @click="learn('aftershock')">Learn how, step by step</button></p>
     <p v-else class="field-hint">That's the most the game allows on one {{ section === 'cards' ? 'card' : 'event' }}.</p>
   </section>
 </template>
@@ -102,6 +102,7 @@ import {
   describeEffects,
   detachAftershock,
   landingWords,
+  newestOfEach,
   putContent,
   settleNewAftershockId,
   withEffects,
@@ -149,7 +150,7 @@ const names = computed(() => ({
 const gameAftershocks = ref<Array<{ key: string; ref: VersionRef; name: string }>>([])
 void (async () => {
   const [{ base }, refs] = await Promise.all([loadFirstParty(), listBaseRefs('delayed_effects')])
-  const loaded = await Promise.all(refs.map(async (ref) => ({ key: `${ref.id}-v${ref.version}`, ref, name: (await base.loadDelayedEffect(ref)).name })))
+  const loaded = await Promise.all(newestOfEach(refs).map(async (ref) => ({ key: `${ref.id}-v${ref.version}`, ref, name: (await base.loadDelayedEffect(ref)).name })))
   gameAftershocks.value = loaded.sort((a, b) => a.name.localeCompare(b.name))
 })()
 const gameChoices = computed(() => {

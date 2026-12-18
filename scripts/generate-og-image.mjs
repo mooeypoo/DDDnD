@@ -4,6 +4,9 @@
  *   public/og-image.svg            → public/og-image.png
  *   docs-site/public/og-image.svg  → docs-site/public/og-image.png
  *   docs-site/public/favicon.svg   → docs-site/public/apple-touch-icon.png
+ *   public/favicon.svg             → public/apple-touch-icon.png
+ *   studio/public/og-image.svg     → studio/public/og-image.png
+ *   studio/public/forge-mark.svg   → studio/public/apple-touch-icon.png
  *
  * Usage: node scripts/generate-og-image.mjs
  */
@@ -45,5 +48,24 @@ renderSvgToPng(
 renderSvgToPng(
   resolve(root, 'docs-site/public/favicon.svg'),
   resolve(root, 'docs-site/public/apple-touch-icon.png'),
+  180,
+)
+
+renderSvgToPng(
+  resolve(root, 'public/favicon.svg'),
+  resolve(root, 'public/apple-touch-icon.png'),
+  180,
+)
+
+// The Pack Studio (docs/PACK_STUDIO.md, M4.34)
+renderSvgToPng(
+  resolve(root, 'studio/public/og-image.svg'),
+  resolve(root, 'studio/public/og-image.png'),
+  1200,
+)
+
+renderSvgToPng(
+  resolve(root, 'studio/public/forge-mark.svg'),
+  resolve(root, 'studio/public/apple-touch-icon.png'),
   180,
 )
