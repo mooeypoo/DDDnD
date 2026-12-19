@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
-import { balanceHints, createOwnCard, draftBalance, gameBalance, draftFromBaseScenario, isOwn, scenarioRefs, type DraftPack } from '@/domains/authoring'
+import { balanceHints, createOwnCard, putContent, draftBalance, gameBalance, draftFromBaseScenario, isOwn, scenarioRefs, type DraftPack } from '@/domains/authoring'
 import type { ContentPackManifest } from '@/domains/content/model'
 import { ContentPackRegistry } from '@/domains/content/services/content_pack_registry'
 import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
@@ -137,6 +137,15 @@ describe("your own card's balance", () => {
     expect(line.classes()).toEqual(expect.arrayContaining(['working', 'is-updating']))
     expect(line.attributes('aria-busy')).toBe('true')
     expect(wrapper.find('.nudge').classes()).toContain('is-updating')
+  })
+
+  it('writes its net with a true minus, like every change (M4.34)', async () => {
+    const { draft, ownCardId } = await monolith()
+    const card = draft.content.cards[ownCardId]
+    const costly = putContent(draft, 'cards', { ...card, score_changes: [{ score_id: 'team_morale', delta: -3 }] })
+    const wrapper = mount(DeckItemView, { props: { section: 'cards', itemRef: { id: ownCardId, version: 1 }, draft: costly, scoreOptions: [], stakeholderOptions: [], gameMembers: [], seatsLeft: 4 } })
+    await loaded(wrapper)
+    expect(wrapper.find('.plain').text()).toContain('It nets \u22123.')
   })
 })
 

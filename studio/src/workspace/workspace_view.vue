@@ -278,7 +278,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 
-import { addToCouncil, aftershockUsers, finishRound, goToRoundStep, inRound, nextRoundStep, previousRoundStep, type RoundStep, isOwn as isOwnItem, COUPLING_PER_SCENARIO, couplingInOrder, createOwnChallenge, createOwnClass, createOwnCoupling, createOwnEnding, createOwnScore, endingsInOrder, ENDINGS_PER_SCENARIO, isFallback, usesGameContent, newestRef, SCORES_PER_SCENARIO, toFillIn, COUNCIL_SEATS, createOwnCard, createOwnEvent, createOwnMember, isOwn, isOwnMember, memberOfReaction, PLACEHOLDER_NAMES, putContent, removeChangesTo, resolveNames as resolveRefNames, scenarioRefs, type DeckSection, type DraftPack } from '@/domains/authoring'
+import { addToCouncil, aftershockUsers, finishRound, goToRoundStep, inRound, nextRoundStep, previousRoundStep, type RoundStep, isOwn as isOwnItem, COUPLING_PER_SCENARIO, couplingInOrder, createOwnChallenge, createOwnClass, createOwnCoupling, createOwnEnding, createOwnScore, endingsInOrder, ENDINGS_PER_SCENARIO, isFallback, usesGameContent, newestOfEach, SCORES_PER_SCENARIO, toFillIn, COUNCIL_SEATS, createOwnCard, createOwnEvent, createOwnMember, isOwn, isOwnMember, memberOfReaction, PLACEHOLDER_NAMES, putContent, removeChangesTo, resolveNames as resolveRefNames, scenarioRefs, type DeckSection, type DraftPack } from '@/domains/authoring'
 import type { VersionRef } from '@/domains/content/model'
 import { listBaseRefs, loadFirstParty } from '@studio/content/first_party'
 import { PLAY_IT_LIVE, type PlayStatus } from '@studio/content/game_preview'
@@ -637,8 +637,8 @@ async function loadGameMembers() {
   const seated = new Set(councilRefs.value.map((ref) => ref.id))
   const { base } = await loadFirstParty()
   const refs = (await listBaseRefs('stakeholders')).filter((ref) => !seated.has(ref.id))
-  // The newest version of each (the domain's newestRef), as the council notes seat them
-  const newest = [...new Set(refs.map((ref) => ref.id))].map((id) => newestRef(refs, id)!)
+  // The newest version of each, as the council notes seat them
+  const newest = newestOfEach(refs)
   gameMembers.value = await Promise.all(newest.map(async (ref) => ({ ref, name: await base.loadStakeholder(ref).then((member) => member.name, () => ref.id) })))
 }
 

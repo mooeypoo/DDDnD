@@ -343,9 +343,11 @@ const deckCounts = computed(() => {
 }
 
 .guide-nav {
-  /* Always in reach, however long the step: Back and Next stay at the bottom of the guide as it scrolls */
+  /* Always in reach, however long the step: Back and Next stay at the bottom of the guide as it scrolls.
+     The guide is its own scroller with 2rem of padding below, and sticky offsets count from inside
+     that padding: -2rem puts the bar flush with the bottom, with nothing showing beneath it (M4.34) */
   position: sticky;
-  bottom: 0;
+  bottom: -2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

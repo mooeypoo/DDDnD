@@ -29,7 +29,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import { addToDeck, isReferenced, type DeckSection, type DraftPack } from '@/domains/authoring'
+import { addToDeck, isReferenced, newestOfEach, type DeckSection, type DraftPack } from '@/domains/authoring'
 import type { VersionRef } from '@/domains/content/model'
 import { listBaseRefs, loadFirstParty } from '@studio/content/first_party'
 
@@ -44,7 +44,7 @@ const all = ref<Choice[] | null>(null)
 watch(() => props.section, async (section) => {
   all.value = null
   const [{ base }, refs] = await Promise.all([loadFirstParty(), listBaseRefs(section)])
-  const loaded = await Promise.all(refs.map(async (ref) => {
+  const loaded = await Promise.all(newestOfEach(refs).map(async (ref) => {
     const entity = section === 'cards' ? await base.loadCard(ref) : await base.loadEvent(ref)
     return { ref, name: entity.name, summary: entity.description }
   }))

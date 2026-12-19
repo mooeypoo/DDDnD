@@ -46,6 +46,7 @@
         <span class="field-hint">
           The Studio names everything you create with this, such as <code>{{ draft.prefix }}_your_card</code>,
           so it never clashes with the game's content. Changing it never renames what you've already made.
+          <template v-if="prefixFollowsName(draft)"> Until you change it or export, it follows your pack's name.</template>
           <template v-if="release.state !== 'never'"> It's also your pack's id: change it after an export, and players' games see a different pack.</template>
         </span>
       </label>
@@ -64,7 +65,7 @@
 import { computed } from 'vue'
 
 import PackIdWarning from '@studio/workspace/pack_id_warning.vue'
-import { draftLicense, licenseChoices, releaseState, updateDraftDetails, withLicense, type DraftPack } from '@/domains/authoring'
+import { draftLicense, licenseChoices, prefixFollowsName, releaseState, updateDraftDetails, withLicense, type DraftPack } from '@/domains/authoring'
 
 const props = defineProps<{ draft: DraftPack }>()
 const emit = defineEmits<{ change: [draft: DraftPack] }>()
