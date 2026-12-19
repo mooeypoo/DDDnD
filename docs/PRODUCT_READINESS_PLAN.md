@@ -37,6 +37,8 @@ Review open dependency and CI work before launch; distinguish an obsolete propos
 
 **Verification:** after [#85](https://github.com/mooeypoo/DDDnD/pull/85) merged, [main's CI run](https://github.com/mooeypoo/DDDnD/actions/runs/50524903556) passed on Node 24, including `npm ci`, type checking, tests, the Studio build and content checks. This establishes that those checks passed for that commit, not that every dependency is current or that production Studio launch is complete.
 
+After merging remote main and the local documentation, `npm test -- --run tests/architecture/studio_boundaries.test.ts tests/architecture/game_studio_sync.test.ts tests/architecture/link_previews.test.ts tests/studio/aftershock_editor.test.ts tests/authoring/draft_pack.test.ts tests/authoring/draft_reading.test.ts tests/studio/editor_actions.test.ts` passed: 7 files, 54 tests. The local runtime was Node 22.22.3, not the project's required Node 24; this focused check does not replace CI or the launch walkthrough.
+
 ## Evidence and possible story threads
 
 Maintain a dated trail in the existing journals; link the relevant entries from the future PRD. For each candidate story, capture the problem, context and constraint, decision and alternatives, implementation, trade-offs, verification, and what remains uncertain. Record agent involvement and human review honestly; do not publish private conversations or attributable feedback without permission.
