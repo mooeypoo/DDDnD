@@ -98,7 +98,7 @@
             <p class="plain">{{ deckBalanceWords(deck, balance.game).cards }}</p>
             <p class="plain">{{ deckBalanceWords(deck, balance.game).events }}</p>
           </template>
-          <p v-if="balance.decks.length" class="balance-count" role="status" aria-live="polite">{{ balance.hints.length === 0 ? 'Nothing worth a look: your deck is close to the game\'s numbers.' : balance.hints.length === 1 ? '1 thing worth a look:' : `${balance.hints.length} things worth a look:` }}</p>
+          <p v-if="balance.decks.length" class="balance-count" role="status" aria-live="polite">{{ balance.hints.length === 0 ? 'No balance hints yet.' : balance.hints.length === 1 ? '1 thing worth a look:' : `${balance.hints.length} things worth a look:` }}</p>
           <ul v-if="balance.hints.length" class="hint-list">
             <li v-for="hint in balance.hints" :key="hint.kind + ('section' in hint ? hint.section : hint.scenario_id)">
               <strong class="worth">{{ describeBalanceHint(hint, draft).title }}</strong> {{ describeBalanceHint(hint, draft).text }}

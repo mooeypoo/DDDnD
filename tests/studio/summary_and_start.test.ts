@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
-import { balanceHints, connectNewMember, createOwnCard, draftBalance, draftFromBaseScenario, gameBalance, putContent, releaseDraft, type DraftPack } from '@/domains/authoring'
+import { balanceHints, connectNewMember, createOwnCard, draftBalance, draftForBlankRetelling, draftFromBaseScenario, gameBalance, putContent, releaseDraft, type DraftPack } from '@/domains/authoring'
 import type { ContentPackManifest } from '@/domains/content/model'
 import { ContentPackRegistry } from '@/domains/content/services/content_pack_registry'
 import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
@@ -77,10 +77,25 @@ describe("the summary's balance", () => {
     expect(wrapper.emitted('select')![0]).toEqual([{ kind: 'item', section: 'cards', ref: { id: made.id, version: 1 } }])
   })
 
-  it("says so when a copy of the game's scenario has nothing worth a look", async () => {
+  it('does not claim the deck is close to the game when no comparison is possible', async () => {
+    const { base } = baseReader()
+    const { draft } = await draftForBlankRetelling(base, { id: 'monolith_of_mild_despair', version: 2 }, { name: 'Ours', authors: [] })
+    const balance = await balanceOf(draft)
+    const wrapper = mount(SummaryView, { props: { draft, seats: 8, checkState: 'done', issues: [], notes: 0, balance } })
+    const section = wrapper.find('[aria-labelledby="summary-balance"]')
+    expect(section.findAll('.plain').map((line) => line.text())).toEqual(['No cards in the deck yet.', 'No events that can happen yet.'])
+    expect(section.find('[role="status"]').text()).toBe('No balance hints yet.')
+
+    const populated = await monolith()
+    const populatedBalance = await balanceOf(populated)
+    await wrapper.setProps({ draft: populated, balance: { ...populatedBalance, game: null } })
+    expect(section.find('[role="status"]').text()).toBe('No balance hints yet.')
+  })
+
+  it("says there are no hints for a copy of the game's scenario", async () => {
     const draft = await monolith()
     const wrapper = mount(SummaryView, { props: { draft, seats: 8, checkState: 'done', issues: [], notes: 0, balance: await balanceOf(draft) } })
-    expect(wrapper.find('[aria-labelledby="summary-balance"] [role="status"]').text()).toBe("Nothing worth a look: your deck is close to the game's numbers.")
+    expect(wrapper.find('[aria-labelledby="summary-balance"] [role="status"]').text()).toBe('No balance hints yet.')
   })
 })
 
