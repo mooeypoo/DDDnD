@@ -358,7 +358,7 @@ Exact-run exports are not yet required to be a full archival dump of all possibl
 
 ## Community Content Packs and Studio
 
-Community packs are launched ([ADR 0016](docs/adr/0016-community-packs-launched.md)). Studio is implemented through M4.33 on main; the M4.34 readiness pass is in PR #85, and production launch remains open. See [docs/CONTENT_PACKS.md](docs/CONTENT_PACKS.md), [docs/PACK_STUDIO.md](docs/PACK_STUDIO.md), and [docs/adr/](docs/adr/README.md).
+Community packs are launched ([ADR 0016](docs/adr/0016-community-packs-launched.md)). The M4.34 Studio readiness pass has merged to remote main in PR #85; production launch remains open. See [docs/CONTENT_PACKS.md](docs/CONTENT_PACKS.md), [docs/PACK_STUDIO.md](docs/PACK_STUDIO.md), and [docs/adr/](docs/adr/README.md).
 
 Boundaries and decisions:
 

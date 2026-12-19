@@ -1,6 +1,6 @@
 # Community Content Packs
 
-Status: Community packs launched (M1–M3); Studio is implemented through M4.33 on main, with M4.34 in PR #85 and launch still open. See the [Studio handoff](PACK_STUDIO.md#where-things-stand-2026-12-19) and section 11 for evidence. This file is the journal and plan for the feature.
+Status: Community packs launched (M1–M3); Studio's M4.34 readiness pass has merged to remote main in PR #85, with production launch still open. See the [Studio handoff](PACK_STUDIO.md#where-things-stand-2026-12-19) and section 11 for evidence. This file is the journal and plan for the feature.
 
 Audience: future-us, other agents, and later writing (talk, blog posts, the public docs site)  
 Decisions: [docs/adr/](adr/README.md)

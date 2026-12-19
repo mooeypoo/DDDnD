@@ -1,6 +1,6 @@
 # DDDnD Pack Studio ("The Forge"): design brainstorm
 
-Status: **M4.33 is on main; the M4.34 launch-readiness pass is in PR #85, and production launch remains open.** Q13 is on hold; Q14 was resolved in the UI/UX work and later refined. See §14 for the handoff.
+Status: **The M4.34 launch-readiness pass has merged to remote main in PR #85; production launch remains open.** Q13 is on hold; Q14 was resolved in the UI/UX work and later refined. See §14 for the handoff.
 
 Decided so far: [ADR 0005](adr/0005-pack-studio-as-separate-app.md) (architecture), [ADR 0006](adr/0006-delivery-order-loading-before-studio.md) (loading before the Studio), and the decisions in §2 below.  
 Plan and milestones: [CONTENT_PACKS.md §7–8](CONTENT_PACKS.md#7-pack-studio) (M4 Studio MVP, M5 balance lab, M6 explain/graph/playtest).
@@ -2290,7 +2290,7 @@ What a new session needs to continue without the conversation that built M4.1–
 
 ### Where things stand (2026-12-19)
 
-- **As of 2026-12-19:** main includes Studio work through M4.33. M4.34 is on the `feat/studio-launch-readiness` branch (PR #85), not merged or deployed. Recheck the branch and deploy before relying on this handoff.
+- **As of 2026-12-19:** M4.34 merged to remote main in PR #85; production launch remains open. See the [readiness inventory](PRODUCT_READINESS_PLAN.md#readiness-inventory-dependency-and-ci-prs). Recheck the branch and deploy before relying on this handoff.
   - The Studio creates and edits retellings of base scenarios: details, scenario, council, cards, events, aftershocks, event conditions.
   - It checks them with the game's own validator and exports them as releases (D24, D25), as a pack file or a zip with its `LICENSE` (D26).
   - DDDnD and new packs are GPL-3.0-or-later (D27, ADR 0017).
@@ -2307,7 +2307,7 @@ What a new session needs to continue without the conversation that built M4.1–
   - say what changes generically ("Head of Payments +2 satisfaction"), never a verb guessed from a score's name;
   - changing someone who isn't seated is a feature, so explain it and never block it;
   - any rule about content goes in the domain first, with a test.
-- **Other open PRs:** #23 (Dependabot, vite) and #11 (Copilot) are deferred by the owner, like the Dependabot alerts.
+- **Earlier dependency PRs:** #23 (Dependabot, Vite) and #11 (CI dependency alignment) were reviewed and closed as superseded on 2026-12-19; see the [readiness inventory](PRODUCT_READINESS_PLAN.md#readiness-inventory-dependency-and-ci-prs). This does not resolve or assess the separate Dependabot alerts.
 - **"Play it" is built** (M4.16), trusted in production from the launch (D32).
 - **New-topic authoring has started** (M4.17: the skeleton and scores, D33). Endings (N2) are M4.18 (D34); classes, challenges and coupling rules (N3) are M4.19; importing and editing the SRE pack (N4, first half) is M4.20, and the guided round (N4, second half, D35) is M4.21. Balance hints are M4.22 (D36). "Go to it" landing on the field, and the pack-id warning, are M4.23; undo/redo and find are M4.24, which finishes §6 item 6. The new-topic round is M4.25 (D37); M4.26 shows when anything is being worked out (§9.1). The first-screen audit (the owner's choices, D38, D39) is M4.27 (the welcome page, `#/packs`, one name per kind) and M4.28 (the create screen's two questions, the scenario preview, a retelling from scratch). The example packs, vendored at their tags and opened view-only, are M4.29 (D40); starting a new subject from one is M4.30 (D41). "Share it" on the export page is M4.31 (D42); the facilitator's page and the game link are M4.32 (D43); skill tutorials are M4.33 (D44), which finishes the audit's suggestions. Each follows §9.1.
 - **Left open from the audit:**

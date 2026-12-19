@@ -26,6 +26,17 @@ Create one cross-product PRD after reviewing the current game, Studio, and pack 
 3. **Gather proof as we go:** record decisions and alternatives, before/after behavior, verification and failures, feedback with appropriate permission, and links to commits, PRs, tests, and ADRs. Keep examples reproducible and distinguish direct evidence from interpretation.
 4. **Prepare the story after readiness:** once the agreed system and demonstrations are implemented and verified, choose a talk audience and venue, develop the proposal, and shape blog posts from the evidence. Do not write the final proposal or claim that DDD or AI improved speed or safety without supporting observations.
 
+## Readiness inventory: dependency and CI PRs
+
+Review open dependency and CI work before launch; distinguish an obsolete proposed change from an independent review of current dependencies.
+
+| PR | Assessment on 2026-12-19 | Next action |
+|---|---|---|
+| [#23: Dependabot Vite 6.4.2](https://github.com/mooeypoo/DDDnD/pull/23) | Proposed `vite: ^6.4.2` from an older Vite 5 setup; remote main already declares `^6.4.3` and its lockfile resolves 6.4.3. The PR conflicted with main. | Closed as superseded with owner approval. Do not infer that all dependency updates or security concerns have been reviewed. |
+| [#11: CI npm peer-dependency fix](https://github.com/mooeypoo/DDDnD/pull/11) | Proposed Vite 6.4.2 and a regenerated lockfile for an earlier Vite 8 / Storybook 8 conflict on [#10](https://github.com/mooeypoo/DDDnD/pull/10), which is closed. Main now uses Vite 6.4.3 and Storybook 10.6.0; the PR conflicted with main. | Closed as superseded with owner approval. Investigate any new CI failure separately against its own logs and dependency graph. |
+
+**Verification:** after [#85](https://github.com/mooeypoo/DDDnD/pull/85) merged, [main's CI run](https://github.com/mooeypoo/DDDnD/actions/runs/50524903556) passed on Node 24, including `npm ci`, type checking, tests, the Studio build and content checks. This establishes that those checks passed for that commit, not that every dependency is current or that production Studio launch is complete.
+
 ## Evidence and possible story threads
 
 Maintain a dated trail in the existing journals; link the relevant entries from the future PRD. For each candidate story, capture the problem, context and constraint, decision and alternatives, implementation, trade-offs, verification, and what remains uncertain. Record agent involvement and human review honestly; do not publish private conversations or attributable feedback without permission.
