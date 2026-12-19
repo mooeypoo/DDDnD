@@ -62,6 +62,7 @@ Read these on top of the base set when applicable.
 ### Cross-product planning and writing
 
 - [docs/PRODUCT_READINESS_PLAN.md](docs/PRODUCT_READINESS_PLAN.md) — unified PRD and readiness plan, and evidence to collect before preparing talks or blog posts
+- [docs/PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) — cross-product product requirements and launch acceptance targets
 
 ---
 

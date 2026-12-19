@@ -1,6 +1,6 @@
 # Unified Product Readiness and Story Plan
 
-Status: planning, 2026-12-19. This is a plan for a unified PRD and its supporting evidence, not the PRD or a talk proposal.
+Status: in progress, 2026-12-19. The owner approved the [unified PRD](PRODUCT_REQUIREMENTS.md); its open launch decisions and verification remain. This is the readiness and evidence plan, not a talk proposal.
 
 ## Goal
 
@@ -8,9 +8,9 @@ Make the game, Pack Studio, and community packs a coherent, usable system for pl
 
 Studio launch readiness comes first. The [Studio launch plan](PACK_STUDIO.md#launch-readiness-plan-2026-12-19) owns its detailed checks; this plan does not authorize deployment or replace that handoff.
 
-## Unified PRD: planned contents
+## Unified PRD
 
-Create one cross-product PRD after reviewing the current game, Studio, and pack experience with the owner. Link to existing specifications and journals rather than copying their detailed rules. It should define:
+The [cross-product PRD](PRODUCT_REQUIREMENTS.md) links to existing specifications and journals rather than copying their detailed rules. The owner approved it on 2026-12-19; approval is not evidence that the experiences have passed their checks or that the remaining launch decisions are settled. It defines:
 
 - **People and journeys:** a newcomer learning and playing the game; an author creating, checking, playtesting, and releasing a pack; and a facilitator sharing it with workshop participants.
 - **Product outcome and scope:** what makes the end-to-end system ready, what is required for launch, and what is explicitly later. Separate existing behavior, gaps, and proposals.
@@ -21,7 +21,7 @@ Create one cross-product PRD after reviewing the current game, Studio, and pack 
 
 ## Sequence
 
-1. **Inventory and agree:** review existing design, journals, implementation, and launch gaps; agree on audiences, scope, and what “ready” means. Produce the unified PRD with traceable criteria.
+1. **Inventory and agree:** review existing design, journals, implementation, and launch gaps; agree on audiences and scope. The owner approved the PRD with traceable criteria; specific launch decisions remain open.
 2. **Implement and verify:** prioritize Studio launch, then address agreed game, pack, and cross-product UX gaps in small slices. Keep [Studio's launch plan](PACK_STUDIO.md#launch-readiness-plan-2026-12-19), the PRD, and the relevant feature journal current.
 3. **Gather proof as we go:** record decisions and alternatives, before/after behavior, verification and failures, feedback with appropriate permission, and links to commits, PRs, tests, and ADRs. Keep examples reproducible and distinguish direct evidence from interpretation.
 4. **Prepare the story after readiness:** once the agreed system and demonstrations are implemented and verified, choose a talk audience and venue, develop the proposal, and shape blog posts from the evidence. Do not write the final proposal or claim that DDD or AI improved speed or safety without supporting observations.
@@ -49,3 +49,27 @@ Maintain a dated trail in the existing journals; link the relevant entries from 
 - **AI-assisted work:** examples where explicit boundaries, tests, reviews, or human feedback guided a change or caught a mistake. Treat “faster” and “safer” as questions to substantiate, not established metrics.
 
 Potential artifacts include a reproducible game-to-Studio-to-pack demo, an architecture/context-map diagram, decision timelines, and anonymized before/after examples. Capture only what can be shared and verified.
+
+## Journal: establishing the readiness baseline (2026-12-19)
+
+**The question.** The owner wants a playable game and usable Studio, with enough evidence to later explain how DDD boundaries and AI-assisted development shaped the work. The immediate need was to distinguish a deployed feature from a readiness claim and to preserve the decisions while they are still fresh.
+
+**What we did.** We reviewed the architecture and feature journals against the repository and renamed the agent entry point so agents can discover it. The docs now make the play, authoring, and distribution/trust boundaries explicit, including the shared domain kernel and the separate app UIs. Stale pack and Studio status summaries were corrected without rewriting their historical logs. The owner prioritized Studio launch, then chose equal priority for independent players and facilitators and an end-to-end game–Studio–pack launch scope.
+
+**Decisions and evidence.** Community packs had already launched; Studio's M4.34 guided retelling/export/import walk and its limits are recorded in [the Studio journal](PACK_STUDIO.md#m434-ready-to-launch-2026-12-18). The post-merge CI run and focused boundary tests are recorded above. The review found that #11 and #23 proposed older dependency changes already superseded on main; both were closed with owner approval, without treating that as a dependency-security audit.
+
+**The product artifact.** The PRD in [#86](https://github.com/mooeypoo/DDDnD/pull/86) turns the goals into named journeys, acceptance targets, bounded delivery slices, and evidence to collect. The owner approved the PRD on 2026-12-19. Browser/accessibility scope, the amount of user feedback, the exact from-scratch M4 criterion, and dependency-alert dispositions are still open; PRD approval is not a launch or deployment approval.
+
+**For a future talk or post.** A useful candidate thread is the shift from “the architecture has boundaries” to “name the product journey and collect evidence at the boundaries.” The journals, ADRs, PRs and checks provide traceable examples. They do not, on their own, establish that agents or DDD made the project faster or safer; gather comparisons and human observations before making that claim.
+
+**Next.** Verify the journeys and accessibility on supported production builds; record exact observations, limitations and failures, then scope fixes into separate PRs. Ask the owner to resolve the outstanding decisions before signing off the affected launch criteria.
+
+### Initial browser smoke check
+
+On the PRD branch based on #85, both `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run build` and `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run studio:build` passed on Node 24.22.1, with dependency annotation and chunk-size warnings. The two production builds were served using `scripts/dev/serve-with-csp.mjs` and each responded HTTP 200.
+
+In the integrated Electron/Chrome 150 browser at 615×808, the game opened the lobby, started The Merger of Minor Chaos and played one card; the next turn and theater appeared. In the Studio, a DDD retelling started from scratch, showed “Saved in this browser,” and reopened after reload. The temporary draft was then deleted.
+
+**Finding to investigate:** the empty draft's balance panel simultaneously said “No cards in the deck yet,” “No events that can happen yet,” and “Nothing worth a look: your deck is close to the game's numbers.” That last sentence may imply a comparison is meaningful when there is no deck. Reproduce and address it in a focused follow-up, with a regression test; do not treat it as a balance audit result.
+
+**Limits:** 615×808 is not the Studio's supported editing target. This was an agent-driven smoke check, not a newcomer study, full playthrough, export/import, screen-reader/keyboard audit, or verification of production “Play it.” Console errors and CSP violations were not instrumented for this walk, so no claim is made about their absence. The acceptance targets remain open.
