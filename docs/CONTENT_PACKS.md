@@ -1,6 +1,6 @@
 # Community Content Packs
 
-Status: Community packs launched (M1–M3); Studio is implemented through M4.34 and awaiting its launch steps in this checkout. See the [Studio handoff](PACK_STUDIO.md#where-things-stand-2026-12-18) and section 11 for evidence. This file is the journal and plan for the feature.
+Status: Community packs launched (M1–M3); Studio is implemented through M4.33 on main, with M4.34 in PR #85 and launch still open. See the [Studio handoff](PACK_STUDIO.md#where-things-stand-2026-12-19) and section 11 for evidence. This file is the journal and plan for the feature.
 
 Audience: future-us, other agents, and later writing (talk, blog posts, the public docs site)  
 Decisions: [docs/adr/](adr/README.md)
@@ -243,7 +243,7 @@ Visual "drag-and-drop canvas" editing is deliberately not on the list for now. F
 
 ## 8. Milestones
 
-**Current reading (2026-12-19, this checkout):** M1–M3 and the community-pack launch are recorded in §11. M4.34 records a guided retelling/export/import walk, but not a fresh verification of every original acceptance criterion; Studio launch remains open. See [Studio §12 and §14](PACK_STUDIO.md#12-deploying-the-studio-netlify). The table below is the original milestone plan, not a claim that every later item is complete. Balance hints (M4.22) are not the simulated M5 balance lab; the preview handoff is built but not enabled in production. M6 and M7 are optional ideas, and their original scope has partly moved or been retired by later Studio decisions.
+**Current reading (2026-12-19):** M1–M3 and the community-pack launch are recorded in §11. The M4.34 journal in PR #85 records a guided retelling/export/import walk, but not a fresh verification of every original acceptance criterion; Studio launch remains open. See [Studio §12 and §14](PACK_STUDIO.md#12-deploying-the-studio-netlify). The table below is the original milestone plan, not a claim that every later item is complete. Balance hints (M4.22) are not the simulated M5 balance lab; the preview handoff is built but not enabled in production. M6 and M7 are optional ideas, and their original scope has partly moved or been retired by later Studio decisions.
 
 | # | Milestone | Required? | Contents | Done when |
 |---|---|---|---|---|

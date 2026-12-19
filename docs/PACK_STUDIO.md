@@ -1,6 +1,6 @@
 # DDDnD Pack Studio ("The Forge"): design brainstorm
 
-Status: **M4.34 launch-readiness pass completed in this checkout; production launch remains open.** Q13 is on hold; Q14 was resolved in the UI/UX work and later refined. See §14 for the handoff.
+Status: **M4.33 is on main; the M4.34 launch-readiness pass is in PR #85, and production launch remains open.** Q13 is on hold; Q14 was resolved in the UI/UX work and later refined. See §14 for the handoff.
 
 Decided so far: [ADR 0005](adr/0005-pack-studio-as-separate-app.md) (architecture), [ADR 0006](adr/0006-delivery-order-loading-before-studio.md) (loading before the Studio), and the decisions in §2 below.  
 Plan and milestones: [CONTENT_PACKS.md §7–8](CONTENT_PACKS.md#7-pack-studio) (M4 Studio MVP, M5 balance lab, M6 explain/graph/playtest).
@@ -2288,9 +2288,9 @@ The audit's last suggestion. D44.
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
 
-### Where things stand (2026-11-26)
+### Where things stand (2026-12-19)
 
-- **As of 2026-12-19:** this checkout includes Studio work through M4.34 on the `feat/studio-launch-readiness` branch (PR #85); do not infer that it has been merged or deployed. Recheck the branch and deploy before relying on this handoff.
+- **As of 2026-12-19:** main includes Studio work through M4.33. M4.34 is on the `feat/studio-launch-readiness` branch (PR #85), not merged or deployed. Recheck the branch and deploy before relying on this handoff.
   - The Studio creates and edits retellings of base scenarios: details, scenario, council, cards, events, aftershocks, event conditions.
   - It checks them with the game's own validator and exports them as releases (D24, D25), as a pack file or a zip with its `LICENSE` (D26).
   - DDDnD and new packs are GPL-3.0-or-later (D27, ADR 0017).
@@ -2313,7 +2313,7 @@ What a new session needs to continue without the conversation that built M4.1–
 - **Left open from the audit:**
   - a map view of cards and their impact (maybe, D28);
   - whether the game's validator should check council member ids in changes (M4.14).
-- **Evidence still to gather:** M4.34 records a guided retelling and file-import walk, not a fresh test of building the demo pack from scratch. Check that original M4 acceptance criterion and gather author feedback before treating usability or launch readiness as proven.
+- **Evidence still to gather:** the M4.34 journal in PR #85 records a guided retelling and file-import walk, not a fresh test of building the demo pack from scratch. Check that original M4 acceptance criterion and gather author feedback before treating usability or launch readiness as proven.
 
 ### Inputs to the UI/UX audit
 
