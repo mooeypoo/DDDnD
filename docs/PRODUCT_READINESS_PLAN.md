@@ -1,6 +1,6 @@
 # Unified Product Readiness and Story Plan
 
-Status: planning, 2026-12-19. This is a plan for a unified PRD and its supporting evidence, not the PRD or a talk proposal.
+Status: planning, 2026-12-19. The [unified PRD](PRODUCT_REQUIREMENTS.md) is a draft for owner review; this remains the plan for readiness and supporting evidence, not a talk proposal.
 
 ## Goal
 
@@ -10,7 +10,7 @@ Studio launch readiness comes first. The [Studio launch plan](PACK_STUDIO.md#lau
 
 ## Unified PRD: planned contents
 
-Create one cross-product PRD after reviewing the current game, Studio, and pack experience with the owner. Link to existing specifications and journals rather than copying their detailed rules. It should define:
+The [cross-product PRD draft](PRODUCT_REQUIREMENTS.md) links to existing specifications and journals rather than copying their detailed rules. Review the player, Studio, and pack experiences with the owner before treating its requirements as agreed. It should define:
 
 - **People and journeys:** a newcomer learning and playing the game; an author creating, checking, playtesting, and releasing a pack; and a facilitator sharing it with workshop participants.
 - **Product outcome and scope:** what makes the end-to-end system ready, what is required for launch, and what is explicitly later. Separate existing behavior, gaps, and proposals.
