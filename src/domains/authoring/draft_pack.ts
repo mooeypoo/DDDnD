@@ -267,14 +267,27 @@ export function removeContent(draft: DraftPack, section: DraftSection, id: strin
   return { ...draft, content: { ...draft.content, [section]: remaining } }
 }
 
-/** Updates the pack's details. The prefix is cleaned the same way as on creation. */
+/**
+ * Updates the pack's details. The prefix is cleaned the same way as on creation.
+ *
+ * Until the first export, a prefix the author hasn't set follows the pack's
+ * name (M4.34): "Compliance Gauntlet, retold" starts as `compliance`, and
+ * renaming it "The Clinic Audit" makes it `clinic_audit`, so the file, the
+ * folder and the tag carry the author's name for it. Once exported (or
+ * imported) the prefix is the pack's id out in the world, and stays.
+ */
 export function updateDraftDetails(
   draft: DraftPack,
   details: Partial<Pick<DraftPack, 'name' | 'description' | 'prefix' | 'authors'>>,
 ): DraftPack {
-  return {
-    ...draft,
-    ...details,
-    ...(details.prefix !== undefined ? { prefix: contentPrefix(details.prefix) || draft.prefix } : {}),
-  }
+  if (details.prefix !== undefined) return { ...draft, ...details, prefix: contentPrefix(details.prefix) || draft.prefix }
+  if (details.name !== undefined && prefixFollowsName(draft)) return { ...draft, ...details, prefix: contentPrefix(details.name) || draft.prefix }
+  return { ...draft, ...details }
+}
+
+/** True while the prefix is still the one the name gave it (or the name is empty), and nothing has gone out under it. */
+export function prefixFollowsName(draft: DraftPack): boolean {
+  if (draft.released) return false
+  const fromName = contentPrefix(draft.name)
+  return !fromName || draft.prefix === fromName
 }

@@ -64,6 +64,7 @@ The Studio lets someone make a pack **without writing JSON, without knowing ids 
 | D42 | **"Share it" says both ways players get a pack, and checks the author's link by the game's own rule.** The file (sent by hand, nothing hosted) or a GitHub link to its `manifest.json`, pinned to a release tag the Studio names (`<pack id>-v<version>`). A link is checked with the content domain's `checkPackSourceUrl` (ADR 0003), after turning a github.com page link into its raw link (`checkShareLink`); the check reads the link's shape and never goes online. It says why only GitHub, in the game's terms. | The owner's request: people should understand their options, and that GitHub is the only host the game allows for now. ADR 0003 decision 8 already said the Studio enforces the same policy as the game; this is where an author meets it. |
 | D43 | **A facilitator's page in the docs, and a game link to hand players.** `docs-site/guide/facilitating.md` covers before, during and after a session, linked from the welcome page, Share it, and the Studio guide. Once a link checks out, Share it also gives the game's own import link (`https://dddnd.app/community?pack=<encoded manifest link>`, `gameImportLink`), which the game already opens as Import a pack, filled in and never loaded by itself. The zip's README names the release tag and the game link instead of placeholders. | The audit's "facilitator's page" (D1: facilitators come first). The game's `?pack=` link existed since M2 but nothing told authors about it; it turns "paste this into a field" into one click, with the game's consent screen unchanged. A test ties the Studio's path to the game's `BAZAAR_PATH`. |
 | D44 | **Skill tutorials: one skill each, done in the author's own pack with the real editors.** "Make a reaction", "Add an aftershock", "Couple two scores" (a new subject's only). Each step ticks from the draft (`tutorialProgress`), only for what's new since the tutorial began (`beginTutorial` records the section's ids), and never for a Studio default ("New reaction", below 40, −3, a 70% cut). For what the skill needs first (a score, a person, a card) the step's button is the Studio's own "+ New …"; for the skill itself, "Show me" focuses the button the author presses. The tutorial lives with the open workspace, not the draft: starting or stopping one is never an edit, an undo step, or saved. | The audit's last suggestion, after Scratch's in-editor tutorials: learn a skill where it's used, then "keep building". The guided round teaches a whole pack; these teach the parts it leaves out. |
+| D45 | **Until the first export, a prefix the author hasn't set follows the pack's name.** "Compliance Gauntlet, retold" starts as `compliance`; renamed "The Clinic Audit", it becomes `clinic_audit`, and so do the file, the folder and the GitHub tag. A prefix the author typed stays, and once a pack has been exported or imported its prefix is its id and never moves (`updateDraftDetails`, `prefixFollowsName`). | Found in the launch walk (M4.34): a pack named for the author's organization shipped as `compliance-v1.0.0.dddnd-pack.json`, and every author who started from that scenario got the same pack id. Ids don't have to be unique (ADR 0012), but the file is what players receive, and before the first export nothing is out in the world to break. |
 
 ---
 
@@ -175,7 +176,7 @@ A first-run walkthrough that **builds a real, small pack**, then hands it over. 
 5. ~~New-topic authoring (scores, endings, classes) and the guided round~~ (M4.17–M4.21), ~~and the new-topic round~~ (M4.25, D37).
 6. ~~Balance hints~~ (M4.22, D36), and the smaller items: ~~"Go to it" focusing the exact field~~ and ~~a warning when the prefix (the pack's id) changes after a release~~ (M4.23), ~~undo/redo, and search~~ (M4.24). (The sidebar's collapse and filter came with the audit, M4.9.)
 7. ~~**The UI/UX audit (D23)**~~ (M4.9–M4.15, brought forward and done first). The patterns for every later screen are in §9.1.
-8. Launch: remove `noindex`, and add the Studio's origin to the game's preview allowlist.
+8. Launch. ~~The readiness pass: an author's whole path, end to end, and a favicon and link preview for both sites~~ (M4.34). Then the launch PR: remove `noindex`, and add the Studio's origin to the game's preview allowlist (§12).
 
 **Later:**
 - **M5:** balance lab (D3).
@@ -425,6 +426,7 @@ After the first deploy, **Site configuration → Build & deploy → Build settin
 4. At launch, in one PR:
    - remove `noindex` (`studio/index.html` and `X-Robots-Tag` in `studio/netlify.toml`);
    - switch "Play it" on: add `https://studio.dddnd.app` to `PRODUCTION_PREVIEW_ORIGINS` (`src/ui/preview/preview_session.ts`) and set `PLAY_IT_IN_PRODUCTION = true` (`studio/src/content/game_preview.ts`). A test (`tests/architecture/game_studio_sync.test.ts`) fails if only one of them changes.
+5. After the deploy, check the link preview: paste `https://studio.dddnd.app` into a Slack or LinkedIn message (or a preview checker). The Studio's Open Graph tags name `https://studio.dddnd.app/og-image.png` outright (M4.34), so the preview works only once the domain is attached.
 
 **What the game's site needs:** nothing until "Play it" (§11). The game's `netlify.toml` and site are unaffected, because the Studio site reads only `studio/netlify.toml`. The Studio site skips deploys when nothing under `studio/`, `src/domains/`, `content/` (it ships the first-party packs, M4.3) or the package files changed. That was checked locally: the scaffold commit builds, and the launch PR, which touches neither, is skipped.
 
@@ -2272,11 +2274,48 @@ The audit's last suggestion. D44.
   - `tests/studio/skill_tutorials.test.ts` (5): the panel's next step, its tip and button, "Show me"; the done state and "Next"; the summary's list starts one; nothing offered without a workspace to run it.
 - Headless Chrome, production build with the Studio CSP, at 1440×1000 and 1024×768: a new subject from scratch, all three tutorials in a row by their buttons and the keyboard ("Show me" focused the field or button each time); "Learn how" on a member's page; Stop; zero CSP violations, no console errors.
 
+### M4.34: Ready to launch (2026-12-18)
+
+The pass before the launch PR (§6 item 8): an author's whole path once more, as someone new would take it, on production builds of both apps with their real CSPs; then the favicons and link previews the owner asked for. D45.
+
+**The path walked:** the welcome page; Create a pack; "Step by step" from Compliance Gauntlet; the eight steps of the round (a name, the scenario, a council member of their own with a reaction, a card, an event, the checks, "Play it", which says it arrives with the launch); Finish; Export, downloading `clinic_audit-v1.0.0.dddnd-pack.json`. Then the game: the Community bazaar, Import a pack, the file; the review (name, author, license, the scenario); Import; Open; a class; the table, where the author's Head of Compliance sat with the game's council; turns until the author's card came up (turn 5), and the Annals showed it played: "Freeze the Records Schema … Head of Compliance +2". That's M4's "done when" (§6), end to end, with zero CSP violations and no console errors in either app.
+
+**What an author sees, new:**
+- **A link preview for the Studio** (`studio/public/og-image.svg`, rendered to `og-image.png`): the game's frame with the Forge's anvil and ember, "Pack Studio · Make DDDnD about your world", the welcome page's sentence, "No code · Free · In your browser", and `studio.dddnd.app` on the plaque. Open Graph and Twitter tags in `studio/index.html`, at absolute addresses, which crawlers need.
+- **A home-screen icon** (`apple-touch-icon.png`, 180×180) for the Studio (the anvil) and the game (its sigil), beside the SVG favicons both already had.
+- **The pack's file is named for the pack** (D45): renaming the round's copy "The Clinic Audit" makes the prefix `clinic_audit`, so the file, the zip's folder and the release tag follow.
+
+**Found in the walk, and fixed:**
+- **"That's the most the game allows on one card." showed at 0 of 8** in the guided round and in example packs. M4.33 put "Learn how" between the add row's `v-if` and this `v-else`, so the message paired with "Learn how" instead: shown wherever no tutorial is offered, and never shown on a full card where one is. "Learn how" now sits in the add row, as it does for reactions. A regression of #84, caught by nothing until the walk; `tests/studio/aftershock_editor.test.ts` holds all four cases.
+- **"Improved Domain Clarity" twice in "Or one of the game's…".** The base game keeps old versions so packs made against them still load (v1 and v2 of that aftershock, of three cards, of an event); the pickers listed every version. v1 even changes `technical_debt`, a score the game no longer has. `newestOfEach` (domain) gives the newest of each id; the aftershock picker, "Add cards/events from the game" and the council's "Bring someone to the table" use it.
+- **"It nets -3." with a hyphen,** where every other change reads "−3". The card editor had its own `signed`; it uses the domain's `signedDelta` now.
+- **The pack exported as `compliance`** (D45, above).
+- **The round's Back/Next bar stopped 2rem above the bottom,** with the step's content showing beneath it. The guide is its own scroller with 2rem of bottom padding, and a sticky offset counts from inside that padding; `bottom: -2rem` puts it flush (checked by measuring at both sizes, top and scrolled to the end).
+
+**Not changed, and why:**
+- **The round's council and cards steps didn't tick** with one member and one card: the round asks for two and three (`ROUND_ASKS`), and the step says so ("Write three", with empty slots for the rest). Working as designed.
+- **The game's preview image address is relative in a local build:** the game fills it from `VITE_SITE_URL`, which Netlify sets; the live site's is absolute. The Studio names `https://studio.dddnd.app` outright instead: it's one site with one address, and a build setting would be one more thing to forget at launch. Its preview works once the domain is attached (§12, step 5).
+
+**Decision (D45):** a prefix the author hasn't set follows the name until the first export. "Hasn't set" is read from the draft: the prefix is still what `contentPrefix` makes of the current name (or the name is empty, mid-typing). Released or imported drafts never move, because then the prefix is the pack's id out in the world, and M4.23 already warns when that changes.
+
+**For the talk: an invariant with a lifetime.** "The pack id doesn't change" isn't true from the start; it becomes true at the first export, when the id leaves the author's hands. Before that, the id is derived from the name, a projection; after, it's identity. The rule names the moment (`released`) instead of guarding the field everywhere, and the same moment already drives the version-bump assistant and the id-change warning. The walk found it because a new author never opens "Behind the scenes".
+
+**Verification:**
+- Tests: 1496 in total (+11):
+  - `tests/architecture/link_previews.test.ts` (4): for both sites, a favicon and a 180×180 home-screen icon that ship; Open Graph and Twitter tags with a 1200×630 image at an absolute address (the game's through its `%SITE_URL%`).
+  - `tests/studio/aftershock_editor.test.ts` (4): the add row with and without a tutorial, the limit message only when full, each game aftershock once at its newest version. All four fail on `main`.
+  - `tests/authoring/draft_pack.test.ts` (+1): the prefix follows the name, typed a letter at a time and through empty; a typed prefix stays; a released one stays.
+  - `tests/authoring/draft_reading.test.ts` (+1): `newestOfEach`, on the base game's real duplicates.
+  - `tests/studio/editor_actions.test.ts` (+1): the card's net with a true minus.
+- Headless Chrome on production builds with their CSPs (the Studio on 4319, the game on 5317), at 1440×1000 and 1024×768: the path above; the round's bar at the top and the end of a long step; the icons and preview image served (200, the right types); zero CSP violations, no console errors.
+
+**Left for the launch PR** (§12): remove `noindex`; switch "Play it" on in both apps together; attach `studio.dddnd.app` first (the owner's, in Netlify and DNS), then check the link preview.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
 
-### Where things stand (2026-11-26)
+### Where things stand (2026-12-18)
 
 - **On `main`:** M4.1–M4.14.
   - The Studio creates and edits retellings of base scenarios: details, scenario, council, cards, events, aftershocks, event conditions.
@@ -2297,7 +2336,7 @@ What a new session needs to continue without the conversation that built M4.1–
   - any rule about content goes in the domain first, with a test.
 - **Other open PRs:** #23 (Dependabot, vite) and #11 (Copilot) are deferred by the owner, like the Dependabot alerts.
 - **"Play it" is built** (M4.16), trusted in production from the launch (D32).
-- **New-topic authoring has started** (M4.17: the skeleton and scores, D33). Endings (N2) are M4.18 (D34); classes, challenges and coupling rules (N3) are M4.19; importing and editing the SRE pack (N4, first half) is M4.20, and the guided round (N4, second half, D35) is M4.21. Balance hints are M4.22 (D36). "Go to it" landing on the field, and the pack-id warning, are M4.23; undo/redo and find are M4.24, which finishes §6 item 6. The new-topic round is M4.25 (D37); M4.26 shows when anything is being worked out (§9.1). The first-screen audit (the owner's choices, D38, D39) is M4.27 (the welcome page, `#/packs`, one name per kind) and M4.28 (the create screen's two questions, the scenario preview, a retelling from scratch). The example packs, vendored at their tags and opened view-only, are M4.29 (D40); starting a new subject from one is M4.30 (D41). "Share it" on the export page is M4.31 (D42); the facilitator's page and the game link are M4.32 (D43); skill tutorials are M4.33 (D44), which finishes the audit's suggestions. Each follows §9.1.
+- **New-topic authoring has started** (M4.17: the skeleton and scores, D33). Endings (N2) are M4.18 (D34); classes, challenges and coupling rules (N3) are M4.19; importing and editing the SRE pack (N4, first half) is M4.20, and the guided round (N4, second half, D35) is M4.21. Balance hints are M4.22 (D36). "Go to it" landing on the field, and the pack-id warning, are M4.23; undo/redo and find are M4.24, which finishes §6 item 6. The new-topic round is M4.25 (D37); M4.26 shows when anything is being worked out (§9.1). The first-screen audit (the owner's choices, D38, D39) is M4.27 (the welcome page, `#/packs`, one name per kind) and M4.28 (the create screen's two questions, the scenario preview, a retelling from scratch). The example packs, vendored at their tags and opened view-only, are M4.29 (D40); starting a new subject from one is M4.30 (D41). "Share it" on the export page is M4.31 (D42); the facilitator's page and the game link are M4.32 (D43); skill tutorials are M4.33 (D44), which finishes the audit's suggestions. M4.34 is the launch-readiness pass: an author's whole path in production builds, its fixes, the favicons and link previews, and the prefix following the name (D45). What's left of M4 is the launch PR (§6 item 8, §12). Each follows §9.1.
 - **Left open from the audit:**
   - a map view of cards and their impact (maybe, D28);
   - whether the game's validator should check council member ids in changes (M4.14).
@@ -2335,7 +2374,7 @@ The owner's words and the known items, collected from the conversations that bui
 
 ### How to check work
 
-- `npx vitest run` (1358 tests at M4.18). `npx vue-tsc --noEmit` for types.
+- `npx vitest run` (1496 tests at M4.34). `npx vue-tsc --noEmit` for types.
 - **Headless Chrome on a production build with the real CSP.** `vite preview` sends no CSP, so:
   1. Run `npm run studio:build`.
   2. Run `node scripts/dev/serve-with-csp.mjs studio 4319` (for the game: `npm run build`, then the same script with `.` and port 5317).

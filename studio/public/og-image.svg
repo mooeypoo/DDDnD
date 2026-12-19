@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!--
+    The Pack Studio's link preview (Open Graph, 1200×630). The same frame as
+    the game's (public/og-image.svg), with the Forge's mark (the anvil, D19)
+    and its ember. Rendered to og-image.png by scripts/generate-og-image.mjs.
+  -->
+  <defs>
+    <radialGradient id="og-bg" cx="280" cy="300" r="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a1608"/>
+      <stop offset="55%" stop-color="#120e08"/>
+      <stop offset="100%" stop-color="#080604"/>
+    </radialGradient>
+
+    <linearGradient id="sigil-bronze-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c89824"/>
+      <stop offset="50%" stop-color="#a07018"/>
+      <stop offset="100%" stop-color="#c89824"/>
+    </linearGradient>
+
+    <radialGradient id="sigil-content-bg" cx="50" cy="62" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3a1c08"/>
+      <stop offset="60%" stop-color="#1a0f04"/>
+      <stop offset="100%" stop-color="#0c0a05"/>
+    </radialGradient>
+
+    <linearGradient id="og-divider" x1="0" y1="70" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c89824" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#c89824" stop-opacity="0.55"/>
+      <stop offset="80%" stop-color="#a07018" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#c89824" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="url-plaque" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1608"/>
+      <stop offset="100%" stop-color="#160c05"/>
+    </linearGradient>
+
+    <pattern id="og-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.5" fill="rgba(200,152,36,0.05)"/>
+    </pattern>
+
+    <filter id="og-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="0.88 0 0 0 0
+                0 0.5 0 0 0
+                0 0   0 0 0
+                0 0   0 0.4 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="spark-glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="ember-core" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#f0b27a" stop-opacity="0.08"/>
+      <stop offset="62%" stop-color="#e0803a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="ember-outer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d35a1f" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#d35a1f" stop-opacity="0.06"/>
+      <stop offset="64%" stop-color="#d35a1f" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#e0803a" stop-opacity="0.62"/>
+    </linearGradient>
+    <filter id="ember-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Workshop field -->
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <rect width="1200" height="630" fill="url(#og-grid)"/>
+
+  <!-- Bronze frame -->
+  <rect x="28" y="28" width="1144" height="574" rx="3"
+        fill="none" stroke="#c89824" stroke-width="1" opacity="0.28"/>
+  <g stroke="#c89824" stroke-width="2.5" fill="none" stroke-linecap="butt" opacity="0.7">
+    <path d="M28,70 V28 H70"/>
+    <path d="M1172,70 V28 H1130"/>
+    <path d="M28,560 V602 H70"/>
+    <path d="M1172,560 V602 H1130"/>
+  </g>
+
+  <!-- Sigil: the game's frame, the Forge's anvil -->
+  <g transform="translate(78, 145) scale(3.35)" filter="url(#og-glow)">
+    <path d="M13,0 H87 L100,13 V87 L87,100 H13 L0,87 V13 Z" fill="#0d0904"/>
+    <path d="M15,2 H85 L98,15 V85 L85,98 H15 L2,85 V15 Z" fill="url(#sigil-bronze-v)"/>
+    <path d="M25,12 H75 L88,25 V75 L75,88 H25 L12,75 V25 Z" fill="url(#sigil-content-bg)"/>
+    <!-- The anvil and its sparks (studio/public/forge-mark.svg, scaled) -->
+    <g transform="translate(13.2, 14) scale(2.2)" stroke="#d4b860" stroke-width="0.9"
+       fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 14h20v4h-7l-1 5 5 3v3H8v-3l5-3-1-5h-2c-3 0-6-1.5-7-3 2-.5 4-1 6-1z"/>
+      <g stroke="#f0b27a">
+        <path d="M19 9V5"/>
+        <path d="M14 10l-2-3"/>
+        <path d="M24 10l2-3"/>
+      </g>
+    </g>
+    <g stroke="#c89824" stroke-width="2" fill="none" stroke-linecap="butt">
+      <path d="M13,22 H22 V13"/>
+      <path d="M87,22 H78 V13"/>
+      <path d="M13,78 H22 V87"/>
+      <path d="M87,78 H78 V87"/>
+    </g>
+  </g>
+  <circle cx="245" cy="315" r="198" fill="none" stroke="#c89824" stroke-width="0.8" opacity="0.06"/>
+
+  <!-- A few sparks off the anvil -->
+  <g fill="#f0b27a" filter="url(#spark-glow)">
+    <circle cx="214" cy="178" r="2.2" opacity="0.9"/>
+    <circle cx="300" cy="168" r="1.8" opacity="0.8"/>
+    <circle cx="186" cy="150" r="1.4" opacity="0.6"/>
+    <circle cx="330" cy="140" r="1.3" opacity="0.55"/>
+    <circle cx="262" cy="128" r="1.6" opacity="0.7"/>
+  </g>
+
+  <line x1="486" y1="70" x2="486" y2="560" stroke="url(#og-divider)" stroke-width="1.5"/>
+
+  <!-- Ember wash above the title -->
+  <g transform="translate(0, -10)" filter="url(#ember-glow)">
+    <path d="M610,118 C742,98 872,92 1002,100 C1098,106 1182,102 1248,66 C1208,112 1148,142 1064,150 C924,162 770,160 610,170 Z"
+      fill="url(#ember-outer)" opacity="0.75"/>
+    <path d="M640,124 C760,110 880,106 990,112 C1082,116 1158,112 1222,86 C1188,126 1134,148 1058,156 C934,168 792,168 640,176 Z"
+      fill="url(#ember-core)" opacity="0.88"/>
+  </g>
+
+  <!-- Title -->
+  <text x="528" y="104"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="18" fill="#c8a040" letter-spacing="4">DDDnD</text>
+  <text x="526" y="168"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="70" font-weight="700"
+        fill="#e8c460"
+        letter-spacing="4">Pack Studio</text>
+
+  <line x1="526" y1="188" x2="1120" y2="188"
+        stroke="#c89824" stroke-width="1.2" opacity="0.45"/>
+
+  <text x="528" y="228"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="23" font-weight="400"
+        fill="#c8a040"
+        letter-spacing="1.8">Make DDDnD about your world</text>
+
+  <!-- What it is, in the welcome page's words -->
+  <text x="528" y="292"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="26" font-weight="400"
+        fill="#f0e8d0">Write your own scenarios for the card</text>
+  <text x="528" y="328"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="26" font-weight="400"
+        fill="#f0e8d0">game about architecture under pressure:</text>
+  <text x="528" y="364"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="26" font-weight="400"
+        fill="#f0e8d0">your system, your people, your moves.</text>
+
+  <!-- Chips -->
+  <g transform="translate(528, 402)">
+    <rect x="0" y="0" width="118" height="34" rx="17" fill="rgba(42,22,8,0.92)" stroke="#c89824" stroke-width="1" opacity="0.9"/>
+    <text x="59" y="22" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="14" fill="#e8c460" letter-spacing="2.2">NO CODE</text>
+
+    <rect x="134" y="0" width="92" height="34" rx="17" fill="rgba(42,22,8,0.92)" stroke="#c89824" stroke-width="1" opacity="0.9"/>
+    <text x="180" y="22" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="14" fill="#e8c460" letter-spacing="2.2">FREE</text>
+
+    <rect x="242" y="0" width="200" height="34" rx="17" fill="rgba(42,22,8,0.92)" stroke="#c89824" stroke-width="1" opacity="0.9"/>
+    <text x="342" y="22" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="14" fill="#e8c460" letter-spacing="2.2">IN YOUR BROWSER</text>
+  </g>
+
+  <!-- The address, on an ember plaque -->
+  <g transform="translate(526, 478)">
+    <rect x="0" y="0" width="620" height="86" rx="10"
+          fill="url(#url-plaque)"
+          stroke="#e0803a" stroke-width="2"/>
+    <text x="310" y="36" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="18" fill="#f0b27a" letter-spacing="3.5">THE FORGE · MAKE A PACK</text>
+    <text x="310" y="70" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="34" font-weight="700"
+          fill="#f5e6b8" letter-spacing="1.5">studio.dddnd.app</text>
+  </g>
+</svg>

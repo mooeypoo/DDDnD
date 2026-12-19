@@ -20,6 +20,7 @@ import {
   manifestRefs,
   memberOfReaction,
   addReaction,
+  newestOfEach,
   newestRef,
   ownEntity,
   ownItemsNamingAfterRemoval,
@@ -89,6 +90,16 @@ describe('reading a draft over the base game', () => {
     expect(refs).toContainEqual({ id: 'cto', version: 1 })
     expect(newestRef([{ id: 'a', version: 1 }, { id: 'a', version: 3 }, { id: 'b', version: 9 }], 'a')).toEqual({ id: 'a', version: 3 })
     expect(newestRef(refs, 'nobody')).toBeNull()
+  })
+
+  it('offers the newest version of each of the game\'s items, once (M4.34)', () => {
+    expect(newestOfEach([{ id: 'a', version: 1 }, { id: 'b', version: 1 }, { id: 'a', version: 2 }])).toEqual([{ id: 'a', version: 2 }, { id: 'b', version: 1 }])
+    // The base game keeps "Improved Domain Clarity" at v1 and v2, and three cards the same way
+    const aftershocks = newestOfEach(manifestRefs(MANIFEST, 'delayed_effects'))
+    expect(aftershocks.filter((ref) => ref.id === 'improved_clarity')).toEqual([{ id: 'improved_clarity', version: 2 }])
+    const cards = newestOfEach(manifestRefs(MANIFEST, 'cards'))
+    expect(new Set(cards.map((ref) => ref.id)).size).toBe(cards.length)
+    expect(cards).toContainEqual({ id: 'refactor_module', version: 2 })
   })
 })
 

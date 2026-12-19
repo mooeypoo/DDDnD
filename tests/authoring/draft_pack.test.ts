@@ -18,6 +18,8 @@ import {
   exportDraftBundle,
   putContent,
   removeContent,
+  updateDraftDetails,
+  type DraftPack,
   type FirstPartyPack,
 } from '@/domains/authoring'
 import type { Card, ContentPackManifest } from '@/domains/content/model'
@@ -53,6 +55,26 @@ describe('a draft pack', () => {
     expect(draft.prefix).toBe('payments')
     const manifest = draftManifest(draft, { schema_version: 1, base_version: '1.4.0' })
     expect(manifest).toMatchObject({ schema_version: 1, kind: 'extension', depends_on: [{ pack_id: 'base', version: '1.4.0' }], license: 'GPL-3.0-or-later', base_url: '.' })
+  })
+
+  it('lets an unset prefix follow the name until the first export, so the file carries the author\'s name (M4.34)', async () => {
+    const { provider } = baseProvider()
+    const { draft } = await draftFromBaseScenario(provider, MONOLITH, { name: 'Monolith of Mild Despair, retold', authors: AUTHOR })
+    expect(draft.prefix).toBe('monolith_of_mild')
+    expect(updateDraftDetails(draft, { name: 'The Clinic Audit' }).prefix).toBe('clinic_audit')
+
+    // Typed a letter at a time, cleared on the way, it still ends on the name
+    let typed = draft
+    for (const name of ['', 'T', 'Th', 'The', 'The C', 'The Clinic', 'The Clinic Audit']) typed = updateDraftDetails(typed, { name })
+    expect(typed.prefix).toBe('clinic_audit')
+
+    // A prefix the author set stays, whatever the name does
+    const set = updateDraftDetails(draft, { prefix: 'records' })
+    expect(updateDraftDetails(set, { name: 'The Clinic Audit' }).prefix).toBe('records')
+
+    // Once it has gone out (exported or imported), the prefix is the pack's id and stays
+    const released: DraftPack = { ...draft, released: { version: '1.0.0', content: draft.content } }
+    expect(updateDraftDetails(released, { name: 'The Clinic Audit' }).prefix).toBe('monolith_of_mild')
   })
 
   it('gives new content prefixed, unique ids from names, at version 1', () => {
