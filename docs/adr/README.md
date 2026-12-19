@@ -9,7 +9,7 @@ An ADR captures one decision: the context that forced it, what we chose, what we
 - One decision per file: `NNNN-short-kebab-title.md`.
 - Status is one of `Proposed`, `Accepted`, `Superseded by NNNN`, or `Rejected`.
 - Accepted ADRs are not rewritten. If a decision changes, write a new ADR that supersedes the old one and update the old one's status line only.
-- Every ADR names the canonical docs it affects, so the rule it introduces lands in [AGENT.md](../../AGENT.md), [ARCHITECTURE.md](../../ARCHITECTURE.md), or the schema docs when it is implemented.
+- Every ADR names the canonical docs it affects, so the rule it introduces lands in [AGENTS.md](../../AGENTS.md), [ARCHITECTURE.md](../../ARCHITECTURE.md), or the schema docs when it is implemented.
 
 ## Index
 

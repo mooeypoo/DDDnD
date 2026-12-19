@@ -510,11 +510,11 @@ Per pack (top-level `license`). Author entries are for credit metadata.
 
 ### Are external packs loaded through UI today?
 
-Current implementation is prepared for package-based loading and remote-ready manifest structure. Discovery/import UX for external packs is a follow-up feature.
+Yes. The Community bazaar supports importing a pack from an allowed GitHub URL or a local bundle file, with review before import. See [CONTENT_PACKS.md](CONTENT_PACKS.md) and [ADR 0016](adr/0016-community-packs-launched.md).
 
 ## Related docs
 
 - `CONTENT_SCHEMA.md`
 - `CONTENT_VERSIONING.md`
 - `ARCHITECTURE.md`
-- `AGENT.md`
+- `AGENTS.md`

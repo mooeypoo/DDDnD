@@ -9,7 +9,7 @@ Feature journal: [docs/CONTENT_PACKS.md](../CONTENT_PACKS.md) (section "Presenta
 
 Once anyone can write a pack, authors will want to control how things look: "the CFO is the dragon warrior", "this scenario is in the throne room", "this score is red". The first proposal was an optional per-pack `presentation.json` with a fixed set of allowed values.
 
-That collides with an existing rule in [AGENT.md](../../AGENT.md) and [ARCHITECTURE.md](../../ARCHITECTURE.md): scene selection, `avatarRole` assignment, and presentation concepts are UI-only and must not leak into content or validation.
+That collides with an existing rule in [AGENTS.md](../../AGENTS.md) and [ARCHITECTURE.md](../../ARCHITECTURE.md): scene selection, `avatarRole` assignment, and presentation concepts are UI-only and must not leak into content or validation.
 
 The question in the design discussion was: do we need content to say anything about looks at all? What if the UI assigns characters itself every time?
 

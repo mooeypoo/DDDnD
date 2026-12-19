@@ -2,9 +2,9 @@
 
 Status: Landed in production. This file remains the journal for play-surface decisions.  
 Audience: future-us, other agents, and later writing (blog posts, talks)  
-Related: [AGENT.md](../AGENT.md), [ARCHITECTURE.md](../ARCHITECTURE.md), [GAME_DESIGN.md](../GAME_DESIGN.md), [CONTENT_VERSIONING.md](../CONTENT_VERSIONING.md), [docs/CONTENT_FAIRNESS_AND_BALANCE_AUDIT_SPEC.md](CONTENT_FAIRNESS_AND_BALANCE_AUDIT_SPEC.md)
+Related: [AGENTS.md](../AGENTS.md), [ARCHITECTURE.md](../ARCHITECTURE.md), [GAME_DESIGN.md](../GAME_DESIGN.md), [CONTENT_VERSIONING.md](../CONTENT_VERSIONING.md), [docs/CONTENT_FAIRNESS_AND_BALANCE_AUDIT_SPEC.md](CONTENT_FAIRNESS_AND_BALANCE_AUDIT_SPEC.md)
 
-This is the canonical document for the play overhaul. If a conversation starts cold, read this after the base AGENT.md set.
+This is the canonical document for the play overhaul. If a conversation starts cold, read this after the base AGENTS.md set.
 
 ---
 
@@ -115,7 +115,7 @@ History records a `player_intent` so exact-run replay knows whether the turn was
 
 The current fairness runner picks a random playable card from the **entire** pool. If the UI hid 20 cards but `play_turn` still accepted them, a clever player (or a test) would still be playing the catalog. If the UI hid 20 cards and `play_turn` rejected them, but the audit still picked from 26, we would bless scenarios that are only fair with a catalog.
 
-AGENT.md is blunt: UI must not implement gameplay rules. A legal hand is a rule. It lives in simulation. The UI only renders the hand it was given.
+AGENTS.md is blunt: UI must not implement gameplay rules. A legal hand is a rule. It lives in simulation. The UI only renders the hand it was given.
 
 ### Fairness after this
 
@@ -162,7 +162,7 @@ Do not add a parallel product tree.
 
 ## 7. Tests: what has to change, and why we are not “changing tests to make them pass”
 
-The rule in AGENT.md still holds: do not edit tests only to force a green bar. Do edit tests when the **rule under test** changed, and say so.
+The rule in AGENTS.md still holds: do not edit tests only to force a green bar. Do edit tests when the **rule under test** changed, and say so.
 
 ### Engine tests that should keep passing as-is
 

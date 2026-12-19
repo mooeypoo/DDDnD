@@ -161,7 +161,7 @@ Prefer the current player-facing terms used by the UI and docs:
 
 ## Reference Docs
 
-- [AGENT.md](./AGENT.md) - working rules for humans and coding agents
+- [AGENTS.md](./AGENTS.md) - working rules for humans and coding agents
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - technical boundaries and architecture rules
 - [GAME_DESIGN.md](./GAME_DESIGN.md) - design intent and gameplay model
 - [CONTENT_SCHEMA.md](./CONTENT_SCHEMA.md) - content structure reference

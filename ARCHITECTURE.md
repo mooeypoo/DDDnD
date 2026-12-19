@@ -4,7 +4,7 @@ This document describes the technical architecture of the DDDnD game.
 
 The game simulates the evolution of a software system as architectural decisions are made over multiple turns.
 
-For work-routing and canonical reading order, see [AGENT.md](AGENT.md).
+For work-routing and canonical reading order, see [AGENTS.md](AGENTS.md).
 
 ---
 
@@ -15,12 +15,15 @@ The system is divided into domains:
 ```
 content - authored game data
 simulation - deterministic game engine
+authoring - pack drafts and editing rules
 persistence - save/load/export
 reporting - summaries and sharing
-ui - Vue interface
+ui - game Vue interface
+studio - separate authoring app
 ```
 
 Simulation must remain independent from UI and browser concerns.
+These are ownership boundaries, not a ban on domain dependencies: simulation consumes content models, and persistence and reporting consume simulation records. The game and Studio share domain code, but not each other's UI.
 
 ---
 
@@ -193,9 +196,11 @@ All randomness must use a seeded random generator.
 ```
 src/domains/content
 src/domains/simulation
+src/domains/authoring
 src/domains/persistence
 src/domains/reporting
 src/ui
+studio/src
 ```
 
 Simulation must not import UI or browser APIs.
@@ -351,11 +356,11 @@ Exact-run exports are not yet required to be a full archival dump of all possibl
 
 ---
 
-## Community Content Packs (planned)
+## Community Content Packs and Studio
 
-Status: accepted design, not yet implemented. See [docs/CONTENT_PACKS.md](docs/CONTENT_PACKS.md) and [docs/adr/](docs/adr/README.md).
+Community packs are launched ([ADR 0016](docs/adr/0016-community-packs-launched.md)). Studio is implemented through its launch-readiness pass, with production launch steps still outstanding in this checkout. See [docs/CONTENT_PACKS.md](docs/CONTENT_PACKS.md), [docs/PACK_STUDIO.md](docs/PACK_STUDIO.md), and [docs/adr/](docs/adr/README.md).
 
-Planned boundary changes, recorded here so new work does not contradict them:
+Boundaries and decisions:
 
 - Packs are declarative data interpreted by the fixed engine. They never contain code, expressions, markup, or asset paths ([ADR 0001](docs/adr/0001-community-content-packs.md)).
 - The content domain validates every field against a schema with resource limits, not only references. It resolves refs within a pack and its declared dependencies. External packs cannot override another pack's content.

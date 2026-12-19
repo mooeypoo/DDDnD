@@ -34,7 +34,7 @@ The current behavior is not necessarily a simulation bug. It appears to be a com
 
 ## 4. Architectural Constraints
 
-This spec follows the repository rules in [AGENT.md](../AGENT.md) and [ARCHITECTURE.md](../ARCHITECTURE.md).
+This spec follows the repository rules in [AGENTS.md](../AGENTS.md) and [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 Required boundaries:
 

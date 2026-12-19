@@ -4,9 +4,9 @@ This document defines how authored game content is structured.
 
 Content files live in the `/content` directory.
 
-For domain boundaries and validation ownership, see [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENT.md](AGENT.md).
+For domain boundaries and validation ownership, see [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md).
 
-For UI presentation terminology (`playerClass`, `endingType`, `avatarRole`), see [AGENT.md](AGENT.md). This schema document remains source-of-truth for JSON structure.
+For UI presentation terminology (`playerClass`, `endingType`, `avatarRole`), see [AGENTS.md](AGENTS.md). This schema document remains source-of-truth for JSON structure.
 
 ---
 

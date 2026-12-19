@@ -4,7 +4,7 @@ Storybook is set up in this repository as a **development/design tool only**.
 
 Canonical companions:
 
-- [AGENT.md](../AGENT.md) for required reading and task routing
+- [AGENTS.md](../AGENTS.md) for required reading and task routing
 - [ARCHITECTURE.md](../ARCHITECTURE.md) for domain boundaries
 - [docs/SCENE_VISUAL_DIRECTION.md](SCENE_VISUAL_DIRECTION.md) for scene composition and `avatarRole` art-direction rules
 - [docs/PRESENTATION_ASSET_PLAN.md](PRESENTATION_ASSET_PLAN.md) for current asset strategy and format policy

@@ -6,7 +6,7 @@ DDDnD is a humorous simulation of software architecture decision-making using co
 
 The player joins the council as a systems architect and tries to leave a struggling system stronger before the turns run out.
 
-For architecture boundaries and routing, see [AGENT.md](AGENT.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
+For architecture boundaries and routing, see [AGENTS.md](AGENTS.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
 
 The live play surface is the **war table** (legal hand, Grimoire, Consult, theater). The slice history and domain bets for that overhaul live in [docs/GAMEPLAY_V2.md](docs/GAMEPLAY_V2.md). This file is the design of the game as it is played now, not the satchel-era catalog.
 

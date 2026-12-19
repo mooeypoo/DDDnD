@@ -5,7 +5,7 @@ Status: Current implementation reference
 
 Canonical companions:
 
-- [AGENT.md](../AGENT.md) for boundaries and terminology
+- [AGENTS.md](../AGENTS.md) for boundaries and terminology
 - [ARCHITECTURE.md](../ARCHITECTURE.md) for domain separation rules
 - [docs/CONTENT_PACK_AUTHORING_GUIDE.md](./CONTENT_PACK_AUTHORING_GUIDE.md) for manifest entry-point authoring
 

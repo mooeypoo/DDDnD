@@ -1,4 +1,4 @@
-# AGENT.md
+# AGENTS.md
 
 This document is the entry point for routing and operational rules for all human and AI work in this repository.
 
@@ -10,7 +10,7 @@ Use this file to decide what to read first, what boundaries apply, and which can
 
 ## Required for all work (read first)
 
-1. [AGENT.md](AGENT.md)
+1. [AGENTS.md](AGENTS.md)
 2. [ARCHITECTURE.md](ARCHITECTURE.md)
 3. [GAME_DESIGN.md](GAME_DESIGN.md)
 4. [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md)
@@ -51,17 +51,31 @@ Read these on top of the base set when applicable.
 ### Community content packs / Pack Studio
 
 - [docs/CONTENT_PACKS.md](docs/CONTENT_PACKS.md) — canonical journal, plan, and milestones for loading community packs and for Pack Studio
-- [docs/PACK_STUDIO.md](docs/PACK_STUDIO.md) — Pack Studio design brainstorm: decisions so far, the two kinds of authors, editors, the tutorial round, open questions
+- [docs/PACK_STUDIO.md](docs/PACK_STUDIO.md) — Studio product design, decisions, implementation journal, and launch handoff
 - [docs/CONTENT_PACKS_SECURITY.md](docs/CONTENT_PACKS_SECURITY.md) — threat model and required controls for untrusted packs
-- [docs/adr/](docs/adr/README.md) — architecture decision records (ADRs 0001–0006 cover packs)
+- [docs/adr/](docs/adr/README.md) — architecture decision records and their statuses
 
 ### Gameplay v2 / play overhaul
 
 - [docs/GAMEPLAY_V2.md](docs/GAMEPLAY_V2.md) — canonical plan, play model, domain boundaries, test policy, and slice sequence for the war-table overhaul. Read this before changing hand, consult, deal, or the play shell.
 
+### Cross-product planning and writing
+
+- [docs/PRODUCT_READINESS_PLAN.md](docs/PRODUCT_READINESS_PLAN.md) — unified PRD and readiness plan, and evidence to collect before preparing talks or blog posts
+
 ---
 
 # Non-Negotiable Architecture Rules
+
+## Model boundaries, not just folders
+
+Play, pack authoring, and pack distribution and trust have distinct models and language; see the context map in [docs/CONTENT_PACKS.md](docs/CONTENT_PACKS.md#42-bounded-contexts). Identify the owning context and invariant before changing behavior. Put rules in that domain, expose explicit contracts, and keep app-specific orchestration and infrastructure at the edges. Reuse shared domain code rather than duplicating rules in either UI.
+
+The domains are not mutually isolated: for example, simulation consumes content models, and reporting and persistence consume simulation records. Preserve those intentional dependencies rather than coupling a domain to a UI or a second app.
+
+## Studio is a separate app
+
+The game and Studio share domain code, not UI components: the Studio must not import the game's UI or app layer, and the game must not import the Studio. The pure `src/domains/authoring` domain owns draft and content-editing rules; Studio screens call it. Browser storage, zip handling, and other infrastructure belong in app adapters. See [ADR 0005](docs/adr/0005-pack-studio-as-separate-app.md) and [docs/PACK_STUDIO.md](docs/PACK_STUDIO.md#how-the-code-is-laid-out-and-the-rule-to-keep).
 
 ## Simulation must be UI-agnostic
 
@@ -156,6 +170,8 @@ Raw JSON is untrusted until validated; simulation must operate on validated type
 - Read required docs before edits.
 - Work in one domain boundary at a time.
 - Prefer clarity over clever abstraction.
+- Record meaningful feature slices in their existing journal: user-visible behavior, domain boundaries and invariants, decisions and trade-offs, verification (commands and results), and remaining questions. Distinguish observed evidence from hypotheses, especially for talk and blog material.
+- Record architectural decisions in a new ADR when warranted; do not rewrite accepted decisions. Keep current status and handoff sections current without erasing historical entries.
 - Keep this file concise; add detail to canonical docs rather than duplicating rules here.
 
 ---

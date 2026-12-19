@@ -1,12 +1,14 @@
 # Community Content Packs
 
-Status: In progress. M1 (harden the content boundary) is complete; M2 is next. See section 11. This file is the journal and plan for the feature.  
-Audience: future-us, other agents, and later writing (talk, blog posts, the public docs site)  
-Decisions: [docs/adr/](adr/README.md) (ADRs 0001–0006)  
-Threat model: [docs/CONTENT_PACKS_SECURITY.md](CONTENT_PACKS_SECURITY.md)  
-Related: [AGENT.md](../AGENT.md), [ARCHITECTURE.md](../ARCHITECTURE.md), [CONTENT_SCHEMA.md](../CONTENT_SCHEMA.md), [CONTENT_VERSIONING.md](../CONTENT_VERSIONING.md), [docs/CONTENT_PACK_AUTHORING_GUIDE.md](CONTENT_PACK_AUTHORING_GUIDE.md), [docs/GAMEPLAY_V2.md](GAMEPLAY_V2.md)
+Status: Community packs launched (M1–M3); Studio is implemented through M4.34 and awaiting its launch steps in this checkout. See the [Studio handoff](PACK_STUDIO.md#where-things-stand-2026-12-18) and section 11 for evidence. This file is the journal and plan for the feature.
 
-If a conversation about packs starts cold, read this file after the base AGENT.md set.
+Audience: future-us, other agents, and later writing (talk, blog posts, the public docs site)  
+Decisions: [docs/adr/](adr/README.md)
+
+Threat model: [docs/CONTENT_PACKS_SECURITY.md](CONTENT_PACKS_SECURITY.md)  
+Related: [AGENTS.md](../AGENTS.md), [ARCHITECTURE.md](../ARCHITECTURE.md), [CONTENT_SCHEMA.md](../CONTENT_SCHEMA.md), [CONTENT_VERSIONING.md](../CONTENT_VERSIONING.md), [docs/CONTENT_PACK_AUTHORING_GUIDE.md](CONTENT_PACK_AUTHORING_GUIDE.md), [docs/GAMEPLAY_V2.md](GAMEPLAY_V2.md)
+
+If a conversation about packs starts cold, read this file after the base AGENTS.md set.
 
 ---
 
@@ -241,9 +243,11 @@ Visual "drag-and-drop canvas" editing is deliberately not on the list for now. F
 
 ## 8. Milestones
 
+**Current reading (2026-12-19, this checkout):** M1–M3 and the community-pack launch are recorded in §11. M4.34 records a guided retelling/export/import walk, but not a fresh verification of every original acceptance criterion; Studio launch remains open. See [Studio §12 and §14](PACK_STUDIO.md#12-deploying-the-studio-netlify). The table below is the original milestone plan, not a claim that every later item is complete. Balance hints (M4.22) are not the simulated M5 balance lab; the preview handoff is built but not enabled in production. M6 and M7 are optional ideas, and their original scope has partly moved or been retired by later Studio decisions.
+
 | # | Milestone | Required? | Contents | Done when |
 |---|---|---|---|---|
-| **M0** | Decisions and docs | Required | This file, ADRs 0001–0006, threat model, pointers in AGENT.md and ARCHITECTURE.md | Merged |
+| **M0** | Decisions and docs | Required | This file, ADRs 0001–0006, threat model, pointers in AGENTS.md and ARCHITECTURE.md | Merged |
 | **M1** | Harden the content boundary | Required | Field-level schemas and limits for every content type and the manifest; id grammar; URL rules; pack-scoped resolution with no cross-pack overrides; `schema_version` and `kind` in the manifest; structured reaction `condition` (with legacy prose parse kept for base); generated JSON Schema; CSP header; hostile-pack test fixtures | Every hostile fixture is rejected with a precise error; base pack still validates; determinism tests unchanged |
 | **M2** | Game loads packs (**MVP 1**) | Required | Source allowlist and fetch policy; consent screen; pack manager (add, remove, list, see source and license); local bundle-file import; "community pack" label during play; pack identity and hash in saves and exact-run records; IndexedDB snapshots; seeded per-run cast and scene assignment ([ADR 0002](adr/0002-presentation-cast-decoupled-from-content.md)), fixing the three cast defects; fallback score presentation; **demo `extension` pack** in its own public GitHub repo plus an in-repo fixture; public docs-site pages for players and authors | A player can load the demo pack from its GitHub URL and from a file, play it, save, and reload, and base play is unaffected. Saves and exact-run records carry the pack's identity (there is no player-facing export; see M2.13) |
 | **M3** | Engine generalization | Required for `standalone` | Coupling rules, tier thresholds, archetype criteria, and audit targets become content; `OutcomeArchetypeId` becomes a validated string; base pack gets new content versions that encode today's behavior; golden replay tests; **SRE and incident-response `standalone` pack** as the acceptance test | Base-pack golden runs are identical before and after; the SRE pack plays, ends in its own archetypes, and passes its own audits with no TypeScript changes |
@@ -467,7 +471,7 @@ Test fixtures that build rules by hand gained a `condition` matching their prose
 
   It also sends `X-Content-Type-Options: nosniff` and a `Referrer-Policy`. Published schemas under `/schema/*` get `Access-Control-Allow-Origin: *`, so browser-based editors (vscode.dev, github.dev) can fetch them.
 - `tests/ui/no_markup_injection.test.ts` fails if any file uses `v-html`, `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, or `createContextualFragment`. There is one allow-listed exception, with its reason: the social links panel renders hard-coded SVG icons. The test also checks that the allow-list doesn't go stale.
-- AGENT.md gains a non-negotiable rule: content is rendered as text, never as markup.
+- AGENT.md (renamed to AGENTS.md later) gains a non-negotiable rule: content is rendered as text, never as markup.
 
 **How the policy was chosen**
 
@@ -645,7 +649,7 @@ The reusable workflow won ([ADR 0011](adr/0011-reusable-pack-validation-workflow
 
 **A payoff of the architecture**
 
-The workflow installs only DDDnD's *runtime* dependencies (about 50 MB) plus the exact `tsx` version from DDDnD's lockfile, instead of the whole game toolchain. That works only because the validator imports the content and simulation domains and never the UI, which is the AGENT.md boundary rule doing practical work years after it was written.
+The workflow installs only DDDnD's *runtime* dependencies (about 50 MB) plus the exact `tsx` version from DDDnD's lockfile, instead of the whole game toolchain. That works only because the validator imports the content and simulation domains and never the UI, which is the AGENTS.md boundary rule doing practical work years after it was written.
 
 **How it was verified**
 
@@ -992,7 +996,7 @@ And they asked about "content-id squatting", which I had listed as a minor risk.
 - **Warnings.**
   - The review banner now reads "From a source DDDnD hasn't reviewed: `<publisher>`. Packs can't run code or reach your device … The worst a pack can do is show you text you didn't expect."
   - Pack-supplied links (author, homepage) have a tooltip and a visible note: "The links above come from the pack and lead to sites DDDnD doesn't know. Use caution."
-- **Rules written down.** AGENT.md has a new primary rule section, ARCHITECTURE.md lists the identity and worst-case rules, and the threat model updates T1, T8 and T15, adds T16 (squatting, closed), and adds the non-goal "a compromised official repository".
+- **Rules written down.** AGENT.md (renamed to AGENTS.md later) has a new primary rule section, ARCHITECTURE.md lists the identity and worst-case rules, and the threat model updates T1, T8 and T15, adds T16 (squatting, closed), and adds the non-goal "a compromised official repository".
 
 **Decisions and trade-offs**
 

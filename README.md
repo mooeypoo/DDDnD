@@ -55,6 +55,7 @@ Rules live in a deterministic **simulation** domain that does not import Vue, th
 |---|---|
 | content | Packs, manifests, `{ id, version }` refs, scenario bundles |
 | simulation | Turn pipeline, seeded randomness, outcomes |
+| authoring | Pack drafts, editing and release rules shared with Studio |
 | persistence | Save / load / export |
 | reporting | Summaries and share cards |
 | ui | Chamber, hand, Grimoire, theater, `endingType` |
@@ -73,11 +74,15 @@ In this repo:
 - [docs/CONTENT_PACK_AUTHORING_GUIDE.md](./docs/CONTENT_PACK_AUTHORING_GUIDE.md) — writing and hosting packs
 - [docs/CONTENT_FAIRNESS_AND_BALANCE_AUDIT_SPEC.md](./docs/CONTENT_FAIRNESS_AND_BALANCE_AUDIT_SPEC.md) — how we decide if a scenario is fair
 - [docs/GAMEPLAY_V2.md](./docs/GAMEPLAY_V2.md) — journal of the war-table overhaul
-- [AGENT.md](./AGENT.md) — where agents (and tired humans) start
+- [docs/CONTENT_PACKS.md](./docs/CONTENT_PACKS.md) — pack milestones, context map and implementation journal
+- [docs/PACK_STUDIO.md](./docs/PACK_STUDIO.md) — Studio product design, UX decisions and launch handoff
+- [docs/PRODUCT_READINESS_PLAN.md](./docs/PRODUCT_READINESS_PLAN.md) — plan for a unified PRD, readiness evidence and later talk/blog material
+- [docs/adr/](./docs/adr/README.md) — architecture decision records
+- [AGENTS.md](./AGENTS.md) — where agents (and tired humans) start
 
 ## Contributing
 
-Local setup, commands, content validation, and the audit gate live in [CONTRIBUTORS.md](./CONTRIBUTORS.md). Read [AGENT.md](./AGENT.md) and [ARCHITECTURE.md](./ARCHITECTURE.md) before changing rules or packs. Simulation stays UI-agnostic. New gameplay numbers get a new content version.
+Local setup, commands, content validation, and the audit gate live in [CONTRIBUTORS.md](./CONTRIBUTORS.md). Read [AGENTS.md](./AGENTS.md) and [ARCHITECTURE.md](./ARCHITECTURE.md) before changing rules or packs. Simulation stays UI-agnostic. New gameplay numbers get a new content version.
 
 ## Author
 

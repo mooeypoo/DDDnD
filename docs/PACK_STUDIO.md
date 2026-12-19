@@ -1,10 +1,11 @@
 # DDDnD Pack Studio ("The Forge"): design brainstorm
 
-Status: **design agreed for M4** (brainstorm 2026-11-24). Q13 is on hold; Q14 is revisited once the Studio works end to end.  
+Status: **M4.34 launch-readiness pass completed in this checkout; production launch remains open.** Q13 is on hold; Q14 was resolved in the UI/UX work and later refined. See §14 for the handoff.
+
 Decided so far: [ADR 0005](adr/0005-pack-studio-as-separate-app.md) (architecture), [ADR 0006](adr/0006-delivery-order-loading-before-studio.md) (loading before the Studio), and the decisions in §2 below.  
 Plan and milestones: [CONTENT_PACKS.md §7–8](CONTENT_PACKS.md#7-pack-studio) (M4 Studio MVP, M5 balance lab, M6 explain/graph/playtest).
 
-This document is where the Studio's design is worked out before M4 starts. It will become the Studio's spec, and its reasoning feeds the talk and blog posts, like the content packs journal.
+This is the Studio's product design, implementation journal, and handoff. Earlier sections preserve the thinking at the time; the implementation log and §14 record later changes. Its reasoning feeds talks and blog posts, like the content packs journal.
 
 ---
 
@@ -182,6 +183,17 @@ A first-run walkthrough that **builds a real, small pack**, then hands it over. 
 - **M6:** full explainer, relationship graph, card previews.
 
 **Done when** (from the plan): an author can build the demo pack from scratch in the Studio and load the export in the game.
+
+### Launch readiness plan (2026-12-19)
+
+This is the next planning priority, not a claim that the Studio is deployed or that usability has been proved. Keep the existing implementation log as the evidence trail.
+
+1. **Verify the author journey.** On production builds with the real CSPs, exercise both author paths: a retelling and a new subject. Check welcome and create screens, guided steps, editing and connections, validation, draft recovery, export, and importing and playing the export in the game. Explicitly try the original M4 acceptance criterion above; record what was built from scratch and any limitation. Check keyboard navigation, text size, and the supported desktop/tablet layouts (§10). Record browser, viewport, steps, results, console/CSP errors, and unresolved problems; do not treat an automated walk as independent author feedback.
+2. **Review with an author.** Walk the same journey with the owner and, when available, a facilitator unfamiliar with the Studio. Record where they hesitate, what they expected, and which problems block a first pack. Prioritize fixes against launch rather than assuming the earlier UI/UX audit answered every question. Journal changes and recheck the affected path.
+3. **Prepare the release.** Confirm the readiness branch and PR state; run the applicable Studio, game, architecture, and content checks, and record exact commands and results. Verify the deployment steps and domain ownership in §12. Obtain the owner's approval before merging, deploying, changing DNS, or announcing the Studio. In the launch change, remove both `noindex` settings and enable the Studio and game sides of "Play it" together; never broaden the trusted-origin boundary.
+4. **Verify the live system after deployment.** Check the domain and HTTPS, welcome and authoring flow, export/import, the production "Play it" handoff and its isolation from normal saves, and link previews. Record results and any rollback decision. A working local preview is not evidence that production is enabled.
+
+For future writing, capture links to the relevant decisions, PRs, tests and observations alongside each journal entry; distinguish measured outcomes and user feedback from intended architectural benefits.
 
 ---
 
@@ -2278,7 +2290,7 @@ What a new session needs to continue without the conversation that built M4.1–
 
 ### Where things stand (2026-11-26)
 
-- **On `main`:** M4.1–M4.14.
+- **As of 2026-12-19:** this checkout includes Studio work through M4.34 on the `feat/studio-launch-readiness` branch (PR #85); do not infer that it has been merged or deployed. Recheck the branch and deploy before relying on this handoff.
   - The Studio creates and edits retellings of base scenarios: details, scenario, council, cards, events, aftershocks, event conditions.
   - It checks them with the game's own validator and exports them as releases (D24, D25), as a pack file or a zip with its `LICENSE` (D26).
   - DDDnD and new packs are GPL-3.0-or-later (D27, ADR 0017).
@@ -2301,6 +2313,7 @@ What a new session needs to continue without the conversation that built M4.1–
 - **Left open from the audit:**
   - a map view of cards and their impact (maybe, D28);
   - whether the game's validator should check council member ids in changes (M4.14).
+- **Evidence still to gather:** M4.34 records a guided retelling and file-import walk, not a fresh test of building the demo pack from scratch. Check that original M4 acceptance criterion and gather author feedback before treating usability or launch readiness as proven.
 
 ### Inputs to the UI/UX audit
 

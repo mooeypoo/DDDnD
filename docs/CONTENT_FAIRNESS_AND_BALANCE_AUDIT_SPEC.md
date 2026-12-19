@@ -38,7 +38,7 @@ The current `npm run simulate` runner already provides the seed of this capabili
 
 ## 4. Boundary Rules
 
-This spec follows [AGENT.md](../AGENT.md) and [ARCHITECTURE.md](../ARCHITECTURE.md).
+This spec follows [AGENTS.md](../AGENTS.md) and [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 Domain ownership:
 
