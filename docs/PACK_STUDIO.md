@@ -2323,6 +2323,16 @@ The pass before the launch PR (§6 item 8): an author's whole path once more, as
 
 **Left for the launch PR** (§12): remove `noindex`; switch "Play it" on in both apps together; attach `studio.dddnd.app` first (the owner's, in Netlify and DNS), then check the link preview.
 
+### Readiness follow-up: empty-deck balance wording (2026-12-19)
+
+An agent-driven smoke check found that a new retelling from scratch showed both "No cards in the deck yet" and "No events that can happen yet" alongside a claim that the deck was close to the game's numbers. No hints did not mean a comparison had been made: a deck can be empty, or the game's numbers unavailable.
+
+The summary now says "No balance hints yet" when there are none. It retains the polite live region and the individual deck numbers; the authoring domain's arithmetic and hint rules are unchanged. This avoids treating the absence of a warning as a balance verdict, including for partially populated or multi-scenario packs. The existing note that arithmetic is not a playtest still applies.
+
+**Verification:** the new empty-retelling test failed on the old wording. On Node 24, `npx vitest run tests/studio/summary_and_start.test.ts tests/authoring/balance_hints.test.ts tests/architecture/studio_boundaries.test.ts` passed (3 files, 20 tests), and `npm run studio:build` passed with existing dependency-annotation and chunk-size warnings. An agent opened the production Studio build with its configured CSP at 1440×1000, created a retelling from scratch, and observed the two empty-deck lines and the new status; the temporary draft was deleted. This was a targeted check, not a full journey, independent user study, accessibility audit, or console/CSP error audit.
+
+**For a future story:** the misleading claim came from presenting a missing hint as a positive conclusion, not from a failed domain calculation. The check and regression test show this specific correction; they do not establish broader usability or an improvement in development speed.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
