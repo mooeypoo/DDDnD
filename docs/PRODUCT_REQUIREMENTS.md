@@ -1,12 +1,12 @@
 # DDDnD Product Requirements
 
-Status: **draft for owner review**, 2026-12-19. This PRD coordinates the game, Pack Studio, and community packs; it does not replace their detailed design, architecture, security, or implementation journals.
+Status: **approved by the owner**, 2026-12-19. This is the working PRD for the game, Pack Studio, and community packs; it does not replace their detailed design, architecture, security, or implementation journals. Approval does not mean launch readiness has been demonstrated or resolve the open decisions in §7.
 
 ## 1. Product outcome
 
 An independent player can discover, understand, and enjoy DDDnD. A workshop facilitator can adapt a scenario to their own context, check and play it, then give participants a clear route to the same experience. The game and Studio feel like parts of one system even though they remain separate apps.
 
-**Primary audiences:** independent players and workshop facilitators, equally. Authors teaching a new subject are also supported. **Proposed launch scope:** the end-to-end player, author, and workshop journeys across the game, Studio, and packs—not just a successful Studio export. These two choices were confirmed by the owner on 2026-12-19; the acceptance criteria below still need review.
+**Primary audiences:** independent players and workshop facilitators, equally. Authors teaching a new subject are also supported. **Launch scope:** the end-to-end player, author, and workshop journeys across the game, Studio, and packs—not just a successful Studio export. The owner confirmed these choices and approved the PRD on 2026-12-19; the detailed decisions in §7 remain open.
 
 ## 2. Current baseline
 
@@ -24,7 +24,7 @@ An independent player can discover, understand, and enjoy DDDnD. A workshop faci
 3. **Participant:** receive the facilitator's pack or link, recognize its source and community status, approve import, and play the intended scenario.
 4. **New-subject author:** model a different topic with its own scores, council, decisions, and outcomes without writing game code; check, playtest, and export it.
 
-## 4. Proposed launch requirements
+## 4. Launch requirements
 
 These are **acceptance targets**, not claims that a feature or test has already passed. For each journey, record the build or URL, browser and viewport, steps and outcome, console/CSP errors where applicable, and unresolved findings. Separate an automated walkthrough from observation of a person who did not build the product.
 
@@ -55,7 +55,7 @@ These are reviewable chunks, not new replacements for M1–M7. The owner approve
 
 | Slice | Depends on | Completion evidence |
 |---|---|---|
-| PRD and inventory | Existing journals and owner audience/scope choices | This draft reviewed; remaining decisions below resolved or explicitly deferred. |
+| PRD and inventory | Existing journals and owner audience/scope choices | Owner approved the PRD on 2026-12-19; the specific decisions below remain open. |
 | Journey and accessibility verification | PRD criteria agreed; production-build test setup | P1, A1–A3, F1 and U1 walkthroughs recorded, with findings prioritized and owner decisions on blockers. |
 | Focused fixes | Findings from the walkthroughs | Each agreed change has a bounded PR, appropriate checks, and a journal entry; affected paths are rechecked. |
 | M4 release candidate and launch | Agreed blockers resolved; R1 complete; owner approval and domain setup | T1 and R2 verified after deployment; launch status and documentation updated. |
@@ -64,7 +64,7 @@ These are reviewable chunks, not new replacements for M1–M7. The owner approve
 
 ## 7. Decisions still needed
 
-Before calling the PRD agreed, the owner should review the acceptance targets and decide:
+The PRD is approved, but these decisions remain open and must be addressed before the affected launch criteria can be signed off:
 
 1. Which supported browsers, game viewports, and accessibility checks are required for launch, and which observed findings are blockers?
 2. What participant and facilitator feedback is sufficient before launch, and what can be collected afterward?

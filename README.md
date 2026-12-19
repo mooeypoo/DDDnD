@@ -77,7 +77,7 @@ In this repo:
 - [docs/CONTENT_PACKS.md](./docs/CONTENT_PACKS.md) — pack milestones, context map and implementation journal
 - [docs/PACK_STUDIO.md](./docs/PACK_STUDIO.md) — Studio product design, UX decisions and launch handoff
 - [docs/PRODUCT_READINESS_PLAN.md](./docs/PRODUCT_READINESS_PLAN.md) — plan for a unified PRD, readiness evidence and later talk/blog material
-- [docs/PRODUCT_REQUIREMENTS.md](./docs/PRODUCT_REQUIREMENTS.md) — draft cross-product PRD and launch acceptance criteria
+- [docs/PRODUCT_REQUIREMENTS.md](./docs/PRODUCT_REQUIREMENTS.md) — cross-product PRD and launch acceptance criteria
 - [docs/adr/](./docs/adr/README.md) — architecture decision records
 - [AGENTS.md](./AGENTS.md) — where agents (and tired humans) start
 
