@@ -2357,6 +2357,18 @@ At the export page, the document width was 1009 pixels within a 1024-pixel viewp
 
 **For a future story.** This verifies one example of a boundary in the user experience: the game's validation result blocks release, while the Studio translates it into an actionable field and returns focus there. It does not show that an unfamiliar author would find or understand it.
 
+### Readiness check: saved-file handoff (2026-12-20)
+
+**Build and method.** On merged main `dcbb0e9`, `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run build` and `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run studio:build` passed, with existing Zod annotation and chunk-size warnings. The local production builds were served with their Netlify CSPs and returned HTTP 200. The integrated browser did not emit a download event, so an agent used a separate, temporary Chrome 158.0.8127.36 headless profile and Chrome DevTools to operate the screens and save real downloads; the game viewport was 1440×913. This profile was separate from the user's browser data.
+
+**The path.** The agent copied the Monolith scenario, named the pack “Handoff Readiness Check” and supplied an author; the scenario, council, cards and events were reused, not newly authored. Studio checks passed, and downloads produced a `handoff-v1.0.0.dddnd-pack.json` file and a zip on disk. Python's zip reader reported intact entries; the bundle and zip manifest and listed scenario content matched after excluding the zip's additional `$schema` link. The zip also contained a README and LICENSE. Importing the saved zip into Studio opened a draft, and its export screen said nothing had changed since importing version 1.0.0.
+
+The saved pack file was supplied to the game's file input. The review showed the author, GPL-3.0-or-later license, the Monolith scenario, and an unknown publisher loaded from a local file; after confirmation, the pack opened at its own community table. The agent started the scenario, played Refactor Core Aggregate, and observed turn 2 and a community-pack label. No GitHub publication or network-hosted pack was involved.
+
+**Limits and evidence.** Chrome DevTools assigned the saved paths to the file inputs; this exercises reading real saved files but **not** a person's native file-picker interaction or receipt through email/chat. The zip was imported without an edit-and-re-export comparison, so this is not a general losslessness proof. Browser CSP listeners recorded no violations at the recorded export, zip-import and game checkpoints; console monitoring covered only portions of the scripted walk, not a comprehensive error audit. The check is agent-driven, reused base content, and did not verify an independent facilitator or participant, keyboard accessibility, a full run, or production “Play it.” A1, A3 and F1 remain open for their remaining evidence and owner review.
+
+**For a future story.** This is a concrete boundary-crossing example: a Studio release became both a repository-layout archive and a separately reviewed game import, while gameplay continued to use the existing content and simulation rules. The observation does not establish that people find the handoff understandable or that the architecture accelerated development.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
