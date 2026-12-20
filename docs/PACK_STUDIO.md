@@ -2333,6 +2333,20 @@ The summary now says "No balance hints yet" when there are none. It retains the 
 
 **For a future story:** the misleading claim came from presenting a missing hint as a positive conclusion, not from a failed domain calculation. The check and regression test show this specific correction; they do not establish broader usability or an improvement in development speed.
 
+### Readiness walk: a new subject into the game (2026-12-19)
+
+**Build and method.** On merged main `daba997`, an agent built both apps with Node 24.22.1: `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run build` and `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run studio:build` both passed, with existing Zod annotation and chunk-size warnings. The production builds were served locally by `scripts/dev/serve-with-csp.mjs` with their respective Netlify CSPs; both returned HTTP 200. The integrated browser was Electron 43.8.13 / Chrome 150.0.7871.250 at 1440×1000.
+
+**The path.** From the welcome screen, the agent chose New subject and Step by step, then made “Community Garden Readiness Walk”: three scores, a scenario, two council members with reactions, three cards, two events, two conditional endings plus the supplied fallback, and a named class. The base outcome tiers and the Studio's initial fallback were reused. After step 4, reloading the saved draft returned to step 5 with the preceding steps marked done. Studio's checks reported “Ready to export”; the export screen offered a version 1.0.0 pack and showed the distinction between file and GitHub sharing.
+
+The embedded browser did not emit a Playwright download event, so the agent captured the JSON blob produced by the Studio export and supplied that same content as an in-memory file to the game's import input. The bazaar review showed the file origin, unknown publisher, author credit, GPL license and scenario before confirmation. After import the game identified it as a community pack, presented the authored Garden Steward class and council, and played the authored cards and events. A 10-turn run reached the Success tier and the authored “Soil Steward” ending. The imported test pack and Studio draft were removed afterward.
+
+**Observations and limits.** The guided round's “Play it” button was disabled as expected before the production launch; the local import above is not a test of that preview boundary. The export triggered the Studio's release status, but this method does **not** verify that an OS download was saved, that a person can select the saved file, or zip/hosted-link import. The walk did not deliberately create and correct a validation blocker, test keyboard-only operation or Largest text, instrument `console.error`, or obtain independent author or participant feedback. Window error, unhandled rejection and CSP-violation listeners observed no events during the instrumented parts of this walk; this is not a comprehensive console, accessibility, or security audit. PRD A2 and A3 remain open for their remaining evidence and owner review.
+
+**Finding for follow-up (suggested minor, owner disposition pending).** The end-of-run transition for this garden scenario said “Your architectural journey has reached its conclusion.” The game also labels the authored ending “Your Archetype.” These DDD-specific or legacy terms can jar in a new-subject pack; review cross-topic game language separately rather than inferring a blocker or changing the pack's domain rules.
+
+**For a future story.** This walk exercised the authoring-to-content-to-simulation boundary with a non-DDD subject and an explicit untrusted-file review. It is an agent-driven example, not evidence that a new author understood the flow or that the architecture improved speed or safety.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
