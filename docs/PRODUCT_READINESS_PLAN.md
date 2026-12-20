@@ -77,3 +77,7 @@ In the integrated Electron/Chrome 150 browser at 615×808, the game opened the l
 ### New-subject journey
 
 The subsequent [guided new-subject walk](PACK_STUDIO.md#readiness-walk-a-new-subject-into-the-game-2026-12-19) reached a 10-turn game and an authored ending. It used an in-memory transfer of the Studio export, not an OS-saved file, and does not replace independent feedback or the remaining accessibility and release checks. It also identified game wording that assumes an architectural topic for separate review.
+
+### Validation and accessibility follow-up
+
+A [targeted Studio check](PACK_STUDIO.md#readiness-check-validation-recovery-at-largest-text-2026-12-20) verified that a missing author blocks export, “Go to it” focuses the author field, and fixing it enables download. It also exercised selected keyboard actions at Largest text; it was not a full keyboard or accessibility pass. Existing example packs remain the product examples; a wholly unrelated showcase pack is a later idea, not a readiness prerequisite.

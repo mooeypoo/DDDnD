@@ -2347,6 +2347,16 @@ The embedded browser did not emit a Playwright download event, so the agent capt
 
 **For a future story.** This walk exercised the authoring-to-content-to-simulation boundary with a non-DDD subject and an explicit untrusted-file review. It is an agent-driven example, not evidence that a new author understood the flow or that the architecture improved speed or safety.
 
+### Readiness check: validation recovery at Largest text (2026-12-20)
+
+On merged main `d91b623`, an agent built the Studio with `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run studio:build` (passed on Node 24.22.1, with existing Zod annotation and chunk-size warnings), then served that build with `node scripts/dev/serve-with-csp.mjs studio 44219` and received HTTP 200. The integrated Electron 43.8.13 / Chrome 150.0.7871.250 browser was set to 1024×768.
+
+The agent selected Largest using the Display panel's arrow keys; Escape closed the panel and returned focus to Display. A temporary copy of the Monolith was made without an author. Its export page disabled both download buttons and pointed to the checks; the checks reported “Add your name as the author.” Activating “Go to it” with Enter closed the panel and focused the author field. After typing a name, the status changed to “Ready to export,” and both download buttons became enabled. The temporary draft was deleted; nothing was exported.
+
+At the export page, the document width was 1009 pixels within a 1024-pixel viewport, and no enabled button or input with a nonzero rectangle extended beyond the horizontal viewport. This is a narrow geometry check, not proof that all text or controls were unclipped. Opening the Display and checks panels and creating the draft used a mouse or programmatic focus; only the stated actions used the keyboard. The check did not cover the full journey, other viewports, screen readers, contrast, motion, console/CSP errors, or independent author feedback. A3 and U1 remain open.
+
+**For a future story.** This verifies one example of a boundary in the user experience: the game's validation result blocks release, while the Studio translates it into an actionable field and returns focus there. It does not show that an unfamiliar author would find or understand it.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
