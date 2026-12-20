@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
-import { balanceHints, createOwnCard, putContent, draftBalance, gameBalance, draftFromBaseScenario, isOwn, manifestRefs, scenarioRefs, type DeckSection, type DraftPack } from '@/domains/authoring'
+import { balanceHints, createOwnCard, putContent, draftBalance, gameBalance, draftFromBaseScenario, goToRoundStep, isOwn, manifestRefs, scenarioRefs, type DeckSection, type DraftPack } from '@/domains/authoring'
 import type { ContentPackManifest } from '@/domains/content/model'
 import { ContentPackRegistry } from '@/domains/content/services/content_pack_registry'
 import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
@@ -43,6 +43,8 @@ const { default: DeckItemView } = await import('@studio/workspace/deck_item_view
 const { default: MemberView } = await import('@studio/workspace/member_view.vue')
 const { default: CouncilView } = await import('@studio/workspace/council_view.vue')
 const { default: DeckAddView } = await import('@studio/workspace/deck_add_view.vue')
+const { default: WorkspaceView } = await import('@studio/workspace/workspace_view.vue')
+const { closeDraft, startFromBaseScenario, startNewTopic, studio, updateDraft } = await import('@studio/state/studio_state')
 
 async function monolith(): Promise<{ draft: DraftPack; ownCardId: string }> {
   const { draft } = await draftFromBaseScenario(baseRegistry().base, { id: 'monolith_of_mild_despair', version: 2 }, { name: 'Ours', prefix: 'ours', authors: [] })
@@ -257,5 +259,63 @@ describe.each(['cards', 'events'] as const)('adding game %s to the deck', (secti
     await flushPromises()
     expect(document.activeElement).toBe(wrapper.get('input[type="search"]').element)
     wrapper.unmount()
+  })
+})
+
+describe.each(['retelling', 'new_topic'] as const)('guided %s focus', (kind) => {
+  async function openStep(step: 'check' | 'play') {
+    if (kind === 'retelling') {
+      await startFromBaseScenario({ ref: { id: 'monolith_of_mild_despair', version: 2 }, name: 'Monolith' }, { guided: true })
+    } else {
+      await startNewTopic('A different topic', '', { guided: true })
+    }
+    updateDraft(goToRoundStep(studio.current!.draft, step))
+    const wrapper = mount(WorkspaceView, { attachTo: document.body, props: { guided: true } })
+    await flushPromises()
+    return wrapper
+  }
+
+  it('keeps focus on the guide action when moving from checks to the last step', async () => {
+    const wrapper = await openStep('check')
+    const next = wrapper.get<HTMLButtonElement>('.guide-nav .button-primary')
+    expect(next.text()).toBe('Next: play it')
+    next.element.focus()
+    await next.trigger('click')
+    await flushPromises()
+    const finish = wrapper.get<HTMLButtonElement>('.guide-nav .button-primary')
+    expect(finish.text()).toBe('Finish the round')
+    expect(document.activeElement).toBe(finish.element)
+    await finish.trigger('click')
+    expect(wrapper.emitted('leaveRound')).toBeTruthy()
+    wrapper.unmount()
+    await closeDraft()
+  })
+
+  it('moves focus into export when the guided export button disappears', async () => {
+    const wrapper = await openStep('play')
+    const exportButton = wrapper.get<HTMLButtonElement>('.editor-area .link-button')
+    expect(exportButton.text()).toBe('Open the export page')
+    exportButton.element.focus()
+    await exportButton.trigger('click')
+    await flushPromises()
+    const heading = wrapper.get('#release-title')
+    expect(heading.text()).toBe('Export your pack')
+    expect(document.activeElement).toBe(heading.element)
+    wrapper.unmount()
+    await closeDraft()
+  })
+
+  it('does not move focus into export if focus has already moved elsewhere', async () => {
+    const wrapper = await openStep('play')
+    const exportButton = wrapper.get<HTMLButtonElement>('.editor-area .link-button')
+    const finish = wrapper.get<HTMLButtonElement>('.guide-nav .button-primary')
+    exportButton.element.focus()
+    exportButton.element.addEventListener('click', () => finish.element.focus(), { once: true })
+    await exportButton.trigger('click')
+    await flushPromises()
+    expect(wrapper.get('#release-title').text()).toBe('Export your pack')
+    expect(document.activeElement).toBe(finish.element)
+    wrapper.unmount()
+    await closeDraft()
   })
 })

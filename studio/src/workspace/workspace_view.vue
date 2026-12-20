@@ -149,7 +149,7 @@
           @createEnding="createEnding"
           @goTo="goTo"
           @play="playIt"
-          @export="select({ kind: 'release' })"
+          @export="openGuidedExport"
         />
         <SummaryView
           v-else-if="selection.kind === 'summary'"
@@ -370,6 +370,14 @@ function select(next: Selection) {
   selection.value = next
   if (next.kind !== 'summary') lastEdit.value = next
   editorArea.value?.scrollTo?.({ top: 0 })
+}
+
+async function openGuidedExport() {
+  select({ kind: 'release' })
+  await nextTick()
+  if (selection.value.kind === 'release' && document.activeElement === document.body) {
+    editorArea.value?.querySelector<HTMLElement>('#release-title')?.focus()
+  }
 }
 
 /**

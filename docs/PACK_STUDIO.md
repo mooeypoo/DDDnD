@@ -2381,6 +2381,16 @@ The saved pack file was supplied to the game's file input. The review showed the
 
 **For a future story.** This is a concrete boundary-crossing example: a Studio release became both a repository-layout archive and a separately reviewed game import, while gameplay continued to use the existing content and simulation rules. The observation does not establish that people find the handoff understandable or that the architecture accelerated development.
 
+### Readiness follow-up: guided-round transitions (2026-12-20)
+
+The keyboard walk above found two more disappearing controls: “Next: play it” became a different “Finish the round” button, and “Open the export page” was removed when the export editor opened. In both cases focus fell to the document body. The guide now keeps the same action button when its last-step label and action change. The guided export action focuses the new export heading after rendering if focus was lost, without taking focus back from another control. This is Studio presentation behavior; draft, release and gameplay rules are unchanged.
+
+**Verification.** On Node 24.22.1, `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npx vitest run tests/studio/editor_actions.test.ts tests/studio/topic_round.test.ts tests/architecture/studio_boundaries.test.ts` passed (3 files, 31 tests). The new workspace tests cover both retelling and new-subject rounds, both transitions, finishing the round, and focus moved elsewhere; the transition tests failed before the fix. `PATH=/home/moriel/.nvm/versions/node/v24.22.1/bin:$PATH npm run studio:build` passed with existing Zod annotation and chunk-size warnings.
+
+An agent served the rebuilt Studio locally with its configured CSP, used the integrated browser at 1024×768 with Largest text, created a temporary Monolith retelling and opened its checks step. After programmatically focusing “Next: play it” as setup, Enter retained focus on “Finish the round”; Tab reached “Open the export page”; Enter focused “Export your pack”; and Tab reached the pack-version input. The unfinished draft had no author and could not be exported; it was deleted afterward. Window-error, unhandled-rejection, CSP and `console.error` listeners registered after initial page load saw no events during the instrumented check. This was not an uninterrupted full author journey, screen-reader pass, contrast or reduced-motion audit, or independent user study. U1 remains open.
+
+**For a future story.** The domain transition had succeeded while the UI lost its place. The regression tests exercise both kinds of round and the actual workspace boundary; they do not establish full accessibility.
+
 ## 14. Picking up the work
 
 What a new session needs to continue without the conversation that built M4.1–M4.8. Keep this section current at the end of each session: it is a handoff note, not a log (the log is §13).
