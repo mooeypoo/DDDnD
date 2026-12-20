@@ -42,7 +42,7 @@ function findById<T extends { id: string }>(entities: Map<string, T> | undefined
   return undefined
 }
 
-const GENERIC_ARCHETYPE_DESCRIPTION = 'Your architectural journey was unique and shaped by the choices you made.'
+const GENERIC_ARCHETYPE_DESCRIPTION = 'Your journey was unique and shaped by the choices you made.'
 
 /**
  * The names and description for a finished run. `tierId` is the content
