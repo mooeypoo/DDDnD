@@ -102,8 +102,7 @@
       <!-- A topic's round is two sittings (§5): its first ends here, said where it can't scroll out of view -->
       <p v-if="breakAfter" class="guide-break" role="note"><strong>{{ SITTING_BREAK.title }}.</strong> {{ SITTING_BREAK.text }}</p>
       <button v-if="index > 0" type="button" class="button button-quiet" @click="$emit('back')">Back: {{ wordsOf(steps[index - 1]).short.toLowerCase() }}</button>
-      <button v-if="index < steps.length - 1" type="button" class="button button-primary" @click="$emit('next')">Next: {{ wordsOf(steps[index + 1]).short.toLowerCase() }}</button>
-      <button v-else type="button" class="button button-primary" @click="$emit('finish')">Finish the round</button>
+      <button type="button" class="button button-primary" @click="index < steps.length - 1 ? $emit('next') : $emit('finish')">{{ index < steps.length - 1 ? `Next: ${wordsOf(steps[index + 1]).short.toLowerCase()}` : 'Finish the round' }}</button>
     </div>
   </section>
 </template>

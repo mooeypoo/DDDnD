@@ -7,7 +7,7 @@
     <div class="editor-head">
       <div class="editor-head-text">
         <span class="editor-kicker">Export</span>
-        <h1 id="release-title" class="editor-title">Export your pack</h1>
+        <h1 id="release-title" class="editor-title" tabindex="-1">Export your pack</h1>
       </div>
     </div>
 
