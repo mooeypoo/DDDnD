@@ -70,6 +70,10 @@ On the PRD branch based on #85, both `PATH=/home/moriel/.nvm/versions/node/v24.2
 
 In the integrated Electron/Chrome 150 browser at 615×808, the game opened the lobby, started The Merger of Minor Chaos and played one card; the next turn and theater appeared. In the Studio, a DDD retelling started from scratch, showed “Saved in this browser,” and reopened after reload. The temporary draft was then deleted.
 
-**Finding to investigate:** the empty draft's balance panel simultaneously said “No cards in the deck yet,” “No events that can happen yet,” and “Nothing worth a look: your deck is close to the game's numbers.” That last sentence may imply a comparison is meaningful when there is no deck. Reproduce and address it in a focused follow-up, with a regression test; do not treat it as a balance audit result.
+**Finding and follow-up:** the empty draft's balance panel simultaneously said “No cards in the deck yet,” “No events that can happen yet,” and “Nothing worth a look: your deck is close to the game's numbers.” [#87](https://github.com/mooeypoo/DDDnD/pull/87) corrected that claim and added a regression test; see the [Studio journal](PACK_STUDIO.md#readiness-follow-up-empty-deck-balance-wording-2026-12-19). This was not a balance audit.
 
 **Limits:** 615×808 is not the Studio's supported editing target. This was an agent-driven smoke check, not a newcomer study, full playthrough, export/import, screen-reader/keyboard audit, or verification of production “Play it.” Console errors and CSP violations were not instrumented for this walk, so no claim is made about their absence. The acceptance targets remain open.
+
+### New-subject journey
+
+The subsequent [guided new-subject walk](PACK_STUDIO.md#readiness-walk-a-new-subject-into-the-game-2026-12-19) reached a 10-turn game and an authored ending. It used an in-memory transfer of the Studio export, not an OS-saved file, and does not replace independent feedback or the remaining accessibility and release checks. It also identified game wording that assumes an architectural topic for separate review.
