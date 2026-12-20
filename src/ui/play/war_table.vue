@@ -162,7 +162,7 @@
         <div v-if="isAdjourned && !currentBeat" class="adjourn-plate" role="status">
           <p class="adjourn-kicker">The council adjourns</p>
           <h2>The table stills</h2>
-          <p>Your architectural journey has reached its conclusion.</p>
+          <p>Your journey has reached its conclusion.</p>
           <button type="button" class="adjourn-action" @click="$emit('viewResults')">
             View Results
           </button>

@@ -38,6 +38,7 @@ describe('describeOutcome', () => {
     expect(text.tierName).toBe('Struggle')
     expect(text.archetypeName).toBe('The Visionary')
     expect(text.archetypeDescription).toMatch(/unique/)
+    expect(text.archetypeDescription).not.toContain('architectural')
     expect(text.archetypeFlavor).toBeUndefined()
   })
 

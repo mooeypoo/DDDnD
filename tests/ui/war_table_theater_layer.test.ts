@@ -97,6 +97,8 @@ describe('war table theater plaques', () => {
     expect(layer).not.toBeNull()
     expect(wrapper.element.contains(layer)).toBe(false)
     expect(document.body.textContent).toContain('The council adjourns')
+    expect(layer!.textContent).toContain('Your journey has reached its conclusion.')
+    expect(layer!.textContent).not.toContain('architectural journey')
     expect(document.body.textContent).toContain('View Results')
 
     wrapper.unmount()

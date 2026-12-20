@@ -332,7 +332,7 @@
             <div v-if="gameStore.isRunComplete" class="run-complete-card">
               <div class="complete-icon">🏁</div>
               <h2 class="complete-title">Run Complete!</h2>
-              <p class="complete-message">Your architectural journey has reached its conclusion.</p>
+              <p class="complete-message">Your journey has reached its conclusion.</p>
               <AppButton
                 label="View Results"
                 variant="primary"
@@ -410,7 +410,7 @@
           </div>
           <div class="run-complete-popup-body">
             <p class="run-complete-popup-message">
-              Your architectural journey has reached its conclusion.
+              Your journey has reached its conclusion.
             </p>
           </div>
           <div class="run-complete-popup-footer">

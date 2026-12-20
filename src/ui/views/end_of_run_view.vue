@@ -58,7 +58,7 @@
         </div>
         
         <div class="archetype-content">
-          <div class="archetype-label">Your Archetype</div>
+          <div class="archetype-label">Your Ending</div>
           <h2 class="archetype-name">{{ outcomeText.archetypeName }}</h2>
           <p class="archetype-description">
             {{ outcomeText.archetypeDescription }}
