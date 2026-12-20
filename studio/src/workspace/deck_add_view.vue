@@ -1,5 +1,5 @@
 <template>
-  <section class="editor" :aria-labelledby="`add-${section}`">
+  <section ref="root" class="editor" :aria-labelledby="`add-${section}`">
     <div class="editor-head">
       <div class="editor-head-text">
         <span class="editor-kicker">From the game</span>
@@ -9,7 +9,7 @@
     <p class="field-hint">The base game's {{ section }} that aren't in your deck yet. Adding one is a reference: it plays exactly as in the game.</p>
 
     <label class="field filter">Filter by name
-      <input v-model="filter" type="search" autocomplete="off" />
+      <input ref="filterInput" v-model="filter" type="search" autocomplete="off" />
     </label>
 
     <p v-if="!choices" class="loading" role="status">Loading the game's {{ section }}…</p>
@@ -20,14 +20,14 @@
           <span class="choice-name">{{ choice.name }}</span>
           <span class="choice-summary">{{ choice.summary }}</span>
         </span>
-        <button type="button" class="button button-quiet" :aria-label="`Add ${choice.name} to the deck`" @click="add(choice.ref)">Add to deck</button>
+        <button type="button" class="button button-quiet" :aria-label="`Add ${choice.name} to the deck`" @click="add(choice.ref, $event)">Add to deck</button>
       </li>
     </ul>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 import { addToDeck, isReferenced, newestOfEach, type DeckSection, type DraftPack } from '@/domains/authoring'
 import type { VersionRef } from '@/domains/content/model'
@@ -40,6 +40,8 @@ interface Choice { ref: VersionRef; name: string; summary: string }
 
 const filter = ref('')
 const all = ref<Choice[] | null>(null)
+const root = ref<HTMLElement | null>(null)
+const filterInput = ref<HTMLInputElement | null>(null)
 
 watch(() => props.section, async (section) => {
   all.value = null
@@ -57,8 +59,17 @@ const shown = computed(() => {
   return (choices.value ?? []).filter((choice) => !needle || choice.name.toLowerCase().includes(needle))
 })
 
-function add(ref: VersionRef) {
+async function add(ref: VersionRef, event: MouseEvent) {
+  const button = event.currentTarget
+  const wasFocused = document.activeElement === button
+  const index = shown.value.findIndex((choice) => choice.ref.id === ref.id)
   emit('change', addToDeck(props.draft, props.section, ref))
+  if (!wasFocused) return
+  await nextTick()
+  if (!(button instanceof HTMLElement) || button.isConnected || document.activeElement !== document.body) return
+  const buttons = root.value?.querySelectorAll<HTMLButtonElement>('.choice-row button')
+  const next = buttons?.[Math.min(index, buttons.length - 1)] ?? filterInput.value
+  next?.focus()
 }
 </script>
 

@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
-import { balanceHints, createOwnCard, putContent, draftBalance, gameBalance, draftFromBaseScenario, isOwn, scenarioRefs, type DraftPack } from '@/domains/authoring'
+import { balanceHints, createOwnCard, putContent, draftBalance, gameBalance, draftFromBaseScenario, isOwn, manifestRefs, scenarioRefs, type DeckSection, type DraftPack } from '@/domains/authoring'
 import type { ContentPackManifest } from '@/domains/content/model'
 import { ContentPackRegistry } from '@/domains/content/services/content_pack_registry'
 import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
@@ -32,7 +32,7 @@ vi.mock('@studio/content/first_party', () => ({
     const { manifest, provider, base } = baseRegistry()
     return { packs: [{ manifest, provider }], base }
   },
-  listBaseRefs: async () => [],
+  listBaseRefs: async (section: DeckSection) => manifestRefs(baseRegistry().manifest, section),
   loadGameBalance: async () => {
     const { manifest, base } = baseRegistry()
     return gameBalance(await Promise.all(manifest.scenarios.map((ref) => base.loadScenario(ref))), base)
@@ -42,6 +42,7 @@ vi.mock('@studio/content/first_party', () => ({
 const { default: DeckItemView } = await import('@studio/workspace/deck_item_view.vue')
 const { default: MemberView } = await import('@studio/workspace/member_view.vue')
 const { default: CouncilView } = await import('@studio/workspace/council_view.vue')
+const { default: DeckAddView } = await import('@studio/workspace/deck_add_view.vue')
 
 async function monolith(): Promise<{ draft: DraftPack; ownCardId: string }> {
   const { draft } = await draftFromBaseScenario(baseRegistry().base, { id: 'monolith_of_mild_despair', version: 2 }, { name: 'Ours', prefix: 'ours', authors: [] })
@@ -186,5 +187,75 @@ describe('the council page', () => {
     const create = wrapper.find('.seat-own')
     expect(create.text()).toBe('+ New member')
     expect(create.classes()).toContain('button-quiet')
+  })
+})
+
+describe.each(['cards', 'events'] as const)('adding game %s to the deck', (section) => {
+  it('keeps focus in the list, then returns it to the filter when no results remain', async () => {
+    const { draft } = await monolith()
+    const wrapper = mount(DeckAddView, {
+      attachTo: document.body,
+      props: {
+        section,
+        draft,
+        onChange: (changed: DraftPack) => { void wrapper.setProps({ draft: changed }) },
+      },
+    })
+    await vi.waitFor(async () => {
+      await flushPromises()
+      expect(wrapper.findAll('.choice-row button').length).toBeGreaterThan(2)
+    })
+
+    const buttons = wrapper.findAll('.choice-row button')
+    const nextLabel = buttons[1].attributes('aria-label')
+    ;(buttons[0].element as HTMLButtonElement).focus()
+    await buttons[0].trigger('click')
+    await flushPromises()
+    expect(document.activeElement?.getAttribute('aria-label')).toBe(nextLabel)
+
+    const updatedButtons = wrapper.findAll('.choice-row button')
+    const previousLabel = updatedButtons[updatedButtons.length - 2].attributes('aria-label')
+    const lastButton = updatedButtons[updatedButtons.length - 1]
+    ;(lastButton.element as HTMLButtonElement).focus()
+    await lastButton.trigger('click')
+    await flushPromises()
+    expect(document.activeElement?.getAttribute('aria-label')).toBe(previousLabel)
+
+    const remaining = wrapper.findAll('.choice-row button')[0]
+    const name = remaining.attributes('aria-label')!.replace(/^Add /, '').replace(/ to the deck$/, '')
+    const filter = wrapper.find('input[type="search"]')
+    await filter.setValue(name)
+    const onlyButton = wrapper.find('.choice-row button')
+    ;(onlyButton.element as HTMLButtonElement).focus()
+    await onlyButton.trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Nothing matches that name.')
+    expect(document.activeElement).toBe(filter.element)
+    wrapper.unmount()
+  })
+
+  it('does not steal focus if it moves before the list updates', async () => {
+    const { draft } = await monolith()
+    const wrapper = mount(DeckAddView, {
+      attachTo: document.body,
+      props: {
+        section,
+        draft,
+        onChange: (changed: DraftPack) => {
+          void wrapper.setProps({ draft: changed })
+          wrapper.get<HTMLInputElement>('input[type="search"]').element.focus()
+        },
+      },
+    })
+    await vi.waitFor(async () => {
+      await flushPromises()
+      expect(wrapper.find('.choice-row button').exists()).toBe(true)
+    })
+    const button = wrapper.get<HTMLButtonElement>('.choice-row button')
+    button.element.focus()
+    await button.trigger('click')
+    await flushPromises()
+    expect(document.activeElement).toBe(wrapper.get('input[type="search"]').element)
+    wrapper.unmount()
   })
 })
