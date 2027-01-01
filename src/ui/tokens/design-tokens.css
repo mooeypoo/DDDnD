@@ -19,10 +19,7 @@
  *   12. Component aliases (for backward compat)
  */
 
-/* ─── Google Fonts ──────────────────────────────────────────── */
-/* Cinzel: dignified Roman-carved heading font — arcane authority without kitsch  */
-/* Inter:  modern sans for body legibility                                        */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700;900&display=swap');
+@import './fonts.css';
 
 :root {
 
