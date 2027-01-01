@@ -59,6 +59,10 @@ Read these on top of the base set when applicable.
 
 - [docs/GAMEPLAY_V2.md](docs/GAMEPLAY_V2.md) — canonical plan, play model, domain boundaries, test policy, and slice sequence for the war-table overhaul. Read this before changing hand, consult, deal, or the play shell.
 
+### Privacy and visitor statistics
+
+- [docs/analytics.md](docs/analytics.md) — what may be counted and what never is. Read it before adding a scenario or an ending, a page, browser storage, or anything that talks to another site. The Privacy page (`src/ui/views/privacy_view.vue`) has to stay true.
+
 ### Cross-product planning and writing
 
 - [docs/PRODUCT_READINESS_PLAN.md](docs/PRODUCT_READINESS_PLAN.md) — unified PRD and readiness plan, and evidence to collect before preparing talks or blog posts
