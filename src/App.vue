@@ -22,7 +22,7 @@ const route = useRoute()
 const isPreview = isPreviewSession()
 
 const showFooter = computed(() => {
-  return route.name === 'end' || route.name === 'share'
+  return route.name === 'end' || route.name === 'share' || route.name === 'privacy'
 })
 
 const isChamber = computed(() => {

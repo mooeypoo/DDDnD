@@ -1,0 +1,102 @@
+import { init, track, type PlausibleRequestPayload } from '@plausible-analytics/tracker'
+import { nextTick, watch } from 'vue'
+import type { Router } from 'vue-router'
+import { BASE_PACK_ID } from '@/domains/content/validation/pack_policy'
+import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
+import type { RunSetupOptions, useGameStore } from '@/ui/stores/game_store'
+import { approvedSource, countedAddress, isAllowed, milestones, PROPERTY, type Details, type RunProgress } from './events'
+import { whenSeen } from './seen'
+
+const BRAND_LINK = 'a[href^="https://moriel.tech"]'
+
+/** Listens from the outside: the router's pages, and the store's actions. The game doesn't know about it. */
+export function startCounting(router: Router, store: ReturnType<typeof useGameStore>): void {
+  let address: string | undefined
+  let stopWatching = () => {}
+  let hasPlayed = false
+  const seen = new Set<string>()
+
+  init({
+    domain: PROPERTY,
+    autoCapturePageviews: false,
+    bindToWindow: false,
+    logging: false,
+    // The last check: builds the message again from approved parts only. Engagement messages skip this step,
+    // but they repeat the address of the last page view that passed it.
+    transformRequest: ({ n, d, v, p }: PlausibleRequestPayload) => {
+      const details = p as Details | undefined
+      if (!address || (n === 'pageview' ? details : !isAllowed(n, details))) return null
+      const clean = { n, u: address, d, v, r: approvedSource(document.referrer) } as PlausibleRequestPayload
+      if (details) clean.p = details
+      if (n === 'Brand Link Visible') clean.i = false
+      return clean
+    },
+  })
+
+  function count(name: string, props: Details): void {
+    if (address && isAllowed(name, props)) track(name, { props })
+  }
+
+  function watchBrandLink(place: string, within: string): void {
+    stopWatching()
+    stopWatching = whenSeen(document.querySelectorAll(`${within} ${BRAND_LINK}`), () => {
+      if (!seen.has(place)) count('Brand Link Visible', { place })
+      seen.add(place)
+    })
+  }
+
+  async function open(routeName: unknown): Promise<void> {
+    const next = countedAddress(routeName)
+    if (next && next === address) return
+    address = next
+    seen.clear()
+    // For a page that isn't counted this sends nothing, and stops the clock of the page before it.
+    track('pageview', {})
+    await nextTick()
+    watchBrandLink('footer', '.site-footer')
+  }
+  router.afterEach((to) => void open(to.name))
+  void router.isReady().then(() => open(router.currentRoute.value.name))
+
+  watch(() => store.isDungeonMasterModalOpen, async (isOpen) => {
+    await nextTick()
+    if (isOpen) watchBrandLink('dungeon_master', '.dungeon-modal')
+    else watchBrandLink('footer', '.site-footer')
+  })
+
+  function onClick(event: MouseEvent): void {
+    if (event.button > 1 || !(event.target instanceof Element)) return
+    const link = event.target.closest(BRAND_LINK)
+    if (link) count('Brand Link Clicked', { place: link.closest('.site-footer') ? 'footer' : 'dungeon_master' })
+  }
+  document.addEventListener('click', onClick, true)
+  document.addEventListener('auxclick', onClick, true)
+
+  function progress(): RunProgress {
+    const run = store.gameState
+    return {
+      packKey: run?.meta.content_pack?.key,
+      scenario: run?.scenario_ref.id ?? '',
+      turnsCompleted: run?.run_analytics.turns_completed ?? 0,
+      maxTurns: run?.progress.max_turns ?? 0,
+      complete: store.isRunComplete,
+      ending: store.runOutcome?.archetype ?? undefined,
+    }
+  }
+  store.$onAction(({ name, args, after }) => {
+    if (name === 'start_new_run') {
+      const options = args[0] as RunSetupOptions
+      after(() => {
+        // Tutorials are a pack of their own, and community packs aren't counted.
+        if (options.pack_key !== firstPartyPackKey(BASE_PACK_ID) || options.is_tutorial) return
+        // "Again" is only known until the page closes. Nothing is stored.
+        count('Game Started', { scenario: options.scenario_id, start: hasPlayed ? 'again' : 'new' })
+        hasPlayed = true
+      })
+    }
+    if (name === 'play_turn' || name === 'consult_archives') {
+      const before = progress()
+      after(() => milestones(before, progress()).forEach(([event, details]) => count(event, details)))
+    }
+  })
+}

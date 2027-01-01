@@ -15,6 +15,7 @@
         <button type="button" class="plaque-link" @click="$emit('showAbout')">What is this?</button>
         <button type="button" class="plaque-link" @click="$emit('showRules')">How to play</button>
         <button type="button" class="plaque-link" @click="$emit('showDungeonMaster')">Dungeon Master</button>
+        <RouterLink to="/privacy" class="plaque-link">Privacy</RouterLink>
         <button
           v-if="!bazaarPack"
           type="button"

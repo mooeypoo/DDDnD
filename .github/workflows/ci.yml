@@ -26,6 +26,11 @@ jobs:
       - name: Run tests
         run: npm test -- --run
 
+      - name: Check cookies and visitor statistics in a browser
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:browser
+
       # DDDnD Pack Studio: a separate app sharing the domain code (ADR 0005)
       - name: Build the Studio
         run: npx vite build --config studio/vite.config.ts
