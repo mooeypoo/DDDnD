@@ -990,6 +990,7 @@ function inlineComputedStyles(source: Element, target: Element) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-md);
   padding: var(--space-lg);
   background: rgba(13, 9, 4, 0.45);
   border-radius: var(--radius-lg);
@@ -1048,6 +1049,7 @@ function inlineComputedStyles(source: Element, target: Element) {
 }
 
 .stakeholder-value {
+  flex-shrink: 0;
   font-size: var(--text-3xl);
   font-weight: var(--font-black);
 }
@@ -1182,9 +1184,45 @@ function inlineComputedStyles(source: Element, target: Element) {
     font-size: 3rem;
   }
 
-  /* Wider than the heading, so the labels need fewer lines */
+  /* Wider than the heading, so names and labels need fewer lines */
+  .stakeholders-list,
   .share-controls {
     margin-inline: calc(-1 * var(--space-xl));
+  }
+
+  .stakeholder-row {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  .stakeholder-main {
+    gap: var(--space-sm);
+  }
+
+  .stakeholder-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stakeholder-value {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* Too narrow for all three side by side: the name goes under the picture and the score */
+@media (max-width: 360px) {
+  .stakeholder-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .stakeholder-main {
+    display: contents;
+  }
+
+  .stakeholder-info {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 }
 </style>

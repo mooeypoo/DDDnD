@@ -15,6 +15,8 @@ import { ref, onMounted } from 'vue'
 
 /**
  * Session-scoped mobile UX notice shown on small screens once per tab session.
+ * It takes its own space at the top of the page. When it floated over the
+ * bottom, it covered cards and buttons that no scrolling could free.
  */
 const STORAGE_KEY = 'dddnd_mobile_notice_dismissed'
 const isVisible = ref(false)
@@ -33,11 +35,7 @@ onMounted(() => {
 
 <style scoped>
 .mobile-notice {
-  position: fixed;
-  bottom: var(--space-lg);
-  left: var(--space-md);
-  right: var(--space-md);
-  z-index: 2000;
+  margin: var(--space-md);
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
@@ -92,6 +90,6 @@ onMounted(() => {
 .notice-enter-from,
 .notice-leave-to {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(-12px);
 }
 </style>
