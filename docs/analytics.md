@@ -21,8 +21,8 @@ One message for each of these pages: `/`, `/play`, `/community`, `/game` and `/e
 | `Tutorial Started` | Started one of the game's own tutorials | `tutorial`: tutorial_basics, tutorial_systems_under_pressure |
 | `Tutorial Completed` | Finished its last turn | `tutorial` |
 | `Community Game Started` | Started a game from a community pack | `pack`: gilded_ledger, sre_on_call (our own examples, loaded from GitHub), other |
-| `Brand Link Visible` | A link to moriel.tech was on screen for a full second | `place`: footer, dungeon_master |
-| `Brand Link Clicked` | Followed it | `place`: footer, dungeon_master |
+| `Brand Link Visible` | A link to moriel.tech was on screen for a full second | `place`: results (the card at the end of a game), footer, dungeon_master |
+| `Brand Link Clicked` | Followed it | `place`: results (the card at the end of a game), footer, dungeon_master |
 
 `again` means another game since the page was opened. It's kept in memory, so it's forgotten on a reload, and a returning player counts as `new`. Searching the Archives uses up a turn, so it counts as one.
 

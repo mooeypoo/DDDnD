@@ -50,10 +50,16 @@ test('a whole game: the right steps, once each, and never what the player typed'
   expect(props('Game Started')).toHaveLength(1)
 
   await page.evaluate(() => (document.querySelector('#app') as any).__vue_app__.config.globalProperties.$router.push('/end'))
+  const card = page.getByRole('link', { name: 'See what else I make' })
+  // Again and again, because the router scrolls a new page to its top, which can undo the first time.
+  await expect.poll(async () => {
+    await card.evaluate((link) => link.scrollIntoView({ block: 'end', behavior: 'instant' }))
+    return props('Brand Link Visible')
+  }).toEqual([{ place: 'results' }])
   await page.locator('.site-footer').scrollIntoViewIfNeeded()
-  await expect.poll(() => props('Brand Link Visible')).toEqual([{ place: 'footer' }])
-  const [opened] = await Promise.all([context.waitForEvent('page'), page.getByRole('link', { name: 'Made by Moriel Schottlender' }).click()])
-  await expect.poll(() => props('Brand Link Clicked')).toEqual([{ place: 'footer' }])
+  await expect.poll(() => props('Brand Link Visible')).toEqual([{ place: 'results' }, { place: 'footer' }])
+  const [opened] = await Promise.all([context.waitForEvent('page'), card.click()])
+  await expect.poll(() => props('Brand Link Clicked')).toEqual([{ place: 'results' }])
   expect(await opened.evaluate(() => document.referrer)).toBe('https://dddnd.app/')
 
   expect(raw.join('\n')).not.toContain(SECRET)
