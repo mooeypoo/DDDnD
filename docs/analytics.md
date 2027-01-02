@@ -18,6 +18,7 @@ One message for each of these pages: `/`, `/play`, `/community`, `/game` and `/e
 | `First Turn Completed` | Finished turn 1 | `scenario` |
 | `Midpoint Reached` | Finished half of the scenario's turns, rounded up. Scenarios have 9 to 12 | `scenario` |
 | `Game Completed` | Got to an ending | `scenario`, `ending` |
+| `Community Game Started` | Started a game from a community pack | `pack`: gilded_ledger, sre_on_call (our own examples, loaded from GitHub), other |
 | `Brand Link Visible` | A link to moriel.tech was on screen for a full second | `place`: footer, dungeon_master |
 | `Brand Link Clicked` | Followed it | `place`: footer, dungeon_master |
 
@@ -42,7 +43,7 @@ A pack can take days, and Plausible can't recognize somebody on another day. So 
 
 - The character's name, the class, cards, scores, the seed, or the saved game.
 - **Anything that an author writes in Studio**, a pack's name, or which draft is open.
-- **Anything about community packs**: not their games, names or pages. Tutorials aren't counted either.
+- **Which community pack somebody plays**, unless it's one of our two examples. For any other pack we only send `other`, when a game starts: never its name, its address, its page, or how the game went. Tutorials aren't counted.
 - Shared results. Their address has the player's name in it.
 - Anything after `?` or `#`, and the exact page that a visitor came from. Sites that aren't in the list in `events.ts` show as "Direct".
 

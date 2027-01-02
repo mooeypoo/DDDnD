@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { expect, test, type Page } from '@playwright/test'
@@ -58,6 +59,28 @@ test('a whole game: the right steps, once each, and never what the player typed'
   expect(raw.join('\n')).not.toContain(SECRET)
   expect(raw.join('\n')).not.toMatch(/"cookie"/i)
   expect(sent.every(({ u }) => !/[?#]/.test(u))).toBe(true)
+  expect(errors).toEqual([])
+})
+
+test('a game with a community pack: only that it started, never which pack', async ({ page }) => {
+  const { raw, errors, elsewhere, of, props, open } = await visit(page)
+  await open('/community')
+  await page.getByRole('button', { name: 'Import a pack' }).click()
+  const pack = readFileSync('studio/examples/sre_on_call-v1.0.0.dddnd-pack.json', 'utf8').replaceAll('The Pager Storm', `The ${SECRET}`)
+  await page.locator('input[type=file]').setInputFiles({ name: `${SECRET}.dddnd-pack.json`, mimeType: 'application/json', buffer: Buffer.from(pack) })
+  await page.getByRole('button', { name: 'Import this pack' }).click()
+  await page.getByRole('link', { name: 'Open', exact: true }).click()
+  await page.locator('.table-quest').first().click()
+  await page.locator('.class-seat').first().click()
+  await page.getByRole('button', { name: 'Join this adventure' }).click()
+  await expect(page).toHaveURL(/\/game$/)
+  await expect.poll(() => of('Community Game Started')).toMatchObject([{ u: 'https://dddnd.app/community', p: { pack: 'other' } }])
+  await expect.poll(() => of('pageview').map(({ u }) => u)).toEqual(['https://dddnd.app/community', 'https://dddnd.app/game'])
+  await playTurns(page, 1)
+  await page.waitForTimeout(300)
+  expect([...props('Game Started'), ...props('First Turn Completed')]).toEqual([])
+  expect(raw.join('\n')).not.toContain(SECRET)
+  expect(elsewhere).toEqual([])
   expect(errors).toEqual([])
 })
 

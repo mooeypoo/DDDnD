@@ -3,10 +3,11 @@
  * the page. See docs/analytics.md.
  *
  * Names of scenarios and endings are first-party constants. A community pack's
- * text never gets here: its runs aren't counted at all.
+ * text never gets here. Only that a game with one started is counted, and which
+ * pack only if it's one of our own examples.
  */
 import { BASE_PACK_ID } from '@/domains/content/validation/pack_policy'
-import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
+import { firstPartyPackKey, isFirstPartyPackKey } from '@/domains/content/services/pack_identity'
 import { allows, has, type Details, type EventList } from '@/shared/counting/rules'
 
 export { approvedSource, PROPERTY } from '@/shared/counting/rules'
@@ -30,12 +31,25 @@ const ENDINGS = [
   'stakeholder_whisperer', 'system_stabilizer', 'the_diplomat', 'the_pragmatist', 'the_visionary',
 ]
 
+/** Our own example packs (src/ui/community/example_packs.ts), by where they're published, which another pack can't claim. */
+const EXAMPLES: Record<string, string> = {
+  'github:mooeypoo/dddnd-packs/packs/gilded_ledger': 'gilded_ledger',
+  'github:mooeypoo/dddnd-packs/packs/sre_on_call': 'sre_on_call',
+}
+
+/** What may be said about a community pack: which of our examples it is, or only that it's another one. */
+export function communityPack(packKey: string | undefined): string | undefined {
+  if (!packKey || isFirstPartyPackKey(packKey)) return undefined
+  return has(EXAMPLES, packKey) ? EXAMPLES[packKey] : 'other'
+}
+
 /** Every event, and the only values that each detail may have. */
 export const EVENTS: EventList = {
   'Game Started': { scenario: SCENARIOS, start: ['new', 'again'] },
   'First Turn Completed': { scenario: SCENARIOS },
   'Midpoint Reached': { scenario: SCENARIOS },
   'Game Completed': { scenario: SCENARIOS, ending: ENDINGS },
+  'Community Game Started': { pack: [...Object.values(EXAMPLES), 'other'] },
   'Brand Link Visible': { place: ['footer', 'dungeon_master'] },
   'Brand Link Clicked': { place: ['footer', 'dungeon_master'] },
 }

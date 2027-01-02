@@ -8,14 +8,15 @@ Do this after moriel.tech and the blog are set up ([steps](https://github.com/mo
 
    | Event name | Display name |
    |---|---|
-   | `Game Started` | `Game: Started` |
+   | `Game Started` | `Game: Game Started` |
    | `First Turn Completed` | `Game: First Turn Completed` |
    | `Midpoint Reached` | `Game: Midpoint Reached` |
-   | `Game Completed` | `Game: Completed` |
+   | `Game Completed` | `Game: Game Completed` |
+   | `Community Game Started` | `Game: Community Game Started` |
    | `Brand Link Visible` | `Game: Brand Link Visible` |
    | `Brand Link Clicked` | `Game: Brand Link Clicked` |
 
-4. Under **Custom properties**, add `scenario`, `start`, `ending` and `place`.
+4. Under **Custom properties**, add `scenario`, `start`, `ending`, `place` and `pack`.
 5. Under **Funnels**, add these, and keep the order on **Sequential**. The steps leave out the `Game:` label:
 
    | Name | Steps | What it helps decide |

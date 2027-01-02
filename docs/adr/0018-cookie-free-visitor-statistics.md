@@ -11,7 +11,7 @@ We want to know where players stop, and whether they find out who made the game.
 
 - Plausible's official package, off by default, and turned on with a setting in Netlify.
 - One module in the UI layer listens to the router and the store's actions. The simulation, persistence and content domains, the store and the screens stay unaware of it.
-- Every event and every value is on a fixed list, checked when it's sent. Only first-party scenarios are counted, so text from a community pack can't leave the page. This keeps the rule that [a pack's worst case is unwanted text](0014-pack-keys-everywhere.md).
+- Every event and every value is on a fixed list, checked when it's sent. Text from a community pack can't leave the page: a game with one is only counted as `other`, or as one of our own two examples. This keeps the rule that [a pack's worst case is unwanted text](0014-pack-keys-everywhere.md).
 - The security policy allows one more address, `https://plausible.io`, for sending only. Scripts still come only from the game itself.
 - Fonts are served by the game instead of Google.
 - Pack Studio does the same, with its own list of events, and counts into the same property: it's one product, and a person who uses both is one visitor. Only the rules for checking a message are shared, in `src/shared/counting/`.
