@@ -8,11 +8,13 @@ import { approvedSource, communityPack, countedAddress, isAllowed, milestones, P
 import { whenSeen } from './seen'
 
 const BRAND_LINK = 'a[href^="https://moriel.tech"]'
+/** Where links to moriel.tech are. */
+const PLACES: Record<string, string> = { results: '.made-by', footer: '.site-footer', dungeon_master: '.dungeon-modal' }
 
 /** Listens from the outside: the router's pages, and the store's actions. The game doesn't know about it. */
 export function startCounting(router: Router, store: ReturnType<typeof useGameStore>): void {
   let address: string | undefined
-  let stopWatching = () => {}
+  let stopWatching: Array<() => void> = []
   let hasPlayed = false
   const seen = new Set<string>()
 
@@ -39,12 +41,13 @@ export function startCounting(router: Router, store: ReturnType<typeof useGameSt
     if (address && isAllowed(name, props)) track(name, { props })
   }
 
-  function watchBrandLink(place: string, within: string): void {
-    stopWatching()
-    stopWatching = whenSeen(document.querySelectorAll(`${within} ${BRAND_LINK}`), () => {
+  /** Only the places in front: a window covers the page behind it. */
+  function watchBrandLinks(...places: string[]): void {
+    stopWatching.forEach((stop) => stop())
+    stopWatching = places.map((place) => whenSeen(document.querySelectorAll(`${PLACES[place]} ${BRAND_LINK}`), () => {
       if (!seen.has(place)) count('Brand Link Visible', { place })
       seen.add(place)
-    })
+    }))
   }
 
   async function open(routeName: unknown): Promise<void> {
@@ -55,21 +58,22 @@ export function startCounting(router: Router, store: ReturnType<typeof useGameSt
     // For a page that isn't counted this sends nothing, and stops the clock of the page before it.
     track('pageview', {})
     await nextTick()
-    watchBrandLink('footer', '.site-footer')
+    watchBrandLinks('results', 'footer')
   }
   router.afterEach((to) => void open(to.name))
   void router.isReady().then(() => open(router.currentRoute.value.name))
 
   watch(() => store.isDungeonMasterModalOpen, async (isOpen) => {
     await nextTick()
-    if (isOpen) watchBrandLink('dungeon_master', '.dungeon-modal')
-    else watchBrandLink('footer', '.site-footer')
+    if (isOpen) watchBrandLinks('dungeon_master')
+    else watchBrandLinks('results', 'footer')
   })
 
   function onClick(event: MouseEvent): void {
     if (event.button > 1 || !(event.target instanceof Element)) return
     const link = event.target.closest(BRAND_LINK)
-    if (link) count('Brand Link Clicked', { place: link.closest('.site-footer') ? 'footer' : 'dungeon_master' })
+    const place = Object.keys(PLACES).find((name) => link?.closest(PLACES[name]))
+    if (place) count('Brand Link Clicked', { place })
   }
   document.addEventListener('click', onClick, true)
   document.addEventListener('auxclick', onClick, true)

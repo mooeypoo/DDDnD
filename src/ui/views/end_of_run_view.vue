@@ -176,6 +176,8 @@
         <ShareResultCard v-if="sharePayload" ref="shareCardRef" :payload="sharePayload" />
       </div>
       
+      <MadeByCard />
+
       <!-- Actions -->
       <div class="actions-area">
         <AppButton v-if="!gameStore.isPreview" variant="secondary" @click="goHome">
@@ -216,6 +218,7 @@ import AboutModal from '@/ui/components/common/about_modal.vue'
 import RulesModal from '@/ui/components/common/rules_modal.vue'
 import ShareResultCard from '@/ui/components/results/share_result_card.vue'
 import ClassPortrait from '@/ui/components/common/class_portrait.vue'
+import MadeByCard from '@/ui/components/common/made_by_card.vue'
 import AppButton from '@/ui/components/common/AppButton.vue'
 import AppFrame from '@/ui/components/surfaces/AppFrame.vue'
 import IconBarChart from '@/ui/components/icons/IconBarChart.vue'

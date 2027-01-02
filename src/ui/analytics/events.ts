@@ -56,8 +56,8 @@ export const EVENTS: EventList = {
   'Tutorial Started': { tutorial: TUTORIALS },
   'Tutorial Completed': { tutorial: TUTORIALS },
   'Community Game Started': { pack: [...Object.values(EXAMPLES), 'other'] },
-  'Brand Link Visible': { place: ['footer', 'dungeon_master'] },
-  'Brand Link Clicked': { place: ['footer', 'dungeon_master'] },
+  'Brand Link Visible': { place: ['results', 'footer', 'dungeon_master'] },
+  'Brand Link Clicked': { place: ['results', 'footer', 'dungeon_master'] },
 }
 export type { Details }
 

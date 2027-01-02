@@ -28,7 +28,7 @@ Do this after moriel.tech and the blog are set up ([steps](https://github.com/mo
    | Game: Do people find Moriel? | Brand Link Visible → Brand Link Clicked | Whether the link gets noticed, by anybody: in the Dungeon Master window or on the results page, with or without a game |
    | Game: Do players find Moriel? | Game Completed → Brand Link Visible → Brand Link Clicked | Whether the results page does its job |
 
-6. Test it in a private window: play one of the adventures to the end, and follow "Made by Moriel Schottlender". Each step should go up by one, with **one** visitor.
+6. Test it in a private window: play one of the adventures to the end, and follow "See what else I make". Each step should go up by one, with **one** visitor.
 
 ## Pack Studio
 
