@@ -7,11 +7,10 @@
  */
 import { BASE_PACK_ID } from '@/domains/content/validation/pack_policy'
 import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
+import { allows, has, type Details, type EventList } from '@/shared/counting/rules'
 
-export const PROPERTY = 'dddnd.app'
+export { approvedSource, PROPERTY } from '@/shared/counting/rules'
 export const HOST = 'dddnd.app'
-
-const has = (object: object, key: string): boolean => Object.prototype.hasOwnProperty.call(object, key)
 
 /** Routes that are counted, by name. Never the shared results, whose address holds a player's name, or a pack's table. */
 const COUNTED_ROUTES: Record<string, string> = {
@@ -32,7 +31,7 @@ const ENDINGS = [
 ]
 
 /** Every event, and the only values that each detail may have. */
-export const EVENTS: Record<string, Record<string, readonly string[]>> = {
+export const EVENTS: EventList = {
   'Game Started': { scenario: SCENARIOS, start: ['new', 'again'] },
   'First Turn Completed': { scenario: SCENARIOS },
   'Midpoint Reached': { scenario: SCENARIOS },
@@ -40,34 +39,10 @@ export const EVENTS: Record<string, Record<string, readonly string[]>> = {
   'Brand Link Visible': { place: ['footer', 'dungeon_master'] },
   'Brand Link Clicked': { place: ['footer', 'dungeon_master'] },
 }
-export type Details = Record<string, string>
+export type { Details }
 
 /** True only for an event in the list, with exactly its details and only their listed values. */
-export function isAllowed(name: string, details: Details = {}): boolean {
-  if (!has(EVENTS, name)) return false
-  const allowed = EVENTS[name]
-  const keys = Object.keys(details)
-  return keys.length === Object.keys(allowed).length && keys.every((key) => has(allowed, key) && allowed[key].includes(details[key]))
-}
-
-// The sites that are worth telling apart. Like the list in moriel.tech's repo, analytics/events.ts.
-const SOURCES = [
-  'moriel.tech', 'blog.moriel.tech', 'rtl.wtf', 'ltr.wtf', 'github.com', 'youtube.com', 'linkedin.com', 'bsky.app', 'notacult.social',
-  'mastodon.social', 'x.com', 't.co', 'facebook.com', 'instagram.com', 'reddit.com', 'news.ycombinator.com', 'lobste.rs', 'dev.to',
-  'google.com', 'bing.com', 'duckduckgo.com', 'ecosia.org', 'kagi.com', 'chatgpt.com', 'claude.ai', 'perplexity.ai',
-]
-
-/** Where a visit came from: one of the well-known sites above, without the exact page. Anything else isn't reported. */
-export function approvedSource(referrer: string): string | null {
-  let host: string
-  try {
-    host = new URL(referrer).hostname.replace(/^(www|m|l|lm|out|old)\./, '')
-  } catch {
-    return null
-  }
-  if (/^google\.(com?\.)?[a-z]{2}$/.test(host)) host = 'google.com'
-  return SOURCES.includes(host) ? `https://${host}/` : null
-}
+export const isAllowed = (name: string, details: Details = {}): boolean => allows(EVENTS, name, details)
 
 /** What counting needs to know about a run. A small copy, so the run itself is never passed around. */
 export interface RunProgress {

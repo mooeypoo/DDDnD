@@ -97,6 +97,7 @@
   <footer class="welcome-footer">
     <span>Made for a laptop or desktop screen. Tablets work; on a phone you can look around, not edit.</span>
     <span>Packs are text and numbers only: no code, no images.</span>
+    <a href="#/privacy">What the Studio knows about you</a>
   </footer>
 </template>
 

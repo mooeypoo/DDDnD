@@ -2,7 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './app/router'
-import { countingEnabled } from './ui/analytics/enabled'
+import { countingEnabled } from './shared/counting/enabled'
 import { useGameStore } from './ui/stores/game_store'
 import { isPreviewSession } from './ui/preview/preview_session'
 

@@ -44,6 +44,7 @@ import { playInGame, type PlayStatus } from '@studio/content/game_preview'
 import { LICENSE_TEXTS } from '@studio/content/license_texts'
 import { ImportError, readImportedPack, zipPackFiles } from '@studio/content/pack_files'
 import { newDraftId, openDraftStore, type DraftStore, type StoredDraft } from '@studio/drafts/draft_store'
+import { tell } from '@studio/state/moments'
 import { emptyHistory, recordEdit, redoEdit, undoEdit, type DraftHistory } from '@studio/state/draft_history'
 
 const SAVE_DELAY_MS = 400
@@ -252,6 +253,7 @@ export async function startFromBaseScenario(choice: Pick<BaseScenarioChoice, 're
   clearDraftFindings()
   await saveNow()
   void checkNow()
+  tell({ what: 'started', kind: draft.kind, how: options.guided ? 'guided' : 'scenario' })
   return draftId
 }
 
@@ -266,6 +268,7 @@ export async function startRetellingFromScratch(name: string, description: strin
   clearDraftFindings()
   await saveNow()
   void checkNow()
+  tell({ what: 'started', kind: draft.kind, how: 'scratch' })
   return draftId
 }
 
@@ -279,6 +282,7 @@ export async function startFromExample(folder: string, name: string, description
   clearDraftFindings()
   await saveNow()
   void checkNow()
+  tell({ what: 'started', kind: draft.kind, how: 'example' })
   return draftId
 }
 
@@ -293,6 +297,7 @@ export async function startNewTopic(name: string, description: string, options: 
   clearDraftFindings()
   await saveNow()
   void checkNow()
+  tell({ what: 'started', kind: draft.kind, how: options.guided ? 'guided' : 'scratch' })
   return draftId
 }
 
@@ -317,6 +322,7 @@ export async function importPack(file: File): Promise<{ ok: true; draft_id: stri
   clearDraftFindings()
   await saveNow()
   void checkNow()
+  tell({ what: 'started', kind: draft.kind, how: 'import' })
   return { ok: true, draft_id: draftId }
 }
 
@@ -434,6 +440,7 @@ export async function exportCurrentDraft(version: string, format: ExportFormat =
   link.download = result.file_name
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+  tell({ what: 'exported', format })
   return []
 }
 

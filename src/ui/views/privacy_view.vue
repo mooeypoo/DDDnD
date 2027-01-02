@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import { countingEnabled } from '@/ui/analytics/enabled'
+import { countingEnabled } from '@/shared/counting/enabled'
 
 /**
  * What the game does with information about players. The part about statistics

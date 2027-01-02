@@ -420,7 +420,7 @@ The Studio is its own Netlify site, built from this repository. Its settings liv
    - **Build command** and **Publish directory:** leave them as Netlify fills them, or empty. `studio/netlify.toml` sets both, and a file's settings override the UI: the build is `cd .. && npm ci && npm run studio:build` (the Studio shares the game's domain code, so it installs and builds from the repository root), and the publish directory is `dist` (relative to `studio/`).
    - **Functions directory:** leave empty.
 3. Site name: something like `dddnd-studio`, giving `dddnd-studio.netlify.app` until the domain is attached.
-4. No environment variables are needed (Node 24 is set in `studio/netlify.toml`).
+4. No environment variables are needed (Node 24 is set in `studio/netlify.toml`), except `COUNT_VISITS` to [count visits](analytics.md).
 
 After the first deploy, **Site configuration → Build & deploy → Build settings** should show Base directory `studio`. The deploy log should show the build command above, and `vite build --config studio/vite.config.ts`.
 
@@ -463,7 +463,7 @@ The first piece: an app that builds, deploys on its own, and keeps its boundarie
   - **Readability:** secondary text at `#a89a78`, and reduced motion respected.
 - **The authoring domain** starts with `contentIdFromName`: "Tune the Noisy Alerts" in a pack prefixed `sre` becomes `sre_tune_the_noisy_alerts`. It follows the content id grammar, avoids reserved ids, stays within 64 characters, and adds `_2`, `_3`… on a clash. Authors never type an id (§4.1).
 - **Boundaries, enforced:** a test fails if the Studio imports the game's UI, if the game imports the Studio, or if the authoring domain touches Vue, the DOM or storage. It was checked by planting a violating import, which failed the test.
-- **Deploying:** `studio/netlify.toml` (with Base directory `studio`) sets the build, a strict CSP (`connect-src 'self'`: the Studio fetches nothing yet), `noindex`, and skipping deploys when nothing the Studio is built from changed. The Netlify steps are in §12.
+- **Deploying:** `studio/netlify.toml` (with Base directory `studio`) sets the build, a strict CSP (the Studio loads nothing from other sites, and may only send [statistics](analytics.md) to `plausible.io`), `noindex`, and skipping deploys when nothing the Studio is built from changed. The Netlify steps are in §12.
 
 **Verification**
 - Headless Chrome against the production build, served with the Studio's CSP:

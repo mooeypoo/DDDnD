@@ -10,9 +10,10 @@
   command = "cd .. && npm ci && npm run studio:build"
   publish = "dist"
   # Skip a deploy when nothing the Studio is built from has changed (its own
-  # code, the domains, the game's content it ships, the dependencies).
+  # code, the domains, the fonts and counting rules it shares with the game, the
+  # game's content it ships, the dependencies).
   # (git diff exits 0 when there's no difference, which tells Netlify to skip.)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../src/domains ../content ../package.json ../package-lock.json"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../src/domains ../src/shared ../src/assets/fonts ../content ../package.json ../package-lock.json"
 
 [build.environment]
   NODE_VERSION = "24"
@@ -22,12 +23,12 @@
   to = "/index.html"
   status = 200
 
-# The Studio fetches nothing from other sites (examples will come later and
-# widen connect-src then, deliberately). Same strict script policy as the game.
+# The Studio loads nothing from other sites. Same strict script policy as the game.
+# plausible.io receives visitor statistics, only when they're on (docs/analytics.md).
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Robots-Tag = "noindex"

@@ -19,7 +19,7 @@
  *   12. Component aliases (for backward compat)
  */
 
-@import './fonts.css';
+@import '../../assets/fonts/fonts.css';
 
 :root {
 
