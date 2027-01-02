@@ -12,6 +12,7 @@ import { checkPackPlayable } from '@/domains/content/services/pack_playability_c
 import { packKeyOf } from '@/domains/content/services/pack_identity'
 import { createSnapshotContentProvider } from '@/domains/content/services/pack_snapshot_builder'
 import {
+  classesForScenario,
   classFitsScenario,
   modifierFitsScenario,
   tableChoiceIssues,
@@ -56,6 +57,12 @@ describe('fit rules', () => {
     expect(classFitsScenario({ score_affinity: 'uptime' }, ['uptime', 'toil'])).toBe(true)
     expect(classFitsScenario({ score_affinity: 'domain_clarity' }, ['uptime', 'toil'])).toBe(false)
     expect(classFitsScenario({}, ['uptime'])).toBe(true)
+  })
+
+  it('offers the classes that fit, and every class without its bonus when none does', () => {
+    const classes = [{ id: 'a', score_affinity: 'uptime' }, { id: 'b', score_affinity: 'domain_clarity' }]
+    expect(classesForScenario(classes, ['uptime', 'toil'])).toEqual([classes[0]])
+    expect(classesForScenario(classes, ['system_health'])).toEqual([{ id: 'a', score_affinity: undefined }, { id: 'b', score_affinity: undefined }])
   })
 
   it('a modifier fits only where every score it changes is tracked', () => {

@@ -47,7 +47,7 @@ import { isFirstPartyPackKey } from '@/domains/content/services/pack_identity'
 import { describePackPublisher } from '@/ui/play/community_pack_review'
 import { BAZAAR_PATH, packKeyFromParam } from '@/ui/community/community_routes'
 import { sortQuestsByDifficulty } from '@/ui/play/quest_difficulty'
-import { classFitsScenario, modifierFitsScenario } from '@/domains/content/services/table_choices'
+import { classesForScenario, modifierFitsScenario } from '@/domains/content/services/table_choices'
 
 /**
  * Without `packKey` this is the council lobby: first-party content only.
@@ -102,7 +102,7 @@ if (typeof route.query.pack === 'string') {
 const questScores = computed(() => selectedQuest.value?.trackedScoreIds)
 const questClasses = computed(() => {
   const scores = questScores.value
-  return scores ? tableClasses.value.filter((playerClass) => classFitsScenario(playerClass, scores)) : tableClasses.value
+  return scores ? classesForScenario(tableClasses.value, scores) : tableClasses.value
 })
 const questModifiers = computed(() => {
   const scores = questScores.value
@@ -113,11 +113,10 @@ function sameRef(a: { id: string; version: number } | null, b: { id: string; ver
   return a !== null && a.id === b.id && a.version === b.version
 }
 
-// A choice that doesn't fit the newly selected quest moves to one that does.
+// A choice that doesn't fit the newly selected quest moves to one that does. One that
+// does is taken from the new list: whether its bonus applies can differ between quests.
 watch(questClasses, (classes) => {
-  if (!classes.some((playerClass) => sameRef(selectedClass.value, playerClass))) {
-    selectedClass.value = classes[0] ?? null
-  }
+  selectedClass.value = classes.find((playerClass) => sameRef(selectedClass.value, playerClass)) ?? classes[0] ?? null
 })
 watch(questModifiers, (modifiers) => {
   if (selectedModifier.value && !modifiers.some((modifier) => sameRef(selectedModifier.value, modifier))) {
