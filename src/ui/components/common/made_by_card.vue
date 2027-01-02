@@ -2,7 +2,7 @@
   <section class="made-by" aria-labelledby="made-by-title">
     <div>
       <h3 id="made-by-title" class="made-by-title">I'm Moriel Schottlender, and I made this game</h3>
-      <p class="made-by-text">I also give talks, and make other games, tools and experiments.</p>
+      <p class="made-by-text">I care about human-centered development. I give talks and make other games, tools and experiments.</p>
     </div>
     <!-- No noreferrer: moriel.tech may know that a visit came from the game. -->
     <a class="made-by-link" href="https://moriel.tech" target="_blank" rel="noopener">
