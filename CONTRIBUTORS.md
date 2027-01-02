@@ -27,6 +27,7 @@ npm run preview
 npm test
 npm test -- --run
 npm run test:ui
+npm run test:browser   # cookies and visitor statistics, in a real browser
 
 # Storybook
 npm run storybook

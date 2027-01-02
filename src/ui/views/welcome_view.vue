@@ -73,6 +73,7 @@
           <button type="button" class="plaque-link" @click="gameStore.openAboutModal">What is this?</button>
           <button type="button" class="plaque-link" @click="gameStore.openRulesModal">How to play</button>
           <button type="button" class="plaque-link" @click="gameStore.openDungeonMasterModal">Dungeon Master</button>
+          <RouterLink to="/privacy" class="plaque-link">Privacy</RouterLink>
         </nav>
       </div>
     </div>

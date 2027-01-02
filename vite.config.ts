@@ -39,8 +39,14 @@ function seoUrlPlugin(): Plugin {
   }
 }
 
+/** Visitor statistics: off unless the owner turns them on in Netlify, and never in previews (docs/analytics.md). */
+const countVisits = process.env.COUNT_VISITS === 'on' && process.env.CONTEXT === 'production'
+
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: {
+    __COUNT_VISITS__: JSON.stringify(countVisits),
+  },
   plugins: [
     vue(),
     seoUrlPlugin(),

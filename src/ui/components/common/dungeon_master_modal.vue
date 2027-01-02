@@ -19,6 +19,7 @@
           chamber and its quests. Seek them beyond the gates below, or open
           <strong>How to play</strong> when you are ready for the table.
         </p>
+        <p><RouterLink to="/privacy" @click="close">What this game knows about you</RouterLink></p>
         <SocialLinksPanel />
       </div>
 

@@ -24,6 +24,7 @@
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "test": "vitest",
     "test:ui": "vitest --ui",
+    "test:browser": "playwright test",
     "test:golden:update": "UPDATE_GOLDEN=1 vitest run tests/simulation/golden_replays.test.ts",
     "generate-og": "node scripts/generate-og-image.mjs",
     "simulate": "npx tsx scripts/run-simulation.ts",
@@ -41,6 +42,7 @@
     "docs:build:full": "npm run docs:generate-data && npm run docs:build"
   },
   "dependencies": {
+    "@plausible-analytics/tracker": "0.4.7",
     "fflate": "0.8.2",
     "pinia": "^2.1.0",
     "spdx-expression-validate": "^2.0.0",
@@ -49,6 +51,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@resvg/resvg-js": "^2.6.2",
     "@storybook/addon-a11y": "^10.6.0",
     "@storybook/addon-docs": "^10.6.0",

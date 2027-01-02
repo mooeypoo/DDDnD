@@ -3,13 +3,16 @@
     Lightweight site-credit footer for external author and repository links.
   -->
   <footer class="site-footer" aria-label="Site credits">
-    <a href="https://moriel.tech" target="_blank" rel="noopener noreferrer" class="footer-link">
+    <!-- No noreferrer: moriel.tech may know that a visit came from the game. -->
+    <a href="https://moriel.tech" target="_blank" rel="noopener" class="footer-link">
       Made by Moriel Schottlender
     </a>
     <span class="footer-separator" aria-hidden="true">•</span>
     <a href="https://github.com/mooeypoo/DDDnD" target="_blank" rel="noopener noreferrer" class="footer-link">
       GitHub
     </a>
+    <span class="footer-separator" aria-hidden="true">•</span>
+    <RouterLink to="/privacy" class="footer-link">Privacy</RouterLink>
   </footer>
 </template>
 
