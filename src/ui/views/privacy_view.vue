@@ -37,10 +37,11 @@
         browser and type of device.
       </p>
       <p>
-        I also count a few things in the game: starting one of the built-in scenarios, finishing the
-        first turn, reaching the middle, which ending came up, and seeing or following a link to my
-        website. I don't send your character's name or your moves. Games with community packs,
-        tutorials, and this page aren't counted.
+        I also count a few things in the game: starting and finishing the game's own tutorials,
+        starting one of the built-in scenarios, finishing the first turn, reaching the middle, which
+        ending came up, and seeing or following a link to my website. If you start a game with a
+        community pack, I count that, but not which pack it was, unless it's one of my own two
+        examples. I don't send your character's name or your moves. This page isn't counted.
       </p>
       <p>
         The statistics are totals. I can't find one person's visits in them. To tell

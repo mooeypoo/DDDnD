@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { approvedSource, countedAddress, EVENTS, isAllowed, milestones, type RunProgress } from '@/ui/analytics/events'
+import { EXAMPLE_PACKS, examplePackKey } from '@/ui/community/example_packs'
+import { approvedSource, communityPack, countedAddress, EVENTS, isAllowed, milestones, type RunProgress } from '@/ui/analytics/events'
 
 const SECRET = 'canary-7f3a'
 const run = (changes: Partial<RunProgress>): RunProgress => ({
@@ -13,6 +14,11 @@ describe('what may be counted (docs/analytics.md)', () => {
     expect([...EVENTS['Game Started'].scenario].sort()).toEqual(manifest.scenarios.map(({ id }) => id).sort())
     const endings = new Set(readdirSync('content/outcome-archetypes').filter((file) => file.endsWith('.json')).map((file) => file.replace(/-v\d+\.json$/, '')))
     expect([...EVENTS['Game Completed'].ending].sort()).toEqual([...endings].sort())
+  })
+
+  it('knows every tutorial that ships with the game', () => {
+    const manifest = JSON.parse(readFileSync('content/tutorial/manifest.json', 'utf8')) as { tutorials: { id: string }[] }
+    for (const name of ['Tutorial Started', 'Tutorial Completed']) expect([...EVENTS[name].tutorial].sort()).toEqual(manifest.tutorials.map(({ id }) => id).sort())
   })
 
   it('allows only listed events, with exactly their listed details', () => {
@@ -42,8 +48,25 @@ describe('what may be counted (docs/analytics.md)', () => {
     expect(names({ turnsCompleted: 8 }, { turnsCompleted: 9, complete: true, ending: 'firefighter' })).toEqual(['Game Completed'])
   })
 
-  it('counts nothing in a community pack or a tutorial', () => {
-    for (const packKey of ['github:someone/packs/pack', 'dddnd:tutorial', undefined]) {
+  it('names a community pack only if it\'s one of our own examples', () => {
+    for (const example of EXAMPLE_PACKS) {
+      const pack = communityPack(examplePackKey(example)!)!
+      expect(example.manifestUrl).toContain(`/packs/${pack}/`)
+      expect(isAllowed('Community Game Started', { pack })).toBe(true)
+    }
+    for (const key of [`github:${SECRET}/dddnd-packs/packs/gilded_ledger`, 'file:sha256:gilded_ledger', 'constructor']) expect(communityPack(key)).toBe('other')
+    for (const key of ['dddnd:base', 'dddnd:tutorial', undefined]) expect(communityPack(key)).toBeUndefined()
+    expect(isAllowed('Community Game Started', { pack: SECRET })).toBe(false)
+  })
+
+  it('counts the end of a tutorial, and not its steps', () => {
+    const tutorial = { packKey: 'dddnd:tutorial', scenario: 'tutorial_basics', maxTurns: 3 }
+    expect(milestones(run(tutorial), run({ ...tutorial, turnsCompleted: 2 }))).toEqual([])
+    expect(milestones(run({ ...tutorial, turnsCompleted: 2 }), run({ ...tutorial, turnsCompleted: 3, complete: true }))).toEqual([['Tutorial Completed', { tutorial: 'tutorial_basics' }]])
+  })
+
+  it('counts no steps of a game in a community pack', () => {
+    for (const packKey of ['github:someone/packs/pack', undefined]) {
       expect(milestones(run({ packKey }), run({ packKey, turnsCompleted: 9, complete: true }))).toEqual([])
     }
   })
