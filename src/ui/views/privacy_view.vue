@@ -4,7 +4,7 @@
     <h1>What this game knows about you</h1>
     <p>Very little. There are no accounts, no ads and no cookies.</p>
     <p>
-      I'm Moriel Schottlender, and I made DDDnD. If you have a question, or want something deleted,
+      I'm Moriel Schottlender, and I made DDDnD. If you have a question,
       <a href="https://moriel.tech/contact">write to me</a>.
     </p>
 
@@ -43,8 +43,9 @@
         tutorials, and this page aren't counted.
       </p>
       <p>
-        To tell visitors apart within one day, Plausible processes IP addresses and browser
-        information. It says that it doesn't store raw IP addresses. See
+        The statistics are totals. I can't find one person's visits in them. To tell
+        visitors apart within one day, Plausible processes IP addresses and browser information. It
+        says that it doesn't store raw IP addresses. See
         <a href="https://plausible.io/data-policy">Plausible's data policy</a>.
       </p>
     </template>
@@ -54,13 +55,6 @@
     <p>
       Netlify hosts the game. To send it to you, it handles your IP address and browser information,
       and it keeps logs. See <a href="https://www.netlify.com/privacy/">Netlify's privacy policy</a>.
-    </p>
-
-    <h2>Your choices</h2>
-    <p>
-      Depending on where you live, you may have a right to see, correct or delete information about
-      you, to object to how it's used, or to complain to a privacy regulator. To ask me about any of
-      it, <a href="https://moriel.tech/contact">write to me</a>.
     </p>
   </article>
 </template>
