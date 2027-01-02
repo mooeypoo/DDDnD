@@ -1,17 +1,22 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { extname, join } from 'node:path'
+import { extname, join, resolve } from 'node:path'
 import type { Page } from '@playwright/test'
 
-export const folderOf = (counted: boolean): string => `node_modules/.cache/dddnd-e2e/${counted ? 'counted' : 'ordinary'}`
+/** The two apps, and the real security policy of each, so a forgotten address fails here and not in production. */
+const APPS = { game: { host: 'dddnd.app', settings: 'netlify.toml' }, studio: { host: 'studio.dddnd.app', settings: 'studio/netlify.toml' } }
+export type AppName = keyof typeof APPS
+const policyOf = (app: AppName): string => /Content-Security-Policy = "([^"]+)"/.exec(readFileSync(APPS[app].settings, 'utf8'))![1]
+
+export const folderOf = (counted: boolean, app: AppName = 'game'): string => resolve(`node_modules/.cache/dddnd-e2e/${app}-${counted ? 'counted' : 'ordinary'}`)
 
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' }
-/** The real security policy, so a forgotten address fails here and not in production. */
-const POLICY = /Content-Security-Policy = "([^"]+)"/.exec(readFileSync('netlify.toml', 'utf8'))![1]
 
 export interface Sent { n: string; u: string; d: string; r?: string | null; p?: Record<string, string> }
 
-/** Opens the built game under its real address, without the internet. Collects what would go to Plausible and elsewhere. */
-export async function visit(page: Page, { counted = true, host = 'dddnd.app', blocked = false } = {}) {
+/** Opens the built game, or the Studio, under its real address, without the internet. Collects what would go to Plausible and elsewhere. */
+export async function visit(page: Page, { app = 'game' as AppName, counted = true, host = APPS[app].host, blocked = false } = {}) {
+  const folder = folderOf(counted, app)
+  const policy = policyOf(app)
   const sent: Sent[] = []
   const raw: string[] = []
   const elsewhere: string[] = []
@@ -35,9 +40,9 @@ export async function visit(page: Page, { counted = true, host = 'dddnd.app', bl
       elsewhere.push(url.href)
       return route.fulfill({ contentType: 'text/html', body: 'elsewhere' })
     }
-    const file = join(folderOf(counted), decodeURIComponent(url.pathname))
-    const found = existsSync(file) && statSync(file).isFile() ? file : join(folderOf(counted), 'index.html')
-    return route.fulfill({ contentType: TYPES[extname(found)] ?? 'application/octet-stream', headers: { 'content-security-policy': POLICY }, body: readFileSync(found) })
+    const file = join(folder, decodeURIComponent(url.pathname))
+    const found = existsSync(file) && statSync(file).isFile() ? file : join(folder, 'index.html')
+    return route.fulfill({ contentType: TYPES[extname(found)] ?? 'application/octet-stream', headers: { 'content-security-policy': policy }, body: readFileSync(found) })
   })
   return {
     sent, raw, elsewhere, errors,

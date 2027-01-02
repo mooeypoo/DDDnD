@@ -14,6 +14,7 @@ We want to know where players stop, and whether they find out who made the game.
 - Every event and every value is on a fixed list, checked when it's sent. Only first-party scenarios are counted, so text from a community pack can't leave the page. This keeps the rule that [a pack's worst case is unwanted text](0014-pack-keys-everywhere.md).
 - The security policy allows one more address, `https://plausible.io`, for sending only. Scripts still come only from the game itself.
 - Fonts are served by the game instead of Google.
+- Pack Studio does the same, with its own list of events, and counts into the same property: it's one product, and a person who uses both is one visitor. Only the rules for checking a message are shared, in `src/shared/counting/`.
 - A small Playwright check, because cookies and outgoing requests can only be seen in a real browser.
 
 ## Trade-offs

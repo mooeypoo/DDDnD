@@ -44,6 +44,9 @@ function firstPartyContent(): Plugin {
   }
 }
 
+/** Visitor statistics: off unless the owner turns them on in Netlify, and never in previews (docs/analytics.md). */
+const countVisits = process.env.COUNT_VISITS === 'on' && process.env.CONTEXT === 'production'
+
 /**
  * DDDnD Pack Studio ("The Forge"): a separate app in the same repository
  * (ADR 0005, docs/PACK_STUDIO.md). It shares the game's domain code through
@@ -51,6 +54,7 @@ function firstPartyContent(): Plugin {
  */
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
+  define: { __COUNT_VISITS__: JSON.stringify(countVisits) },
   plugins: [vue(), firstPartyContent()],
   resolve: {
     alias: {

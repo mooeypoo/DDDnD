@@ -61,7 +61,7 @@ Read these on top of the base set when applicable.
 
 ### Privacy and visitor statistics
 
-- [docs/analytics.md](docs/analytics.md) — what may be counted and what never is. Read it before adding a scenario or an ending, a page, browser storage, or anything that talks to another site. The Privacy page (`src/ui/views/privacy_view.vue`) has to stay true.
+- [docs/analytics.md](docs/analytics.md) — what may be counted and what never is. Read it before adding a scenario or an ending, a page, browser storage, or anything that talks to another site. The Privacy pages (`src/ui/views/privacy_view.vue` and `studio/src/views/privacy_view.vue`) have to stay true.
 
 ### Cross-product planning and writing
 

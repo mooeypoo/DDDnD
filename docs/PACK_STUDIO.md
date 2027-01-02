@@ -177,7 +177,7 @@ A first-run walkthrough that **builds a real, small pack**, then hands it over. 
 5. ~~New-topic authoring (scores, endings, classes) and the guided round~~ (M4.17–M4.21), ~~and the new-topic round~~ (M4.25, D37).
 6. ~~Balance hints~~ (M4.22, D36), and the smaller items: ~~"Go to it" focusing the exact field~~ and ~~a warning when the prefix (the pack's id) changes after a release~~ (M4.23), ~~undo/redo, and search~~ (M4.24). (The sidebar's collapse and filter came with the audit, M4.9.)
 7. ~~**The UI/UX audit (D23)**~~ (M4.9–M4.15, brought forward and done first). The patterns for every later screen are in §9.1.
-8. Launch. ~~The readiness pass: an author's whole path, end to end, and a favicon and link preview for both sites~~ (M4.34). Then the launch PR: remove `noindex`, and add the Studio's origin to the game's preview allowlist (§12).
+8. Launch. ~~The readiness pass: an author's whole path, end to end, and a favicon and link preview for both sites~~ (M4.34). Then the launch PR: remove `noindex`, add the Studio's origin to the game's preview allowlist, and turn on visitor statistics (§12).
 
 **Later:**
 - **M5:** balance lab (D3).
@@ -420,7 +420,7 @@ The Studio is its own Netlify site, built from this repository. Its settings liv
    - **Build command** and **Publish directory:** leave them as Netlify fills them, or empty. `studio/netlify.toml` sets both, and a file's settings override the UI: the build is `cd .. && npm ci && npm run studio:build` (the Studio shares the game's domain code, so it installs and builds from the repository root), and the publish directory is `dist` (relative to `studio/`).
    - **Functions directory:** leave empty.
 3. Site name: something like `dddnd-studio`, giving `dddnd-studio.netlify.app` until the domain is attached.
-4. No environment variables are needed (Node 24 is set in `studio/netlify.toml`).
+4. No environment variables are needed (Node 24 is set in `studio/netlify.toml`), except `COUNT_VISITS` to [count visits](analytics.md).
 
 After the first deploy, **Site configuration → Build & deploy → Build settings** should show Base directory `studio`. The deploy log should show the build command above, and `vite build --config studio/vite.config.ts`.
 
@@ -438,6 +438,8 @@ After the first deploy, **Site configuration → Build & deploy → Build settin
 4. At launch, in one PR:
    - remove `noindex` (`studio/index.html` and `X-Robots-Tag` in `studio/netlify.toml`);
    - switch "Play it" on: add `https://studio.dddnd.app` to `PRODUCTION_PREVIEW_ORIGINS` (`src/ui/preview/preview_session.ts`) and set `PLAY_IT_IN_PRODUCTION = true` (`studio/src/content/game_preview.ts`). A test (`tests/architecture/game_studio_sync.test.ts`) fails if only one of them changes.
+   - turn on visitor statistics. The code is ready and off ([what it sends](analytics.md#what-studio-sends)). Before merging the launch PR, set `COUNT_VISITS` to `on` in the Studio's Netlify project, then follow [the Plausible steps](plausible-setup.md#pack-studio).
+   - decide whether to count "Play it" too, for the question "how many people who start a pack also try it in the game?". The event has to come from the Studio, when the game reports that it's playing, because the game never counts a pack opened from the Studio. In Plausible, label it `Studio: Pack Tested`, and add a funnel from `Pack Started` to it. It only sees people who do both on the same day.
 5. After the deploy, check the link preview: paste `https://studio.dddnd.app` into a Slack or LinkedIn message (or a preview checker). The Studio's Open Graph tags name `https://studio.dddnd.app/og-image.png` outright (M4.34), so the preview works only once the domain is attached.
 
 **What the game's site needs:** nothing until "Play it" (§11). The game's `netlify.toml` and site are unaffected, because the Studio site reads only `studio/netlify.toml`. The Studio site skips deploys when nothing under `studio/`, `src/domains/`, `content/` (it ships the first-party packs, M4.3) or the package files changed. That was checked locally: the scaffold commit builds, and the launch PR, which touches neither, is skipped.
@@ -463,7 +465,7 @@ The first piece: an app that builds, deploys on its own, and keeps its boundarie
   - **Readability:** secondary text at `#a89a78`, and reduced motion respected.
 - **The authoring domain** starts with `contentIdFromName`: "Tune the Noisy Alerts" in a pack prefixed `sre` becomes `sre_tune_the_noisy_alerts`. It follows the content id grammar, avoids reserved ids, stays within 64 characters, and adds `_2`, `_3`… on a clash. Authors never type an id (§4.1).
 - **Boundaries, enforced:** a test fails if the Studio imports the game's UI, if the game imports the Studio, or if the authoring domain touches Vue, the DOM or storage. It was checked by planting a violating import, which failed the test.
-- **Deploying:** `studio/netlify.toml` (with Base directory `studio`) sets the build, a strict CSP (`connect-src 'self'`: the Studio fetches nothing yet), `noindex`, and skipping deploys when nothing the Studio is built from changed. The Netlify steps are in §12.
+- **Deploying:** `studio/netlify.toml` (with Base directory `studio`) sets the build, a strict CSP (the Studio loads nothing from other sites, and may only send [statistics](analytics.md) to `plausible.io`), `noindex`, and skipping deploys when nothing the Studio is built from changed. The Netlify steps are in §12.
 
 **Verification**
 - Headless Chrome against the production build, served with the Studio's CSP:

@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { expect, test, type Page } from '@playwright/test'
+import { watchCookies } from './cookies'
 import { visit } from './site'
 
 /** A word that must never reach Plausible, wherever a player puts it. */
@@ -101,26 +102,6 @@ test('the game works the same when Plausible is blocked, and keeps its saved gam
   await expect.poll(() => page.evaluate(() => (document.querySelector('#app') as any).__vue_app__.config.globalProperties.$pinia._s.get('game').gameState?.run_analytics.turns_completed)).toBe(2)
   expect(errors).toEqual([])
 })
-
-/** Notices every attempt to use a cookie, even one that failed or was deleted right away. */
-async function watchCookies(page: Page) {
-  const attempts: string[] = []
-  await page.exposeFunction('reportCookie', (how: string) => { attempts.push(how) })
-  await page.addInitScript(() => {
-    const report = (window as any).reportCookie
-    const real = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie')!
-    Object.defineProperty(document, 'cookie', {
-      get() { report('read'); return real.get!.call(document) },
-      set(value) { report('write'); real.set!.call(document, value) },
-    })
-    const store = (window as any).cookieStore
-    for (const name of ['get', 'getAll', 'set', 'delete']) if (store) store[name] = () => { report(`cookieStore.${name}`); return Promise.resolve(null) }
-  })
-  page.on('response', async (response) => {
-    for (const { name } of await response.headersArray().catch(() => [])) if (name.toLowerCase() === 'set-cookie') attempts.push('set-cookie')
-  })
-  return async () => [...attempts, ...(await page.context().cookies()).map(({ name }) => `kept: ${name}`)]
-}
 
 test('no page of the game tries to use a cookie', async ({ page }) => {
   const { open } = await visit(page)

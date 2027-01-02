@@ -19,6 +19,7 @@
     <!-- The front door (the first-screen audit, M4.27–M4.28): welcome, create, and your packs -->
     <CreateView v-else-if="route.kind === 'create'" :key="route.preset" v-bind="CREATE_PRESETS[route.preset]" @openDraft="openDraftAt" />
     <PacksView v-else-if="route.kind === 'packs'" @openDraft="(id) => go(`#/draft/${id}`)" @create="go('#/new')" />
+    <PrivacyView v-else-if="route.kind === 'privacy'" />
     <WelcomeView v-else-if="route.kind === 'welcome'" @openDraft="openDraftAt" @create="go('#/new')" />
   </div>
 </template>
@@ -30,6 +31,7 @@ import type { DraftKind } from '@/domains/authoring'
 import StudioHeader from '@studio/components/studio_header.vue'
 import CreateView from '@studio/views/create_view.vue'
 import PacksView from '@studio/views/packs_view.vue'
+import PrivacyView from '@studio/views/privacy_view.vue'
 import WelcomeView from '@studio/views/welcome_view.vue'
 import WorkspaceView from '@studio/workspace/workspace_view.vue'
 import { applyTextSize, readTextSize, writeTextSize, type TextSize } from '@studio/preferences/text_size'
@@ -46,20 +48,21 @@ function setTextSize(size: TextSize) {
 
 /**
  * Where the Studio is, so a reload stays put: the welcome page (`#/`), your
- * packs (`#/packs`), creating one (`#/new`), one draft (`#/draft/<id>`), or
+ * packs (`#/packs`), creating one (`#/new`), privacy (`#/privacy`), one draft (`#/draft/<id>`), or
  * its guided round (`#/guided/<id>`). The addresses the old start screen
  * used (`#/new-topic`, `#/guided`) open the create screen with their answers
  * chosen, so a bookmark still lands somewhere sensible.
  */
 type Preset = 'none' | 'topic' | 'guided' | 'example'
-const route = reactive<{ kind: 'welcome' | 'packs' | 'create' | 'draft' | 'guided' | 'example'; preset: Preset; missing: boolean; draftId: string; problem: string }>({ kind: 'welcome', preset: 'none', missing: false, draftId: '', problem: '' })
+const route = reactive<{ kind: 'welcome' | 'packs' | 'create' | 'privacy' | 'draft' | 'guided' | 'example'; preset: Preset; missing: boolean; draftId: string; problem: string }>({ kind: 'welcome', preset: 'none', missing: false, draftId: '', problem: '' })
 
-const PAGES: Record<string, { kind: 'packs' | 'create'; preset: Preset }> = {
+const PAGES: Record<string, { kind: 'packs' | 'create' | 'privacy'; preset: Preset }> = {
   '#/packs': { kind: 'packs', preset: 'none' },
   '#/new': { kind: 'create', preset: 'none' },
   '#/new-topic': { kind: 'create', preset: 'topic' },
   '#/guided': { kind: 'create', preset: 'guided' },
   '#/new-from-example': { kind: 'create', preset: 'example' },
+  '#/privacy': { kind: 'privacy', preset: 'none' },
 }
 const CREATE_PRESETS: Record<Preset, { about?: DraftKind; how?: 'guided' | 'example' }> = { none: {}, topic: { about: 'new_topic' }, guided: { how: 'guided' }, example: { about: 'new_topic', how: 'example' } }
 
