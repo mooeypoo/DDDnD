@@ -1181,5 +1181,10 @@ function inlineComputedStyles(source: Element, target: Element) {
   .archetype-icon {
     font-size: 3rem;
   }
+
+  /* Wider than the heading, so the labels need fewer lines */
+  .share-controls {
+    margin-inline: calc(-1 * var(--space-xl));
+  }
 }
 </style>
