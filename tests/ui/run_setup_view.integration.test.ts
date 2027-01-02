@@ -118,6 +118,31 @@ describe('run_setup_view quest integration', () => {
     expect(wrapper.text()).toContain('Boundary Mage')
   })
 
+  it('a tutorial can be started from its tab, though no class favors its scores', async () => {
+    const affinity = (id: string, name: string, score: string) => ({ ...makeClass(id, name), score_affinity: score })
+    storeMock.availableClasses = [affinity('boundary_mage', 'Boundary Mage', 'domain_clarity'), affinity('reliability_cleric', 'Reliability Cleric', 'user_trust')]
+    storeMock.availableQuests = [makeQuest('monolith_of_mild_despair', 'The Monolith of Mild Despair', { trackedScoreIds: ['domain_clarity', 'user_trust'] })]
+    storeMock.availableTutorials = [makeQuest('tutorial_basics', 'First Steps', { packKey: 'dddnd:tutorial', isTutorial: true, trackedScoreIds: ['system_health'] })]
+    const wrapper = mount(RunSetupView)
+    await flushPromises()
+    await wrapper.findAll('.class-seat')[1].trigger('click')
+    const bonus = wrapper.find('.seat-reading-affinity').text()
+
+    await wrapper.findAll('[role="tab"]').find((tab) => tab.text().includes('Tutorials'))!.trigger('click')
+    await wrapper.find('.table-quest').trigger('click')
+    expect(wrapper.findAll('.class-seat')).toHaveLength(2)
+    expect(wrapper.find('.class-seat.selected').text()).toContain('Reliability Cleric')
+    expect(wrapper.find('.seat-reading-affinity').text()).toBe('Identity in the council')
+    await wrapper.find('.sit-btn').trigger('click')
+    expect(storeMock.start_new_run).toHaveBeenCalledWith(expect.objectContaining({ scenario_id: 'tutorial_basics', is_tutorial: true, selected_class_ref: { id: 'reliability_cleric', version: 1 } }))
+
+    // Back on an adventure, the class has its bonus again
+    await wrapper.findAll('[role="tab"]').find((tab) => tab.text().includes('Adventures'))!.trigger('click')
+    await wrapper.find('.table-quest').trigger('click')
+    expect(wrapper.find('.seat-reading-affinity').text()).toBe(bonus)
+    expect(bonus).not.toBe('Identity in the council')
+  })
+
   it('opens on the easiest adventure even when the pack listed a harder one first', async () => {
     storeMock.availableQuests = [
       makeQuest('microservice_sprawl', 'Microservice Sprawl'),

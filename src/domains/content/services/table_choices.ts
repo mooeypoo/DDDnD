@@ -8,7 +8,7 @@
  * declaring any. Each one is offered only for scenarios it fits:
  *
  * - a class fits when the scenario tracks its favored score, or when it has
- *   no favored score (identity only);
+ *   no favored score (identity only). If none fits, all are offered as identity only;
  * - a modifier fits when the scenario tracks every score it changes, so its
  *   card never promises an effect that silently doesn't happen.
  */
@@ -23,6 +23,19 @@ export function classFitsScenario(
   trackedScoreIds: readonly string[],
 ): boolean {
   return !playerClass.score_affinity || trackedScoreIds.includes(playerClass.score_affinity)
+}
+
+/**
+ * The classes offered for a scenario: the ones that fit. The game's tutorials
+ * have scores of their own that no class favors, so every class is offered
+ * there, without its favored score: an identity, and no promise of a bonus.
+ */
+export function classesForScenario<T extends Pick<PlayerClass, 'score_affinity'>>(
+  classes: readonly T[],
+  trackedScoreIds: readonly string[],
+): T[] {
+  const fitting = classes.filter((playerClass) => classFitsScenario(playerClass, trackedScoreIds))
+  return fitting.length > 0 ? fitting : classes.map((playerClass) => ({ ...playerClass, score_affinity: undefined }))
 }
 
 /** Scores the modifier changes that a scenario tracking these scores doesn't. */
