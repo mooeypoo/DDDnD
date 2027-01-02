@@ -1,11 +1,11 @@
 <template>
   <div id="app" class="app-shell" :class="{ 'is-chamber': isChamber }">
     <PreviewBanner v-if="isPreview" />
+    <MobileNotice />
     <main class="app-main">
       <RouterView />
     </main>
     <SiteFooter v-if="showFooter" />
-    <MobileNotice />
   </div>
 </template>
 
