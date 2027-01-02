@@ -6,7 +6,7 @@
     </div>
     <!-- No noreferrer: moriel.tech may know that a visit came from the game. -->
     <a class="made-by-link" href="https://moriel.tech" target="_blank" rel="noopener">
-      See what else I make <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+      See what else I make&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
     </a>
   </section>
 </template>
@@ -70,5 +70,31 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Phones: the longest word has to fit */
+@media (max-width: 480px) {
+  .made-by-link {
+    padding-inline: var(--space-md);
+  }
+
+  .made-by {
+    padding-inline: var(--space-lg);
+  }
+
+  .made-by > div {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .made-by-title {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (max-width: 360px) {
+  .made-by-title {
+    font-size: var(--text-lg);
+  }
 }
 </style>

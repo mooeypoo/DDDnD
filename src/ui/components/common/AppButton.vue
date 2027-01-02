@@ -452,4 +452,27 @@ withDefaults(
   width: 600px;
   height: 600px;
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   PHONES — long labels wrap
+
+   The shell's clip-path cuts off whatever doesn't fit, so a label
+   that can't wrap loses its end in a narrow card.
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .dungeon-btn {
+    --dng-btn-ring-h: 8px;
+  }
+
+  .dungeon-btn__face {
+    white-space: normal;
+    padding-inline: 8px;
+  }
+
+  .dungeon-btn__label {
+    line-height: 1.3;
+    text-align: center;
+  }
+}
 </style>
