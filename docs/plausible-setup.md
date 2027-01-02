@@ -12,16 +12,20 @@ Do this after moriel.tech and the blog are set up ([steps](https://github.com/mo
    | `First Turn Completed` | `Game: First Turn Completed` |
    | `Midpoint Reached` | `Game: Midpoint Reached` |
    | `Game Completed` | `Game: Game Completed` |
+   | `Tutorial Started` | `Game: Tutorial Started` |
+   | `Tutorial Completed` | `Game: Tutorial Completed` |
    | `Community Game Started` | `Game: Community Game Started` |
    | `Brand Link Visible` | `Game: Brand Link Visible` |
    | `Brand Link Clicked` | `Game: Brand Link Clicked` |
 
-4. Under **Custom properties**, add `scenario`, `start`, `ending`, `place` and `pack`.
+4. Under **Custom properties**, add `scenario`, `start`, `ending`, `place`, `pack` and `tutorial`.
 5. Under **Funnels**, add these, and keep the order on **Sequential**. The steps leave out the `Game:` label:
 
    | Name | Steps | What it helps decide |
    |---|---|---|
    | Game: Where do players stop? | Game Started → First Turn Completed → Midpoint Reached → Game Completed | Losing people at the first turn means it's hard to start. Later means it's too long, or not fun enough |
+   | Game: Does the tutorial lead to a game? | Tutorial Started → Tutorial Completed → Game Started | Losing people at the second step means the tutorial is too long or unclear. At the third, they finished it and didn't play that day |
+   | Game: Do people find Moriel? | Brand Link Visible → Brand Link Clicked | Whether the link gets noticed, by anybody: in the Dungeon Master window or on the results page, with or without a game |
    | Game: Do players find Moriel? | Game Completed → Brand Link Visible → Brand Link Clicked | Whether the results page does its job |
 
 6. Test it in a private window: play one of the adventures to the end, and follow "Made by Moriel Schottlender". Each step should go up by one, with **one** visitor.

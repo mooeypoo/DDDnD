@@ -84,6 +84,19 @@ test('a game with a community pack: only that it started, never which pack', asy
   expect(errors).toEqual([])
 })
 
+test('a tutorial: that it started and finished, and nothing in between', async ({ page }) => {
+  const { raw, errors, of, props, open } = await visit(page)
+  // Where the game's own invitation to the tutorial leads.
+  await open(`/play?tutorial=basics&x=${SECRET}`)
+  await expect(page).toHaveURL(/\/game$/)
+  await expect.poll(() => props('Tutorial Started')).toEqual([{ tutorial: expect.stringMatching(/^tutorial_/) }])
+  expect(await playTurns(page, 20)).toBe(true)
+  await expect.poll(() => props('Tutorial Completed')).toEqual(props('Tutorial Started'))
+  expect([...of('Game Started'), ...of('First Turn Completed'), ...of('Midpoint Reached'), ...of('Game Completed'), ...of('Community Game Started')]).toEqual([])
+  expect(raw.join('\n')).not.toContain(SECRET)
+  expect(errors).toEqual([])
+})
+
 test('the link in the Dungeon Master window', async ({ page }) => {
   const { props, open } = await visit(page)
   await open('/')

@@ -16,6 +16,11 @@ describe('what may be counted (docs/analytics.md)', () => {
     expect([...EVENTS['Game Completed'].ending].sort()).toEqual([...endings].sort())
   })
 
+  it('knows every tutorial that ships with the game', () => {
+    const manifest = JSON.parse(readFileSync('content/tutorial/manifest.json', 'utf8')) as { tutorials: { id: string }[] }
+    for (const name of ['Tutorial Started', 'Tutorial Completed']) expect([...EVENTS[name].tutorial].sort()).toEqual(manifest.tutorials.map(({ id }) => id).sort())
+  })
+
   it('allows only listed events, with exactly their listed details', () => {
     expect(isAllowed('Game Started', { scenario: 'microservice_sprawl', start: 'new' })).toBe(true)
     expect(isAllowed('Game Started', { scenario: SECRET, start: 'new' })).toBe(false)
@@ -54,8 +59,14 @@ describe('what may be counted (docs/analytics.md)', () => {
     expect(isAllowed('Community Game Started', { pack: SECRET })).toBe(false)
   })
 
-  it('counts no steps of a game in a community pack or a tutorial', () => {
-    for (const packKey of ['github:someone/packs/pack', 'dddnd:tutorial', undefined]) {
+  it('counts the end of a tutorial, and not its steps', () => {
+    const tutorial = { packKey: 'dddnd:tutorial', scenario: 'tutorial_basics', maxTurns: 3 }
+    expect(milestones(run(tutorial), run({ ...tutorial, turnsCompleted: 2 }))).toEqual([])
+    expect(milestones(run({ ...tutorial, turnsCompleted: 2 }), run({ ...tutorial, turnsCompleted: 3, complete: true }))).toEqual([['Tutorial Completed', { tutorial: 'tutorial_basics' }]])
+  })
+
+  it('counts no steps of a game in a community pack', () => {
+    for (const packKey of ['github:someone/packs/pack', undefined]) {
       expect(milestones(run({ packKey }), run({ packKey, turnsCompleted: 9, complete: true }))).toEqual([])
     }
   })

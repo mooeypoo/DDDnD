@@ -4,7 +4,7 @@ import type { Router } from 'vue-router'
 import { BASE_PACK_ID } from '@/domains/content/validation/pack_policy'
 import { firstPartyPackKey } from '@/domains/content/services/pack_identity'
 import type { RunSetupOptions, useGameStore } from '@/ui/stores/game_store'
-import { approvedSource, communityPack, countedAddress, isAllowed, milestones, PROPERTY, type Details, type RunProgress } from './events'
+import { approvedSource, communityPack, countedAddress, isAllowed, milestones, PROPERTY, TUTORIAL_KEY, type Details, type RunProgress } from './events'
 import { whenSeen } from './seen'
 
 const BRAND_LINK = 'a[href^="https://moriel.tech"]'
@@ -89,10 +89,11 @@ export function startCounting(router: Router, store: ReturnType<typeof useGameSt
     if (name === 'start_new_run') {
       const options = args[0] as RunSetupOptions
       after(() => {
+        if (options.pack_key === TUTORIAL_KEY) count('Tutorial Started', { tutorial: options.scenario_id })
+        // A community pack can have tutorials too. Those aren't counted.
         if (options.is_tutorial) return
         const pack = communityPack(options.pack_key)
         if (pack) track('Community Game Started', { props: { pack } })
-        // The tutorial is a pack of its own. It isn't counted.
         if (options.pack_key !== firstPartyPackKey(BASE_PACK_ID)) return
         // "Again" is only known until the page closes. Nothing is stored.
         count('Game Started', { scenario: options.scenario_id, start: hasPlayed ? 'again' : 'new' })

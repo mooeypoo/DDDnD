@@ -25,7 +25,11 @@ const COUNTED_ROUTES: Record<string, string> = {
 export const countedAddress = (routeName: unknown): string | undefined =>
   typeof routeName === 'string' && has(COUNTED_ROUTES, routeName) ? `https://${HOST}${COUNTED_ROUTES[routeName]}` : undefined
 
+/** The pack of the game's own tutorials. */
+export const TUTORIAL_KEY = firstPartyPackKey('tutorial')
+
 const SCENARIOS = ['monolith_of_mild_despair', 'microservice_sprawl', 'compliance_gauntlet', 'startup_hypergrowth', 'merger_of_minor_chaos']
+const TUTORIALS = ['tutorial_basics', 'tutorial_systems_under_pressure']
 const ENDINGS = [
   'boundary_builder', 'budget_hawk', 'burnout_machine', 'firefighter', 'runaway_refactorer',
   'stakeholder_whisperer', 'system_stabilizer', 'the_diplomat', 'the_pragmatist', 'the_visionary',
@@ -49,6 +53,8 @@ export const EVENTS: EventList = {
   'First Turn Completed': { scenario: SCENARIOS },
   'Midpoint Reached': { scenario: SCENARIOS },
   'Game Completed': { scenario: SCENARIOS, ending: ENDINGS },
+  'Tutorial Started': { tutorial: TUTORIALS },
+  'Tutorial Completed': { tutorial: TUTORIALS },
   'Community Game Started': { pack: [...Object.values(EXAMPLES), 'other'] },
   'Brand Link Visible': { place: ['footer', 'dungeon_master'] },
   'Brand Link Clicked': { place: ['footer', 'dungeon_master'] },
@@ -73,12 +79,14 @@ export interface RunProgress {
  * middle of a run never counts the same step twice.
  */
 export function milestones(before: RunProgress, after: RunProgress): Array<[string, Details]> {
-  if (after.packKey !== firstPartyPackKey(BASE_PACK_ID)) return []
   const { scenario } = after
+  const finished = after.complete && !before.complete
+  if (after.packKey === TUTORIAL_KEY) return finished ? [['Tutorial Completed', { tutorial: scenario }]] : []
+  if (after.packKey !== firstPartyPackKey(BASE_PACK_ID)) return []
   const reached = (turn: number) => before.turnsCompleted < turn && after.turnsCompleted >= turn
   const events: Array<[string, Details]> = []
   if (reached(1)) events.push(['First Turn Completed', { scenario }])
   if (reached(Math.ceil(after.maxTurns / 2))) events.push(['Midpoint Reached', { scenario }])
-  if (after.complete && !before.complete) events.push(['Game Completed', { scenario, ending: after.ending ?? '' }])
+  if (finished) events.push(['Game Completed', { scenario, ending: after.ending ?? '' }])
   return events
 }
