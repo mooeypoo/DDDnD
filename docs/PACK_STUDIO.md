@@ -177,7 +177,7 @@ A first-run walkthrough that **builds a real, small pack**, then hands it over. 
 5. ~~New-topic authoring (scores, endings, classes) and the guided round~~ (M4.17–M4.21), ~~and the new-topic round~~ (M4.25, D37).
 6. ~~Balance hints~~ (M4.22, D36), and the smaller items: ~~"Go to it" focusing the exact field~~ and ~~a warning when the prefix (the pack's id) changes after a release~~ (M4.23), ~~undo/redo, and search~~ (M4.24). (The sidebar's collapse and filter came with the audit, M4.9.)
 7. ~~**The UI/UX audit (D23)**~~ (M4.9–M4.15, brought forward and done first). The patterns for every later screen are in §9.1.
-8. Launch. ~~The readiness pass: an author's whole path, end to end, and a favicon and link preview for both sites~~ (M4.34). Then the launch PR: remove `noindex`, and add the Studio's origin to the game's preview allowlist (§12).
+8. Launch. ~~The readiness pass: an author's whole path, end to end, and a favicon and link preview for both sites~~ (M4.34). Then the launch PR: remove `noindex`, add the Studio's origin to the game's preview allowlist, and turn on visitor statistics (§12).
 
 **Later:**
 - **M5:** balance lab (D3).
@@ -438,6 +438,8 @@ After the first deploy, **Site configuration → Build & deploy → Build settin
 4. At launch, in one PR:
    - remove `noindex` (`studio/index.html` and `X-Robots-Tag` in `studio/netlify.toml`);
    - switch "Play it" on: add `https://studio.dddnd.app` to `PRODUCTION_PREVIEW_ORIGINS` (`src/ui/preview/preview_session.ts`) and set `PLAY_IT_IN_PRODUCTION = true` (`studio/src/content/game_preview.ts`). A test (`tests/architecture/game_studio_sync.test.ts`) fails if only one of them changes.
+   - turn on visitor statistics. The code is ready and off ([what it sends](analytics.md#what-studio-sends)). Before merging the launch PR, set `COUNT_VISITS` to `on` in the Studio's Netlify project, then follow [the Plausible steps](plausible-setup.md#pack-studio).
+   - decide whether to count "Play it" too, for the question "how many people who start a pack also try it in the game?". The event has to come from the Studio, when the game reports that it's playing, because the game never counts a pack opened from the Studio. In Plausible, label it `Studio: Pack Tested`, and add a funnel from `Pack Started` to it. It only sees people who do both on the same day.
 5. After the deploy, check the link preview: paste `https://studio.dddnd.app` into a Slack or LinkedIn message (or a preview checker). The Studio's Open Graph tags name `https://studio.dddnd.app/og-image.png` outright (M4.34), so the preview works only once the domain is attached.
 
 **What the game's site needs:** nothing until "Play it" (§11). The game's `netlify.toml` and site are unaffected, because the Studio site reads only `studio/netlify.toml`. The Studio site skips deploys when nothing under `studio/`, `src/domains/`, `content/` (it ships the first-party packs, M4.3) or the package files changed. That was checked locally: the scaffold commit builds, and the launch PR, which touches neither, is skipped.
